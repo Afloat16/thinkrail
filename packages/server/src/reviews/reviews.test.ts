@@ -173,7 +173,8 @@ test
 			scope,
 		});
 		expect(diff.modified).toBe(target);
-		expect(comment.anchor?.contentHash).toBe(diff.meta.modified.hash);
+		expect(diff.meta.modified.hash).toBe(hashContent(target));
+		expect(comment.anchor?.contentHash).toBe(hashContent(target));
 		expect(comment.anchor?.selectors).toContainEqual({
 			kind: "textQuote",
 			exact: target,
