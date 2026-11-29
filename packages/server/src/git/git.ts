@@ -1,4 +1,11 @@
-import { readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs";
+import {
+	lstatSync,
+	readFileSync,
+	readlinkSync,
+	realpathSync,
+	rmSync,
+	writeFileSync,
+} from "node:fs";
 import { readFile, stat } from "node:fs/promises";
 import { isAbsolute, resolve } from "node:path";
 import type {
@@ -16,6 +23,7 @@ import {
 	CONTENT_SNIFF_BYTES,
 	classifyBytes,
 	decodeText,
+	resolveWorktreeEntry,
 	resolveWorktreeFile,
 	resourceMeta,
 } from "../fs";
@@ -650,9 +658,11 @@ function strictBlobFrom<T>(shown: {
 	throw new Error(`Could not read the file diff: ${shown.err || "git failed"}`);
 }
 
-function worktreeBytes(abs: string): Uint8Array | null {
+function worktreeBytes(workspaceId: string, path: string, abs: string): Uint8Array | null {
 	try {
-		return readFileSync(abs);
+		return lstatSync(abs).isSymbolicLink()
+			? readlinkSync(abs, { encoding: "buffer" })
+			: readFileSync(resolveWorktreeFile(workspaceId, path));
 	} catch (error) {
 		const code =
 			typeof error === "object" && error !== null && "code" in error ? error.code : undefined;
@@ -679,8 +689,9 @@ export async function gitDiffFile(
 	const ws = workspace(workspaceId);
 	const range = await resolveDiffRange(ws, scope);
 
-	const abs = resolveWorktreeFile(workspaceId, path);
-	const worktreeModified = range.modifiedRef === null ? worktreeBytes(abs) : null;
+	const { abs } = resolveWorktreeEntry(workspaceId, path);
+	const worktreeModified =
+		range.modifiedRef === null ? worktreeBytes(workspaceId, path, abs) : null;
 	const originalRef = range.resolvedOriginalOid ?? range.originalRef;
 	const [originalBytes, modifiedBytes] = await Promise.all([
 		originalRef ? readBlobBytesAtAsync(ws.worktreePath, originalRef, path) : null,

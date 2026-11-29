@@ -207,7 +207,11 @@ ref off the workspace-create critical path.
   empty when absent there —
   untracked/added, a renamed file's new path, or a root commit — degrading to an add-style diff; `modified` =
   the worktree file (empty when deleted) for a range ending there, else the commit's own tree; the path is
-  checked through `fs.resolveWorktreeFile` against lexical escapes, `.git`, and escaping symlinks;
+  checked through `fs.resolveWorktreeEntry` against lexical escapes, `.git`, and escaping parent links.
+  A worktree symlink contributes its target-path bytes, just like Git's symlink blob, without reading
+  the target; dangling, looping and directory links therefore remain readable changes. Regular files
+  still pass `fs.resolveWorktreeFile` before their contents are read. A historical side does not follow
+  the current leaf;
   historical sides use bounded async `git cat-file blob` with deterministic English diagnostics, so only
   Git's explicit path-absent result becomes an empty side; trees, commits, gitlinks, ordinary nonzero
   failures, timeouts and launch failures all throw). **Both sides are read as BYTES and carry a
