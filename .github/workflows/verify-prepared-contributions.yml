@@ -1,0 +1,98 @@
+name: Verify prepared contributions
+on:
+  push:
+    branches:
+      - validation/r2-thinkrail-symlink-review-20261129
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  fast-gates:
+    name: Required lint, typecheck, and package gates
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: b6e560003e0d1ee99a558dbf1ec18681e09e44e3
+          persist-credentials: false
+      - name: Verify exact contribution tree
+        run: |
+          test "$(git rev-parse HEAD)" = b6e560003e0d1ee99a558dbf1ec18681e09e44e3
+          test "$(git rev-parse HEAD^{tree})" = e0895e1499647ee141f6d4dd851939467ad76c06
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: package.json
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: bun install --frozen-lockfile
+      - run: bun run check:deps
+      - run: bun run check:boundaries
+      - run: bun run check:seams
+      - run: bun run check:spec-surface
+      - run: bun run check:i18n
+      - run: bun run check:compiler
+      - run: bun run lint
+      - name: Download the Electrobun toolchain
+        run: .github/scripts/prepare-electrobun.sh
+      - run: bun run typecheck
+      - run: bun run check:pi-packages
+      - run: bun run check:extension-packages
+  unit:
+    needs: fast-gates
+    name: Complete unit suite
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: b6e560003e0d1ee99a558dbf1ec18681e09e44e3
+          persist-credentials: false
+      - name: Verify exact contribution tree
+        run: |
+          test "$(git rev-parse HEAD)" = b6e560003e0d1ee99a558dbf1ec18681e09e44e3
+          test "$(git rev-parse HEAD^{tree})" = e0895e1499647ee141f6d4dd851939467ad76c06
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: package.json
+      - run: bun install --frozen-lockfile
+      - run: bun run test
+  e2e:
+    needs: fast-gates
+    name: Complete no-agent E2E shard ${{ matrix.shard }}/3
+    runs-on: ubuntu-26.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3]
+    env:
+      THINKRAIL_E2E_JOB_SHARD: ${{ matrix.shard }}/3
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: b6e560003e0d1ee99a558dbf1ec18681e09e44e3
+          persist-credentials: false
+      - name: Verify exact contribution tree
+        run: |
+          test "$(git rev-parse HEAD)" = b6e560003e0d1ee99a558dbf1ec18681e09e44e3
+          test "$(git rev-parse HEAD^{tree})" = e0895e1499647ee141f6d4dd851939467ad76c06
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: package.json
+      - run: bun install --frozen-lockfile
+      - name: Start Playwright Chromium and WebKit download
+        run: .github/scripts/install-playwright.sh start webkit
+      - name: Install WebKit system libraries
+        uses: ./.github/actions/apt-packages
+        timeout-minutes: 10
+        with:
+          set: webkit
+      - run: bun run build:web
+      - name: Install Playwright Chromium and WebKit
+        timeout-minutes: 8
+        run: .github/scripts/install-playwright.sh wait webkit
+      - run: bun run e2e
+        env:
+          THINKRAIL_E2E_SKIP_BUILD: "1"
