@@ -1,5 +1,12 @@
-import { readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs";
-import { readFile, stat } from "node:fs/promises";
+import {
+	lstatSync,
+	readFileSync,
+	readlinkSync,
+	realpathSync,
+	rmSync,
+	writeFileSync,
+} from "node:fs";
+import { lstat, readFile, readlink } from "node:fs/promises";
 import { isAbsolute, resolve } from "node:path";
 import type {
 	BranchList,
@@ -16,6 +23,7 @@ import {
 	CONTENT_SNIFF_BYTES,
 	classifyBytes,
 	decodeText,
+	resolveWorktreeEntry,
 	resolveWorktreeFile,
 	resourceMeta,
 } from "../fs";
@@ -325,6 +333,7 @@ export async function remoteRefOidAsync(repoPath: string, ref: string): Promise<
 export async function prefetchBranch(
 	projectId: string,
 	ref: string,
+	signal?: AbortSignal,
 ): Promise<{ ok: boolean; moved: boolean }> {
 	const project = loadProjects().find((p) => p.id === projectId);
 	if (!project || !isSafeRef(ref)) return { ok: false, moved: false };
@@ -334,7 +343,7 @@ export async function prefetchBranch(
 	const result = await gitAsync(
 		project.path,
 		["fetch", remoteName, "--", ref.slice(`${remoteName}/`.length)],
-		{ network: true },
+		{ network: true, ...(signal ? { signal } : {}) },
 	);
 	const after = await remoteRefOidAsync(project.path, ref);
 	const moved = after !== null && after !== before;
@@ -393,10 +402,12 @@ async function untrackedLineCounts(
 	for (const path of paths) {
 		try {
 			const abs = resolve(worktreePath, path);
-			const { size } = await stat(abs);
-			if (size > UNTRACKED_COUNT_MAX_BYTES || size > budget) continue;
-			budget -= size;
-			const bytes = await readFile(abs);
+			const entry = await lstat(abs);
+			if (entry.size > UNTRACKED_COUNT_MAX_BYTES || entry.size > budget) continue;
+			budget -= entry.size;
+			const bytes = entry.isSymbolicLink()
+				? await readlink(abs, { encoding: "buffer" })
+				: await readFile(abs);
 			if (classifyBytes(bytes).text) counts.set(path, lineCount(decodeText(bytes)));
 		} catch {}
 	}
@@ -649,9 +660,11 @@ function strictBlobFrom<T>(shown: {
 	throw new Error(`Could not read the file diff: ${shown.err || "git failed"}`);
 }
 
-function worktreeBytes(abs: string): Uint8Array | null {
+function worktreeBytes(workspaceId: string, path: string, abs: string): Uint8Array | null {
 	try {
-		return readFileSync(abs);
+		return lstatSync(abs).isSymbolicLink()
+			? readlinkSync(abs, { encoding: "buffer" })
+			: readFileSync(resolveWorktreeFile(workspaceId, path));
 	} catch (error) {
 		const code =
 			typeof error === "object" && error !== null && "code" in error ? error.code : undefined;
@@ -678,8 +691,9 @@ export async function gitDiffFile(
 	const ws = workspace(workspaceId);
 	const range = await resolveDiffRange(ws, scope);
 
-	const abs = resolveWorktreeFile(workspaceId, path);
-	const worktreeModified = range.modifiedRef === null ? worktreeBytes(abs) : null;
+	const { abs } = resolveWorktreeEntry(workspaceId, path);
+	const worktreeModified =
+		range.modifiedRef === null ? worktreeBytes(workspaceId, path, abs) : null;
 	const originalRef = range.resolvedOriginalOid ?? range.originalRef;
 	const [originalBytes, modifiedBytes] = await Promise.all([
 		originalRef ? readBlobBytesAtAsync(ws.worktreePath, originalRef, path) : null,

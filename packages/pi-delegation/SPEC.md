@@ -162,7 +162,8 @@ shutdown release barriers; and finalized outcomes after a shrinking compaction.
   and caches it until `disposeChildrenOf(parent)` — a service may resolve parents backed by different
   registries, so one mutable fallback must never synchronize provider state across them),
   `maxConcurrentPerParent`, `childBaseExtensionFactories` (the hook-only set EVERY child loads) and
-  `childExtensionFactories` (the curated set a child MAY load) — both decision #25, both pi
+  `childExtensionFactories` (the curated set a child MAY load) — both decision #25 — and
+  `childInstalledExtensionFactories` (third-party factories an opted-in child loads last), all pi
   `InlineExtension`s, so an embedder passes bare factories or `{ name, factory }` and keeps the name
   in pi diagnostics — and `buildChildSettings` (decision #31).
 - Storage helpers: `defaultDelegationRoot` / `delegationSessionDir` / `deriveChildSessionFile`
@@ -179,8 +180,13 @@ shutdown release barriers; and finalized outcomes after a shrinking compaction.
   importing another workspace package's internals.
 - `DelegationRunDetails` is **authored here and mirrored into `@thinkrail/contracts`** (never
   imported from it, never re-exported by it) — the `pi-todos` DTO posture. Its `model`
-  (`provider/id`) and `thinkingLevel` are read off the child session on every snapshot, so they report
-  what the run actually uses (pi-clamped), never the requested value.
+  (`provider/id`) and `thinkingLevel` come together from the current run's latest finalized assistant
+  response, including failed or aborted responses. Before that run has a response, both come from the
+  child session's selection. The session keeps its virtual selection; dispatched responses identify
+  the physical model and pi-clamped effort, while failed routing can report the virtual selection.
+  A response without `thinkingLevel` leaves it absent,
+  never paired with the selection's effort. Progress and terminal snapshots use the same projection;
+  observations survive compaction and never carry over to a successor run.
 - Consumers import **through the barrel only**; `src/` is internal.
 - The raw child `AgentSession` never crosses the barrel — `ChildHandle` is the sole control path.
 
@@ -470,7 +476,11 @@ run-scoped signal. Non-user paths retain their behavior.
     `DelegationBindings.childExtensionFactories` (pi's loader loads injected factories even under
     `noExtensions` — verified); the `tools` allowlist gates which of the set's tools are callable;
     a child loading any factory is bound `mode: "print"` (headless — `ctx.hasUI` false, dialogs
-    skipped). The one unconditional set is `DelegationBindings.childBaseExtensionFactories`: every
+    skipped). It also loads `DelegationBindings.childInstalledExtensionFactories` after the
+    curated set and a resource's factories, so a third-party factory never takes a tool name from
+    them (pi gives a name to its first registration); the core's tool-less cancelled-prompt hook
+    still loads after all of them, so an installed `input` hook that resumes after cancellation
+    cannot persist the prompt. The one unconditional set is `DelegationBindings.childBaseExtensionFactories`: every
     child — ordinary or resource, opted in or not — loads it ahead of the curated set. It carries
     tool-less infrastructure hooks an embedder needs on every child request (ThinkRail: the
     oversized-image guard and the post-compaction skill carry-over; the guard was made necessary by decision #31's raw-image settings — PR #657 review:

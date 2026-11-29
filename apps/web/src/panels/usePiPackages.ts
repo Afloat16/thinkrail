@@ -1,4 +1,5 @@
 import type {
+	PackageInstallResult,
 	PiBuiltinExtension,
 	PiPackageScope,
 	PiPackageSummary,
@@ -7,7 +8,7 @@ import type {
 import type { MessageKey } from "@thinkrail/locales";
 import { useT } from "@thinkrail/locales/react";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { errorText, getTransport } from "@/transport";
+import { errorText, getTransport, refreshExtensionCatalog } from "@/transport";
 import { type PiPackageAction, piPackageKey } from "./PiPackagesSettings";
 
 /** npm installs outlast the transport's default; the host still finishes a run that outlasts this. */
@@ -32,7 +33,7 @@ export interface PiPackagesController {
 	toggleBuiltin: (builtin: PiBuiltinExtension, enabled: boolean) => void;
 	cancelRemove: () => void;
 	removeNow: () => void;
-	install: (request: { source: string; scope: PiPackageScope }) => Promise<PiPackageSummary>;
+	install: (request: { source: string; scope: PiPackageScope }) => Promise<PackageInstallResult>;
 }
 
 /** Off adds the row's key; on clears every key of the package, including those of pi-equivalent declarations. */
@@ -70,22 +71,35 @@ export function usePiPackages({
 	const checkGeneration = useRef(0);
 	const scoped = workspaceId ? { workspaceId } : {};
 
-	const listPackages = useCallback(() => {
-		const generation = ++listGeneration.current;
-		return getTransport()
-			.request("packages.list", workspaceId ? { workspaceId } : {})
-			.then((result) => {
-				if (generation === listGeneration.current) setCatalog(result);
-			})
-			.catch(() => {
-				if (generation === listGeneration.current) setCatalog("failed");
-			});
-	}, [workspaceId]);
+	const listPackages = useCallback(
+		(force = false) => {
+			const generation = ++listGeneration.current;
+			return getTransport()
+				.request("packages.list", {
+					...(workspaceId ? { workspaceId } : {}),
+					...(force ? { force } : {}),
+				})
+				.then((result) => {
+					if (generation === listGeneration.current) setCatalog(result);
+				})
+				.catch(() => {
+					if (generation === listGeneration.current) setCatalog("failed");
+				});
+		},
+		[workspaceId],
+	);
 
+	const freshFor = useRef<string | null>(null);
 	useEffect(() => {
-		if (!enabled) return;
-		void listPackages();
-	}, [listPackages, packagesVersion, enabled]);
+		if (!enabled) {
+			freshFor.current = null;
+			return;
+		}
+		const scope = workspaceId ?? "";
+		const force = freshFor.current !== scope;
+		freshFor.current = scope;
+		void listPackages(force);
+	}, [listPackages, packagesVersion, enabled, workspaceId]);
 
 	const setRowErrors = (keys: readonly string[], message: string | null) =>
 		setErrors((current) => {
@@ -281,6 +295,7 @@ export function usePiPackages({
 				)
 				.then((summary) => {
 					void listPackages();
+					if (summary.installed === "extension") void refreshExtensionCatalog();
 					return summary;
 				}),
 	};

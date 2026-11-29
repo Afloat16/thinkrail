@@ -17,12 +17,13 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: 7f5aaf8c296b5e12ef7c320d534f1ddcaa7b782a
+          ref: 6c4c515dbb6daa8bb8d828d41ea9fe968c670720
           persist-credentials: false
+          fetch-depth: 2
       - name: Verify exact contribution tree
         run: |
-          test "$(git rev-parse HEAD)" = 7f5aaf8c296b5e12ef7c320d534f1ddcaa7b782a
-          test "$(git rev-parse HEAD^{tree})" = 619ae44bc414c8043cd982c6804f60093fbff579
+          test "$(git rev-parse HEAD)" = 6c4c515dbb6daa8bb8d828d41ea9fe968c670720
+          test "$(git rev-parse HEAD^{tree})" = a4bccf71fcd2c6788875fd2105b1882b5672373e
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version-file: package.json
@@ -30,6 +31,28 @@ jobs:
         with:
           node-version: 22
       - run: bun install --frozen-lockfile
+      - name: Reproduce the symlink review regression before the fix
+        working-directory: packages/server
+        env:
+          NO_COLOR: "1"
+        run: |
+          trap 'git restore --source=HEAD -- src/reviews/reviews.ts src/reviews/packageRender.ts' EXIT
+          git show 7f5aaf8c296b5e12ef7c320d534f1ddcaa7b782a:packages/server/src/reviews/reviews.ts > src/reviews/reviews.ts
+          git show 7f5aaf8c296b5e12ef7c320d534f1ddcaa7b782a:packages/server/src/reviews/packageRender.ts > src/reviews/packageRender.ts
+          regression_log="$RUNNER_TEMP/symlink-review-before.log"
+          if bun test src/reviews/reviews.test.ts -t "Git symlink review" > "$regression_log" 2>&1; then
+            cat "$regression_log"
+            echo "::error::The regression tests unexpectedly passed on the original implementation"
+            exit 1
+          fi
+          cat "$regression_log"
+          grep -Eq '^[[:space:]]*0 pass' "$regression_log"
+          grep -Eq '^[[:space:]]*10 fail' "$regression_log"
+      - name: Check the fixed review suites
+        working-directory: packages/server
+        run: |
+          git diff --exit-code
+          bun test src/reviews/
       - run: bun run check:deps
       - run: bun run check:boundaries
       - run: bun run check:seams
@@ -50,12 +73,12 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: 7f5aaf8c296b5e12ef7c320d534f1ddcaa7b782a
+          ref: 6c4c515dbb6daa8bb8d828d41ea9fe968c670720
           persist-credentials: false
       - name: Verify exact contribution tree
         run: |
-          test "$(git rev-parse HEAD)" = 7f5aaf8c296b5e12ef7c320d534f1ddcaa7b782a
-          test "$(git rev-parse HEAD^{tree})" = 619ae44bc414c8043cd982c6804f60093fbff579
+          test "$(git rev-parse HEAD)" = 6c4c515dbb6daa8bb8d828d41ea9fe968c670720
+          test "$(git rev-parse HEAD^{tree})" = a4bccf71fcd2c6788875fd2105b1882b5672373e
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version-file: package.json
@@ -75,12 +98,12 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: 7f5aaf8c296b5e12ef7c320d534f1ddcaa7b782a
+          ref: 6c4c515dbb6daa8bb8d828d41ea9fe968c670720
           persist-credentials: false
       - name: Verify exact contribution tree
         run: |
-          test "$(git rev-parse HEAD)" = 7f5aaf8c296b5e12ef7c320d534f1ddcaa7b782a
-          test "$(git rev-parse HEAD^{tree})" = 619ae44bc414c8043cd982c6804f60093fbff579
+          test "$(git rev-parse HEAD)" = 6c4c515dbb6daa8bb8d828d41ea9fe968c670720
+          test "$(git rev-parse HEAD^{tree})" = a4bccf71fcd2c6788875fd2105b1882b5672373e
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version-file: package.json
