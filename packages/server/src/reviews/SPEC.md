@@ -110,6 +110,10 @@ re-anchoring, and package rendering.
   Both sides are read as **bytes** at capture (`git.readBlobBytesAt` for the base, as the worktree side
   already does), since a decoded read would hash replacement characters for an image and drop a BOM the
   worktree side keeps.
+  A worktree-side `diff` comment on a symbolic link captures the link's target-path bytes, matching
+  `git.diffFile`; re-anchoring and send-package context use those same bytes. Editing the target file
+  cannot move that comment, while retargeting or removing the link can make it outdated. Ordinary
+  file-view (`inline`) comments continue to capture and follow the target file's contents.
   A base selection is **never translated into worktree line numbers**: the two sides say different
   things at the same numbers, so a remark on a deleted or rewritten line would end up attached to
   whatever now occupies that spot — and *that* is what the send package would show the agent. A base

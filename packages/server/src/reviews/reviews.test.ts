@@ -7,11 +7,13 @@ import {
 	readFileSync,
 	rmSync,
 	statSync,
+	symlinkSync,
 	writeFileSync,
 } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import type { ReviewChangedPayload, ReviewSnapshot, Workspace } from "@thinkrail/contracts";
+import { gitDiffFile } from "../git";
 import { saveWorkspaces } from "../persistence";
 import { setWorkspaceDiffBase } from "../workspaces";
 import { hashContent } from "./anchoring";
@@ -143,6 +145,91 @@ test("add fills contentHash + textQuote, publishes a full snapshot", async () =>
 	expect(pushes.at(-1)?.comments).toHaveLength(1);
 	expect(pushes.at(-1)?.workspaceId).toBe(WS_ID);
 });
+
+test
+	.skipIf(process.platform === "win32")
+	.each(["next.txt", "missing.txt", ".", "link.txt", "../outside.txt", "résumé.txt"])(
+	"symlink diff comments capture and send the displayed path bytes for %s",
+	async (target) => {
+		writeFileSync(join(worktree, "next.txt"), "unrelated target contents\n");
+		writeFileSync(join(worktree, "résumé.txt"), "unrelated Unicode target contents\n");
+		const link = join(worktree, "link.txt");
+		symlinkSync("a.ts", link);
+		gitIn(worktree, ["add", "link.txt"]);
+		gitIn(worktree, ["-c", "user.email=t@t", "-c", "user.name=t", "commit", "-m", "add link"]);
+		rmSync(link);
+		symlinkSync(target, link);
+		const scope = { kind: "uncommitted" } as const;
+		const diff = await gitDiffFile(WS_ID, "link.txt", scope);
+		const comment = await addComment({
+			workspaceId: WS_ID,
+			kind: "diff",
+			anchor: {
+				path: "link.txt",
+				side: "worktree",
+				selectors: [{ kind: "lineRange", startLine: 1, endLine: 1 }],
+			},
+			body: "check the new link target",
+			scope,
+		});
+		expect(diff.modified).toBe(target);
+		expect(comment.anchor?.contentHash).toBe(diff.meta.modified.hash);
+		expect(comment.anchor?.selectors).toContainEqual({
+			kind: "textQuote",
+			exact: target,
+			prefix: "",
+			suffix: "",
+		});
+		const comments = await sendableComments(WS_ID, [comment.id]);
+		expect(comments[0]?.anchorState).toBe("anchored");
+		const pkg = await buildSendPackage(WS_ID, comments);
+		expect(pkg).toContain(`<fragment>\n${target}\n</fragment>`);
+		expect(pkg).toContain(`<context lines="1-1">\n${target}\n</context>`);
+		expect(pkg).not.toContain("unrelated target contents");
+	},
+);
+
+test.skipIf(process.platform === "win32")(
+	"symlink diff and file-view comments retain their own content during capture, send and reanchoring",
+	async () => {
+		const link = join(worktree, "link.txt");
+		const target = join(worktree, "next.txt");
+		writeFileSync(target, "original target contents\n");
+		symlinkSync("next.txt", link);
+		const add = (kind: "diff" | "inline") =>
+			addComment({
+				workspaceId: WS_ID,
+				kind,
+				anchor: {
+					path: "link.txt",
+					side: "worktree",
+					selectors: [{ kind: "lineRange", startLine: 1, endLine: 1 }],
+				},
+				body: `check ${kind}`,
+			});
+		const diff = await add("diff");
+		const inline = await add("inline");
+		expect(diff?.anchor?.contentHash).toBe(hashContent("next.txt"));
+		expect(inline?.anchor?.contentHash).toBe(hashContent("original target contents\n"));
+		const diffPackage = await buildSendPackage(WS_ID, [diff]);
+		const filePackage = await buildSendPackage(WS_ID, [inline]);
+		expect(diffPackage).toContain('<context lines="1-1">\nnext.txt\n</context>');
+		expect(diffPackage).not.toContain("original target contents");
+		expect(filePackage).toContain("original target contents");
+
+		writeFileSync(target, "new target contents\n");
+		let snapshot = await getReviewSnapshot(WS_ID);
+		expect(snapshot.comments.find((c) => c.id === diff?.id)?.anchorState).toBe("anchored");
+		expect(snapshot.comments.find((c) => c.id === inline?.id)?.anchorState).toBe("outdated");
+		rmSync(link);
+		symlinkSync("missing.txt", link);
+		snapshot = await getReviewSnapshot(WS_ID);
+		expect(snapshot.comments.find((c) => c.id === diff?.id)?.anchorState).toBe("outdated");
+		const pkg = await buildSendPackage(WS_ID, await sendableComments(WS_ID, [diff.id]));
+		expect(pkg).toContain("<fragment>\nnext.txt\n</fragment>");
+		expect(pkg).not.toContain("<context");
+	},
+);
 
 test("get re-anchors against the worktree: edit above → moved, fragment gone → outdated", async () => {
 	await addInline();
