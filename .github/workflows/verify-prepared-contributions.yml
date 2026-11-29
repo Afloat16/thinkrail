@@ -17,13 +17,13 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: 6c4c515dbb6daa8bb8d828d41ea9fe968c670720
+          ref: f50e932d91e9f2c66895ed1eef6c1150beeb4838
           persist-credentials: false
           fetch-depth: 2
       - name: Verify exact contribution tree
         run: |
-          test "$(git rev-parse HEAD)" = 6c4c515dbb6daa8bb8d828d41ea9fe968c670720
-          test "$(git rev-parse HEAD^{tree})" = a4bccf71fcd2c6788875fd2105b1882b5672373e
+          test "$(git rev-parse HEAD)" = f50e932d91e9f2c66895ed1eef6c1150beeb4838
+          test "$(git rev-parse HEAD^{tree})" = 44a30fcfc5a15c64db0b27ff03da68e804acf987
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version-file: package.json
@@ -73,12 +73,12 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: 6c4c515dbb6daa8bb8d828d41ea9fe968c670720
+          ref: f50e932d91e9f2c66895ed1eef6c1150beeb4838
           persist-credentials: false
       - name: Verify exact contribution tree
         run: |
-          test "$(git rev-parse HEAD)" = 6c4c515dbb6daa8bb8d828d41ea9fe968c670720
-          test "$(git rev-parse HEAD^{tree})" = a4bccf71fcd2c6788875fd2105b1882b5672373e
+          test "$(git rev-parse HEAD)" = f50e932d91e9f2c66895ed1eef6c1150beeb4838
+          test "$(git rev-parse HEAD^{tree})" = 44a30fcfc5a15c64db0b27ff03da68e804acf987
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version-file: package.json
@@ -98,12 +98,12 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: 6c4c515dbb6daa8bb8d828d41ea9fe968c670720
+          ref: f50e932d91e9f2c66895ed1eef6c1150beeb4838
           persist-credentials: false
       - name: Verify exact contribution tree
         run: |
-          test "$(git rev-parse HEAD)" = 6c4c515dbb6daa8bb8d828d41ea9fe968c670720
-          test "$(git rev-parse HEAD^{tree})" = a4bccf71fcd2c6788875fd2105b1882b5672373e
+          test "$(git rev-parse HEAD)" = f50e932d91e9f2c66895ed1eef6c1150beeb4838
+          test "$(git rev-parse HEAD^{tree})" = 44a30fcfc5a15c64db0b27ff03da68e804acf987
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version-file: package.json

@@ -175,7 +175,8 @@ posix.each([false, true])(
 		const diffComment = await addComment({ ...input, kind: "diff", scope });
 		const fileComment = await addComment({ ...input, kind: "inline" });
 		const comparisonComment = await addComment({ ...input, kind: "diff" });
-		expect(diffComment.anchor?.contentHash).toBe(diff.meta.modified.hash);
+		expect(diff.meta.modified.hash).toBe(hashContent("new.txt"));
+		expect(diffComment.anchor?.contentHash).toBe(hashContent("new.txt"));
 		expect(diffComment.anchor?.scope).toEqual(scope);
 		expect(diffComment.anchor?.selectors).toContainEqual(
 			expect.objectContaining({ kind: "textQuote", exact: "new.txt" }),
@@ -286,7 +287,8 @@ posix.each(["missing.txt", ".", "link.txt", "external", "two\nlines", "résumé.
 			body: "check the link path",
 		});
 		expect(diff.modified).toBe(target);
-		expect(comment.anchor?.contentHash).toBe(diff.meta.modified.hash);
+		expect(diff.meta.modified.hash).toBe(hashContent(target));
+		expect(comment.anchor?.contentHash).toBe(hashContent(target));
 		expect(comment.anchor?.selectors).toContainEqual(
 			expect.objectContaining({ kind: "textQuote", exact: target.split("\n")[0] }),
 		);
