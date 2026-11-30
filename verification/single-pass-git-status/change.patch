@@ -47,10 +47,10 @@ index a8d4102..d92ae08 100644
  		"--end-of-options",
  		...range.listRevs,
 diff --git a/packages/server/src/git/git.test.ts b/packages/server/src/git/git.test.ts
-index 925956b..c49b0f3 100644
+index 925956b..681e989 100644
 --- a/packages/server/src/git/git.test.ts
 +++ b/packages/server/src/git/git.test.ts
-@@ -4,6 +4,7 @@ import {
+@@ -4,13 +4,14 @@ import {
  	existsSync,
  	mkdirSync,
  	mkdtempSync,
@@ -58,6 +58,14 @@ index 925956b..c49b0f3 100644
  	rmSync,
  	truncateSync,
  	writeFileSync,
+ } from "node:fs";
+ import { tmpdir } from "node:os";
+ import { delimiter, join } from "node:path";
+-import type { Workspace } from "@thinkrail/contracts";
++import type { GitFileChange, Workspace } from "@thinkrail/contracts";
+ import { changedFileArgs, diffBaseRef, resolveDiffRange } from "./diffScope";
+ import {
+ 	countPushDivergence,
 @@ -212,6 +213,88 @@ test("gitStatus attaches per-file +/- counts, incl. untracked line counts", asyn
  	expect(untracked).toMatchObject({ status: "untracked", added: 2, removed: 0 });
  });
@@ -111,7 +119,7 @@ index 925956b..c49b0f3 100644
 +		rmSync(join(repo, "deleted.txt"));
 +		writeFileSync(join(repo, "added.txt"), "new\n");
 +		git(repo, "add", "-A");
-+		const expected = [
++		const expected: GitFileChange[] = [
 +			{
 +				path: newPath,
 +				status: operation === "rename" ? "renamed" : "added",
@@ -121,10 +129,10 @@ index 925956b..c49b0f3 100644
 +			{ path: "added.txt", status: "added", added: 1, removed: 0 },
 +			{ path: "binary.dat", status: "modified" },
 +			{ path: "deleted.txt", status: "deleted", added: 0, removed: 1 },
-+			...(operation === "copy"
-+				? [{ path: oldPath, status: "modified", added: 1, removed: 0 }]
-+				: []),
-+		].sort((a, b) => a.path.localeCompare(b.path));
++		];
++		if (operation === "copy")
++			expected.push({ path: oldPath, status: "modified", added: 1, removed: 0 });
++		expected.sort((a, b) => a.path.localeCompare(b.path));
 +		for (const scope of [
 +			{ kind: "branch" },
 +			{ kind: "uncommitted" },
@@ -137,7 +145,7 @@ index 925956b..c49b0f3 100644
 +		if (!head) throw new Error("missing head commit");
 +		for (const scope of [
 +			{ kind: "commit", sha: head },
-+			{ kind: "turn", baseTree: base, headTree: head },
++			{ kind: "turn", id: "test-turn", baseTree: base, headTree: head, startedAt: 1 },
 +		] as const) {
 +			expect((await gitStatus("w1", scope)).changes).toEqual(expected);
 +		}

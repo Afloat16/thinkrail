@@ -36,7 +36,7 @@ jobs:
 
         git -C app add packages/server/src/git/SPEC.md packages/server/src/git/diffScope.ts packages/server/src/git/git.ts packages/server/src/git/git.test.ts
 
-        test "$(git -C app write-tree)" = "c56750fe0fb6ffcbf002f978560d2870aeaf8b5b"
+        test "$(git -C app write-tree)" = "f15787fa60638e0a8582968f3ddeb79dbc4d5c8a"
 
         git -C app diff --cached --check'
     - uses: oven-sh/setup-bun@v2
@@ -83,7 +83,7 @@ jobs:
 
         git -C app add packages/server/src/git/SPEC.md packages/server/src/git/diffScope.ts packages/server/src/git/git.ts packages/server/src/git/git.test.ts
 
-        test "$(git -C app write-tree)" = "c56750fe0fb6ffcbf002f978560d2870aeaf8b5b"
+        test "$(git -C app write-tree)" = "f15787fa60638e0a8582968f3ddeb79dbc4d5c8a"
 
         git -C app diff --cached --check'
     - uses: oven-sh/setup-bun@v2
@@ -118,7 +118,7 @@ jobs:
 
         git -C app add packages/server/src/git/SPEC.md packages/server/src/git/diffScope.ts packages/server/src/git/git.ts packages/server/src/git/git.test.ts
 
-        test "$(git -C app write-tree)" = "c56750fe0fb6ffcbf002f978560d2870aeaf8b5b"
+        test "$(git -C app write-tree)" = "f15787fa60638e0a8582968f3ddeb79dbc4d5c8a"
 
         git -C app diff --cached --check'
     - uses: oven-sh/setup-bun@v2
@@ -166,7 +166,7 @@ jobs:
 
         git -C app add packages/server/src/git/SPEC.md packages/server/src/git/diffScope.ts packages/server/src/git/git.ts packages/server/src/git/git.test.ts
 
-        test "$(git -C app write-tree)" = "c56750fe0fb6ffcbf002f978560d2870aeaf8b5b"
+        test "$(git -C app write-tree)" = "f15787fa60638e0a8582968f3ddeb79dbc4d5c8a"
 
         git -C app diff --cached --check'
     - uses: oven-sh/setup-bun@v2
@@ -221,7 +221,7 @@ jobs:
 
         git -C app add packages/server/src/git/SPEC.md packages/server/src/git/diffScope.ts packages/server/src/git/git.ts packages/server/src/git/git.test.ts
 
-        test "$(git -C app write-tree)" = "c56750fe0fb6ffcbf002f978560d2870aeaf8b5b"
+        test "$(git -C app write-tree)" = "f15787fa60638e0a8582968f3ddeb79dbc4d5c8a"
 
         git -C app diff --cached --check'
     - uses: oven-sh/setup-bun@v2
