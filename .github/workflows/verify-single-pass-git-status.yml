@@ -1,0 +1,245 @@
+name: Verify single-pass Git status exact tree
+'on':
+  push:
+    branches:
+    - validation/single-pass-git-status-20261130b
+  workflow_dispatch: {}
+permissions:
+  contents: read
+env:
+  CI: 'true'
+  NODE_ENV: test
+  DO_NOT_TRACK: '1'
+  TURBO_TELEMETRY_DISABLED: '1'
+jobs:
+  lint:
+    name: Lint & Typecheck
+    timeout-minutes: 15
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v7
+      with:
+        path: harness
+        persist-credentials: false
+    - uses: actions/checkout@v7
+      with:
+        repository: Afloat16/thinkrail
+        ref: 27241a387e63b62b1cc8d60b1692d0de49819285
+        path: app
+        persist-credentials: false
+    - name: Apply the exact candidate tree
+      shell: bash
+      working-directory: .
+      run: 'git -C app apply --check "$GITHUB_WORKSPACE/harness/verification/single-pass-git-status/change.patch"
+
+        git -C app apply "$GITHUB_WORKSPACE/harness/verification/single-pass-git-status/change.patch"
+
+        git -C app add packages/server/src/git/SPEC.md packages/server/src/git/diffScope.ts packages/server/src/git/git.ts packages/server/src/git/git.test.ts
+
+        test "$(git -C app write-tree)" = "c56750fe0fb6ffcbf002f978560d2870aeaf8b5b"
+
+        git -C app diff --cached --check'
+    - uses: oven-sh/setup-bun@v2
+      with:
+        bun-version-file: package.json
+    - uses: actions/setup-node@v7
+      with:
+        node-version: 22
+    - run: bun install --frozen-lockfile
+    - run: bun run check:deps
+    - run: bun run check:boundaries
+    - run: bun run check:seams
+    - run: bun run check:spec-surface
+    - run: bun run check:i18n
+    - run: bun run check:compiler
+    - run: bun run lint
+    - name: Download the Electrobun toolchain
+      run: .github/scripts/prepare-electrobun.sh
+    - run: bun run typecheck
+    defaults:
+      run:
+        working-directory: app
+  test:
+    name: Unit Tests
+    timeout-minutes: 15
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v7
+      with:
+        path: harness
+        persist-credentials: false
+    - uses: actions/checkout@v7
+      with:
+        repository: Afloat16/thinkrail
+        ref: 27241a387e63b62b1cc8d60b1692d0de49819285
+        path: app
+        persist-credentials: false
+    - name: Apply the exact candidate tree
+      shell: bash
+      working-directory: .
+      run: 'git -C app apply --check "$GITHUB_WORKSPACE/harness/verification/single-pass-git-status/change.patch"
+
+        git -C app apply "$GITHUB_WORKSPACE/harness/verification/single-pass-git-status/change.patch"
+
+        git -C app add packages/server/src/git/SPEC.md packages/server/src/git/diffScope.ts packages/server/src/git/git.ts packages/server/src/git/git.test.ts
+
+        test "$(git -C app write-tree)" = "c56750fe0fb6ffcbf002f978560d2870aeaf8b5b"
+
+        git -C app diff --cached --check'
+    - uses: oven-sh/setup-bun@v2
+      with:
+        bun-version-file: package.json
+    - run: bun install --frozen-lockfile
+    - run: bun run test
+    defaults:
+      run:
+        working-directory: app
+  pi-packages:
+    name: Published packages (vanilla pi and the extension SDK outside the repo)
+    timeout-minutes: 15
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v7
+      with:
+        path: harness
+        persist-credentials: false
+    - uses: actions/checkout@v7
+      with:
+        repository: Afloat16/thinkrail
+        ref: 27241a387e63b62b1cc8d60b1692d0de49819285
+        path: app
+        persist-credentials: false
+    - name: Apply the exact candidate tree
+      shell: bash
+      working-directory: .
+      run: 'git -C app apply --check "$GITHUB_WORKSPACE/harness/verification/single-pass-git-status/change.patch"
+
+        git -C app apply "$GITHUB_WORKSPACE/harness/verification/single-pass-git-status/change.patch"
+
+        git -C app add packages/server/src/git/SPEC.md packages/server/src/git/diffScope.ts packages/server/src/git/git.ts packages/server/src/git/git.test.ts
+
+        test "$(git -C app write-tree)" = "c56750fe0fb6ffcbf002f978560d2870aeaf8b5b"
+
+        git -C app diff --cached --check'
+    - uses: oven-sh/setup-bun@v2
+      with:
+        bun-version-file: package.json
+    - uses: actions/setup-node@v7
+      with:
+        node-version: 22
+    - run: bun install --frozen-lockfile
+    - run: bun run check:pi-packages
+    - run: bun run check:extension-packages
+    defaults:
+      run:
+        working-directory: app
+  e2e-shard:
+    name: E2E (no-agent) shard ${{ matrix.shard }}/3
+    timeout-minutes: 30
+    runs-on: ubuntu-26.04
+    strategy:
+      fail-fast: false
+      matrix:
+        shard:
+        - 1
+        - 2
+        - 3
+    env:
+      THINKRAIL_E2E_JOB_SHARD: ${{ matrix.shard }}/3
+    steps:
+    - uses: actions/checkout@v7
+      with:
+        path: harness
+        persist-credentials: false
+    - uses: actions/checkout@v7
+      with:
+        repository: Afloat16/thinkrail
+        ref: 27241a387e63b62b1cc8d60b1692d0de49819285
+        path: app
+        persist-credentials: false
+    - name: Apply the exact candidate tree
+      shell: bash
+      working-directory: .
+      run: 'git -C app apply --check "$GITHUB_WORKSPACE/harness/verification/single-pass-git-status/change.patch"
+
+        git -C app apply "$GITHUB_WORKSPACE/harness/verification/single-pass-git-status/change.patch"
+
+        git -C app add packages/server/src/git/SPEC.md packages/server/src/git/diffScope.ts packages/server/src/git/git.ts packages/server/src/git/git.test.ts
+
+        test "$(git -C app write-tree)" = "c56750fe0fb6ffcbf002f978560d2870aeaf8b5b"
+
+        git -C app diff --cached --check'
+    - uses: oven-sh/setup-bun@v2
+      with:
+        bun-version-file: package.json
+    - run: bun install --frozen-lockfile
+    - name: Start Playwright Chromium and WebKit download
+      run: .github/scripts/install-playwright.sh start webkit
+    - name: Install WebKit system libraries
+      uses: ./app/.github/actions/apt-packages
+      timeout-minutes: 10
+      with:
+        set: webkit
+    - run: bun run build:web
+    - name: Install Playwright Chromium and WebKit
+      timeout-minutes: 8
+      run: .github/scripts/install-playwright.sh wait webkit
+    - run: bun run e2e
+      env:
+        THINKRAIL_E2E_SKIP_BUILD: '1'
+    - name: Upload Playwright report
+      if: ${{ failure() }}
+      uses: actions/upload-artifact@v7
+      with:
+        name: playwright-report-${{ matrix.shard }}
+        path: app/playwright-report/
+        retention-days: 7
+    defaults:
+      run:
+        working-directory: app
+  binary-windows:
+    name: Binary smoke (windows)
+    timeout-minutes: 20
+    runs-on: windows-latest
+    steps:
+    - uses: actions/checkout@v7
+      with:
+        path: harness
+        persist-credentials: false
+    - uses: actions/checkout@v7
+      with:
+        repository: Afloat16/thinkrail
+        ref: 27241a387e63b62b1cc8d60b1692d0de49819285
+        path: app
+        persist-credentials: false
+    - name: Apply the exact candidate tree
+      shell: bash
+      working-directory: .
+      run: 'git -C app apply --check "$GITHUB_WORKSPACE/harness/verification/single-pass-git-status/change.patch"
+
+        git -C app apply "$GITHUB_WORKSPACE/harness/verification/single-pass-git-status/change.patch"
+
+        git -C app add packages/server/src/git/SPEC.md packages/server/src/git/diffScope.ts packages/server/src/git/git.ts packages/server/src/git/git.test.ts
+
+        test "$(git -C app write-tree)" = "c56750fe0fb6ffcbf002f978560d2870aeaf8b5b"
+
+        git -C app diff --cached --check'
+    - uses: oven-sh/setup-bun@v2
+      with:
+        bun-version-file: package.json
+        no-cache: true
+    - run: bun install --frozen-lockfile
+    - run: bun test packages/spec-graph
+    - run: bun test packages/pi-background-commands
+    - run: bun test packages/server/src/subprocess
+    - name: Keyboard and settings source guards
+      run: bun test packages/ui/keyboard.test.ts packages/server/src/agent/packages/settingsView.test.ts
+    - run: bun run test:windows-paths
+    - name: Native Git combined-diff regressions on Windows
+      run: bun test packages/server/src/git/git.test.ts --test-name-pattern "gitStatus preserves .* paths, binary changes and counts across diff scopes"
+    - run: bun test apps/desktop/src/windowsFrame.test.ts apps/desktop/src/windowChrome.test.ts apps/desktop/src/windowsWindowIcon.test.ts apps/desktop/src/windowsTaskbarIdentity.test.ts
+    - run: bun run build:binary
+    - run: bun run smoke:binary
+    defaults:
+      run:
+        working-directory: app
