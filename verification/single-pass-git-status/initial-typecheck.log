@@ -1,0 +1,809 @@
+﻿2026-11-30T06:36:29.4991112Z Current runner version: '2.338.2'
+2026-11-30T06:36:29.5010052Z ##[group]Runner Image Provisioner
+2026-11-30T06:36:29.5010566Z Hosted Compute Agent
+2026-11-30T06:36:29.5011075Z Version: 20261111.635
+2026-11-30T06:36:29.5011462Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-11-30T06:36:29.5011992Z Build Date: 2026-11-11T01:49:01Z
+2026-11-30T06:36:29.5012404Z Worker ID: {27f7cee7-99c8-4a95-8107-060cf5731770}
+2026-11-30T06:36:29.5012802Z Region: eastus2
+2026-11-30T06:36:29.5013738Z Cloud: Azure
+2026-11-30T06:36:29.5014070Z ##[endgroup]
+2026-11-30T06:36:29.5014969Z ##[group]Operating System
+2026-11-30T06:36:29.5015347Z Ubuntu
+2026-11-30T06:36:29.5015663Z 26.04.1
+2026-11-30T06:36:29.5016050Z LTS
+2026-11-30T06:36:29.5016371Z ##[endgroup]
+2026-11-30T06:36:29.5016766Z ##[group]Runner Image
+2026-11-30T06:36:29.5017144Z Image: ubuntu-26.04
+2026-11-30T06:36:29.5017490Z Version: 20261122.9.1
+2026-11-30T06:36:29.5018313Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261122.9/images/ubuntu/Ubuntu2604-Readme.md
+2026-11-30T06:36:29.5019217Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261122.9
+2026-11-30T06:36:29.5019790Z ##[endgroup]
+2026-11-30T06:36:29.5020443Z ##[group]GITHUB_TOKEN Permissions
+2026-11-30T06:36:29.5021943Z Contents: read
+2026-11-30T06:36:29.5022295Z Metadata: read
+2026-11-30T06:36:29.5022702Z ##[endgroup]
+2026-11-30T06:36:29.5024363Z Secret source: Actions
+2026-11-30T06:36:29.5025085Z Cache mode: write
+2026-11-30T06:36:29.5025644Z Prepare workflow directory
+2026-11-30T06:36:29.5287484Z Prepare all required actions
+2026-11-30T06:36:29.5319679Z Getting action download info
+2026-11-30T06:36:29.6933098Z Download action repository 'actions/checkout@v7' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-11-30T06:36:29.7594395Z Download action repository 'oven-sh/setup-bun@v2' (SHA:0c5077e51419868618aeaa5fe8019c62421857d6)
+2026-11-30T06:36:29.9058491Z Download action repository 'actions/setup-node@v7' (SHA:949feb2413d6458794dcd2491c4babbbce0c15c1)
+2026-11-30T06:36:30.0591380Z Complete job name: Lint & Typecheck
+2026-11-30T06:36:30.1131056Z ##[group]Run actions/checkout@v7
+2026-11-30T06:36:30.1131472Z with:
+2026-11-30T06:36:30.1131709Z   path: harness
+2026-11-30T06:36:30.1131971Z   persist-credentials: false
+2026-11-30T06:36:30.1132258Z   repository: Afloat16/thinkrail
+2026-11-30T06:36:30.1134638Z   token: ***
+2026-11-30T06:36:30.1134885Z   ssh-strict: true
+2026-11-30T06:36:30.1135133Z   ssh-user: git
+2026-11-30T06:36:30.1135369Z   clean: true
+2026-11-30T06:36:30.1135619Z   sparse-checkout-cone-mode: true
+2026-11-30T06:36:30.1135907Z   fetch-depth: 1
+2026-11-30T06:36:30.1136147Z   fetch-tags: false
+2026-11-30T06:36:30.1136397Z   show-progress: true
+2026-11-30T06:36:30.1136645Z   lfs: false
+2026-11-30T06:36:30.1136873Z   submodules: false
+2026-11-30T06:36:30.1137125Z   set-safe-directory: true
+2026-11-30T06:36:30.1137408Z   allow-unsafe-pr-checkout: false
+2026-11-30T06:36:30.1137768Z env:
+2026-11-30T06:36:30.1137990Z   CI: true
+2026-11-30T06:36:30.1138228Z   NODE_ENV: test
+2026-11-30T06:36:30.1138486Z   DO_NOT_TRACK: 1
+2026-11-30T06:36:30.1138733Z   TURBO_TELEMETRY_DISABLED: 1
+2026-11-30T06:36:30.1139003Z ##[endgroup]
+2026-11-30T06:36:30.3331110Z Syncing repository: Afloat16/thinkrail
+2026-11-30T06:36:30.3332194Z ##[group]Getting Git version info
+2026-11-30T06:36:30.3332609Z Working directory is '/home/runner/work/thinkrail/thinkrail/harness'
+2026-11-30T06:36:30.3333198Z [command]/usr/bin/git version
+2026-11-30T06:36:30.3361322Z git version 2.56.1
+2026-11-30T06:36:30.3374742Z ##[endgroup]
+2026-11-30T06:36:30.3381727Z Temporarily overriding HOME='/home/runner/work/_temp/4f225a4e-055a-49e9-b348-280d42a1d983' before making global git config changes
+2026-11-30T06:36:30.3382942Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-30T06:36:30.3387933Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/thinkrail/thinkrail/harness
+2026-11-30T06:36:30.3440286Z ##[group]Determining repository object format
+2026-11-30T06:36:30.3441676Z ##[endgroup]
+2026-11-30T06:36:30.3442093Z ##[group]Initializing the repository
+2026-11-30T06:36:30.3445250Z [command]/usr/bin/git init /home/runner/work/thinkrail/thinkrail/harness
+2026-11-30T06:36:30.3519992Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-11-30T06:36:30.3520687Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-11-30T06:36:30.3521247Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-11-30T06:36:30.3521688Z hint: call:
+2026-11-30T06:36:30.3521913Z hint:
+2026-11-30T06:36:30.3522216Z hint: 	git config --global init.defaultBranch <name>
+2026-11-30T06:36:30.3522556Z hint:
+2026-11-30T06:36:30.3522875Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-11-30T06:36:30.3523564Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-11-30T06:36:30.3523993Z hint:
+2026-11-30T06:36:30.3524229Z hint: 	git branch -m <name>
+2026-11-30T06:36:30.3524521Z hint:
+2026-11-30T06:36:30.3524877Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-11-30T06:36:30.3535411Z Initialized empty Git repository in /home/runner/work/thinkrail/thinkrail/harness/.git/
+2026-11-30T06:36:30.3544276Z [command]/usr/bin/git remote add origin https://github.com/Afloat16/thinkrail
+2026-11-30T06:36:30.3583862Z ##[endgroup]
+2026-11-30T06:36:30.3584298Z ##[group]Disabling automatic garbage collection
+2026-11-30T06:36:30.3586516Z [command]/usr/bin/git config --local gc.auto 0
+2026-11-30T06:36:30.3645416Z ##[endgroup]
+2026-11-30T06:36:30.3646226Z ##[group]Setting up auth
+2026-11-30T06:36:30.3647269Z Removing SSH command configuration
+2026-11-30T06:36:30.3648154Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-30T06:36:30.3675492Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-30T06:36:30.4025658Z Removing HTTP extra header
+2026-11-30T06:36:30.4029961Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-30T06:36:30.4060078Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-30T06:36:30.4275282Z Removing includeIf entries pointing to credentials config files
+2026-11-30T06:36:30.4280060Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T06:36:30.4312720Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-30T06:36:30.4526848Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-70589de5-9b06-4309-80b9-a2b7cb728817.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-11-30T06:36:30.4557325Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/thinkrail/thinkrail/harness/.git.path /home/runner/work/_temp/git-credentials-70589de5-9b06-4309-80b9-a2b7cb728817.config
+2026-11-30T06:36:30.4583750Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/thinkrail/thinkrail/harness/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-70589de5-9b06-4309-80b9-a2b7cb728817.config
+2026-11-30T06:36:30.4610932Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/harness/.git.path /github/runner_temp/git-credentials-70589de5-9b06-4309-80b9-a2b7cb728817.config
+2026-11-30T06:36:30.4636754Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/harness/.git/worktrees/*.path /github/runner_temp/git-credentials-70589de5-9b06-4309-80b9-a2b7cb728817.config
+2026-11-30T06:36:30.4661070Z ##[endgroup]
+2026-11-30T06:36:30.4661494Z ##[group]Fetching the repository
+2026-11-30T06:36:30.4665919Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +9b2bcc8f835cf1106442e4b4b91cced07ff70443:refs/remotes/origin/validation/single-pass-git-status-20261130b
+2026-11-30T06:36:32.3425201Z From https://github.com/Afloat16/thinkrail
+2026-11-30T06:36:32.3426580Z  * [new ref]         9b2bcc8f835cf1106442e4b4b91cced07ff70443 -> origin/validation/single-pass-git-status-20261130b
+2026-11-30T06:36:32.3436653Z [command]/usr/bin/git branch --list --remote origin/validation/single-pass-git-status-20261130b
+2026-11-30T06:36:32.3460551Z   origin/validation/single-pass-git-status-20261130b
+2026-11-30T06:36:32.3466107Z [command]/usr/bin/git rev-parse refs/remotes/origin/validation/single-pass-git-status-20261130b
+2026-11-30T06:36:32.3487802Z 9b2bcc8f835cf1106442e4b4b91cced07ff70443
+2026-11-30T06:36:32.3491324Z ##[endgroup]
+2026-11-30T06:36:32.3492023Z ##[group]Determining the checkout info
+2026-11-30T06:36:32.3496017Z ##[endgroup]
+2026-11-30T06:36:32.3502525Z [command]/usr/bin/git sparse-checkout disable
+2026-11-30T06:36:32.3540109Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-11-30T06:36:32.3566621Z ##[group]Checking out the ref
+2026-11-30T06:36:32.3569553Z [command]/usr/bin/git checkout --progress --force -B validation/single-pass-git-status-20261130b refs/remotes/origin/validation/single-pass-git-status-20261130b
+2026-11-30T06:36:32.6107429Z Switched to a new branch 'validation/single-pass-git-status-20261130b'
+2026-11-30T06:36:32.6120873Z branch 'validation/single-pass-git-status-20261130b' set up to track 'origin/validation/single-pass-git-status-20261130b'.
+2026-11-30T06:36:32.6125897Z ##[endgroup]
+2026-11-30T06:36:32.6173218Z [command]/usr/bin/git log -1 --format=%H
+2026-11-30T06:36:32.6197999Z 9b2bcc8f835cf1106442e4b4b91cced07ff70443
+2026-11-30T06:36:32.6209355Z ##[group]Removing auth
+2026-11-30T06:36:32.6210035Z Removing SSH command configuration
+2026-11-30T06:36:32.6211040Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-30T06:36:32.6241162Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-30T06:36:32.6464542Z Removing HTTP extra header
+2026-11-30T06:36:32.6466628Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-30T06:36:32.6494633Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-30T06:36:32.6711454Z Removing includeIf entries pointing to credentials config files
+2026-11-30T06:36:32.6713101Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T06:36:32.6743275Z includeif.gitdir:/home/runner/work/thinkrail/thinkrail/harness/.git.path
+2026-11-30T06:36:32.6745875Z includeif.gitdir:/home/runner/work/thinkrail/thinkrail/harness/.git/worktrees/*.path
+2026-11-30T06:36:32.6748082Z includeif.gitdir:/github/workspace/harness/.git.path
+2026-11-30T06:36:32.6749661Z includeif.gitdir:/github/workspace/harness/.git/worktrees/*.path
+2026-11-30T06:36:32.6752901Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/thinkrail/thinkrail/harness/.git.path
+2026-11-30T06:36:32.6772483Z /home/runner/work/_temp/git-credentials-70589de5-9b06-4309-80b9-a2b7cb728817.config
+2026-11-30T06:36:32.6788465Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/thinkrail/thinkrail/harness/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-70589de5\-9b06\-4309\-80b9\-a2b7cb728817\.config
+2026-11-30T06:36:32.6817840Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/thinkrail/thinkrail/harness/.git/worktrees/*.path
+2026-11-30T06:36:32.6839262Z /home/runner/work/_temp/git-credentials-70589de5-9b06-4309-80b9-a2b7cb728817.config
+2026-11-30T06:36:32.6848319Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/thinkrail/thinkrail/harness/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-70589de5\-9b06\-4309\-80b9\-a2b7cb728817\.config
+2026-11-30T06:36:32.6877330Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/harness/.git.path
+2026-11-30T06:36:32.6898230Z /github/runner_temp/git-credentials-70589de5-9b06-4309-80b9-a2b7cb728817.config
+2026-11-30T06:36:32.6904955Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/harness/.git.path \/github\/runner_temp\/git\-credentials\-70589de5\-9b06\-4309\-80b9\-a2b7cb728817\.config
+2026-11-30T06:36:32.6934169Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/harness/.git/worktrees/*.path
+2026-11-30T06:36:32.6953939Z /github/runner_temp/git-credentials-70589de5-9b06-4309-80b9-a2b7cb728817.config
+2026-11-30T06:36:32.6961488Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/harness/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-70589de5\-9b06\-4309\-80b9\-a2b7cb728817\.config
+2026-11-30T06:36:32.7033807Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-30T06:36:32.7248700Z Removing credentials config '/home/runner/work/_temp/git-credentials-70589de5-9b06-4309-80b9-a2b7cb728817.config'
+2026-11-30T06:36:32.7260167Z ##[endgroup]
+2026-11-30T06:36:32.7523224Z ##[group]Run actions/checkout@v7
+2026-11-30T06:36:32.7523990Z with:
+2026-11-30T06:36:32.7524507Z   repository: Afloat16/thinkrail
+2026-11-30T06:36:32.7525197Z   ref: 27241a387e63b62b1cc8d60b1692d0de49819285
+2026-11-30T06:36:32.7525914Z   path: app
+2026-11-30T06:36:32.7526442Z   persist-credentials: false
+2026-11-30T06:36:32.7531984Z   token: ***
+2026-11-30T06:36:32.7532499Z   ssh-strict: true
+2026-11-30T06:36:32.7533036Z   ssh-user: git
+2026-11-30T06:36:32.7533641Z   clean: true
+2026-11-30T06:36:32.7534219Z   sparse-checkout-cone-mode: true
+2026-11-30T06:36:32.7534869Z   fetch-depth: 1
+2026-11-30T06:36:32.7535395Z   fetch-tags: false
+2026-11-30T06:36:32.7535935Z   show-progress: true
+2026-11-30T06:36:32.7536484Z   lfs: false
+2026-11-30T06:36:32.7536990Z   submodules: false
+2026-11-30T06:36:32.7537546Z   set-safe-directory: true
+2026-11-30T06:36:32.7538180Z   allow-unsafe-pr-checkout: false
+2026-11-30T06:36:32.7538832Z env:
+2026-11-30T06:36:32.7539306Z   CI: true
+2026-11-30T06:36:32.7539822Z   NODE_ENV: test
+2026-11-30T06:36:32.7540345Z   DO_NOT_TRACK: 1
+2026-11-30T06:36:32.7540889Z   TURBO_TELEMETRY_DISABLED: 1
+2026-11-30T06:36:32.7541492Z ##[endgroup]
+2026-11-30T06:36:32.8118315Z Syncing repository: Afloat16/thinkrail
+2026-11-30T06:36:32.8120364Z ##[group]Getting Git version info
+2026-11-30T06:36:32.8121866Z Working directory is '/home/runner/work/thinkrail/thinkrail/app'
+2026-11-30T06:36:32.8154914Z [command]/usr/bin/git version
+2026-11-30T06:36:32.8190275Z git version 2.56.1
+2026-11-30T06:36:32.8203456Z ##[endgroup]
+2026-11-30T06:36:32.8210509Z Temporarily overriding HOME='/home/runner/work/_temp/a8d03a32-8e93-4e44-a599-424eb3271fbd' before making global git config changes
+2026-11-30T06:36:32.8213272Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-30T06:36:32.8215109Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/thinkrail/thinkrail/app
+2026-11-30T06:36:32.8245792Z ##[group]Determining repository object format
+2026-11-30T06:36:32.8247556Z ##[endgroup]
+2026-11-30T06:36:32.8249107Z ##[group]Initializing the repository
+2026-11-30T06:36:32.8250590Z [command]/usr/bin/git init /home/runner/work/thinkrail/thinkrail/app
+2026-11-30T06:36:32.8293783Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-11-30T06:36:32.8295162Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-11-30T06:36:32.8296347Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-11-30T06:36:32.8297497Z hint: call:
+2026-11-30T06:36:32.8297967Z hint:
+2026-11-30T06:36:32.8298560Z hint: 	git config --global init.defaultBranch <name>
+2026-11-30T06:36:32.8299286Z hint:
+2026-11-30T06:36:32.8299992Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-11-30T06:36:32.8301155Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-11-30T06:36:32.8302043Z hint:
+2026-11-30T06:36:32.8302548Z hint: 	git branch -m <name>
+2026-11-30T06:36:32.8303120Z hint:
+2026-11-30T06:36:32.8304036Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-11-30T06:36:32.8305328Z Initialized empty Git repository in /home/runner/work/thinkrail/thinkrail/app/.git/
+2026-11-30T06:36:32.8312672Z [command]/usr/bin/git remote add origin https://github.com/Afloat16/thinkrail
+2026-11-30T06:36:32.8344844Z ##[endgroup]
+2026-11-30T06:36:32.8346382Z ##[group]Disabling automatic garbage collection
+2026-11-30T06:36:32.8347766Z [command]/usr/bin/git config --local gc.auto 0
+2026-11-30T06:36:32.8379565Z ##[endgroup]
+2026-11-30T06:36:32.8380874Z ##[group]Setting up auth
+2026-11-30T06:36:32.8381845Z Removing SSH command configuration
+2026-11-30T06:36:32.8383866Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-30T06:36:32.8419371Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-30T06:36:32.8670214Z Removing HTTP extra header
+2026-11-30T06:36:32.8674323Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-30T06:36:32.8708528Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-30T06:36:32.8919737Z Removing includeIf entries pointing to credentials config files
+2026-11-30T06:36:32.8923231Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T06:36:32.8956408Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-30T06:36:32.9162980Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-1d2ce0d3-b396-4d08-a6bf-460c73f817fa.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-11-30T06:36:32.9191491Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/thinkrail/thinkrail/app/.git.path /home/runner/work/_temp/git-credentials-1d2ce0d3-b396-4d08-a6bf-460c73f817fa.config
+2026-11-30T06:36:32.9216804Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/thinkrail/thinkrail/app/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-1d2ce0d3-b396-4d08-a6bf-460c73f817fa.config
+2026-11-30T06:36:32.9241347Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/app/.git.path /github/runner_temp/git-credentials-1d2ce0d3-b396-4d08-a6bf-460c73f817fa.config
+2026-11-30T06:36:32.9266389Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/app/.git/worktrees/*.path /github/runner_temp/git-credentials-1d2ce0d3-b396-4d08-a6bf-460c73f817fa.config
+2026-11-30T06:36:32.9289477Z ##[endgroup]
+2026-11-30T06:36:32.9290352Z ##[group]Fetching the repository
+2026-11-30T06:36:32.9293772Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 27241a387e63b62b1cc8d60b1692d0de49819285
+2026-11-30T06:36:34.7203617Z From https://github.com/Afloat16/thinkrail
+2026-11-30T06:36:34.7204160Z  * branch            27241a387e63b62b1cc8d60b1692d0de49819285 -> FETCH_HEAD
+2026-11-30T06:36:34.7212021Z [command]/usr/bin/git rev-parse --verify --quiet 27241a387e63b62b1cc8d60b1692d0de49819285^{object}
+2026-11-30T06:36:34.7238589Z 27241a387e63b62b1cc8d60b1692d0de49819285
+2026-11-30T06:36:34.7242064Z ##[endgroup]
+2026-11-30T06:36:34.7242422Z ##[group]Determining the checkout info
+2026-11-30T06:36:34.7242947Z ##[endgroup]
+2026-11-30T06:36:34.7246083Z [command]/usr/bin/git sparse-checkout disable
+2026-11-30T06:36:34.7281849Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-11-30T06:36:34.7339424Z ##[group]Checking out the ref
+2026-11-30T06:36:34.7342416Z [command]/usr/bin/git checkout --progress --force 27241a387e63b62b1cc8d60b1692d0de49819285
+2026-11-30T06:36:34.9503775Z Note: switching to '27241a387e63b62b1cc8d60b1692d0de49819285'.
+2026-11-30T06:36:34.9504155Z 
+2026-11-30T06:36:34.9504351Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-11-30T06:36:34.9504769Z changes and commit them, and you can discard any commits you make in this
+2026-11-30T06:36:34.9505234Z state without impacting any branches by switching back to a branch.
+2026-11-30T06:36:34.9505477Z 
+2026-11-30T06:36:34.9505636Z If you want to create a new branch to retain commits you create, you may
+2026-11-30T06:36:34.9506062Z do so (now or later) by using -c with the switch command. Example:
+2026-11-30T06:36:34.9506307Z 
+2026-11-30T06:36:34.9506417Z   git switch -c <new-branch-name>
+2026-11-30T06:36:34.9506615Z 
+2026-11-30T06:36:34.9506739Z Or undo this operation with:
+2026-11-30T06:36:34.9506881Z 
+2026-11-30T06:36:34.9506965Z   git switch -
+2026-11-30T06:36:34.9507074Z 
+2026-11-30T06:36:34.9507519Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-11-30T06:36:34.9507774Z 
+2026-11-30T06:36:34.9508075Z HEAD is now at 27241a3 feat(review): configurable number of automatic fix rounds (default 3) (#1542)
+2026-11-30T06:36:34.9524723Z ##[endgroup]
+2026-11-30T06:36:34.9557557Z [command]/usr/bin/git log -1 --format=%H
+2026-11-30T06:36:34.9583586Z 27241a387e63b62b1cc8d60b1692d0de49819285
+2026-11-30T06:36:34.9591932Z ##[group]Removing auth
+2026-11-30T06:36:34.9592218Z Removing SSH command configuration
+2026-11-30T06:36:34.9595217Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-30T06:36:34.9624759Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-30T06:36:34.9851458Z Removing HTTP extra header
+2026-11-30T06:36:34.9864226Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-30T06:36:34.9884632Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-30T06:36:35.0102938Z Removing includeIf entries pointing to credentials config files
+2026-11-30T06:36:35.0106625Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T06:36:35.0129018Z includeif.gitdir:/home/runner/work/thinkrail/thinkrail/app/.git.path
+2026-11-30T06:36:35.0129617Z includeif.gitdir:/home/runner/work/thinkrail/thinkrail/app/.git/worktrees/*.path
+2026-11-30T06:36:35.0129989Z includeif.gitdir:/github/workspace/app/.git.path
+2026-11-30T06:36:35.0130375Z includeif.gitdir:/github/workspace/app/.git/worktrees/*.path
+2026-11-30T06:36:35.0154377Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/thinkrail/thinkrail/app/.git.path
+2026-11-30T06:36:35.0159674Z /home/runner/work/_temp/git-credentials-1d2ce0d3-b396-4d08-a6bf-460c73f817fa.config
+2026-11-30T06:36:35.0167208Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/thinkrail/thinkrail/app/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-1d2ce0d3\-b396\-4d08\-a6bf\-460c73f817fa\.config
+2026-11-30T06:36:35.0201876Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/thinkrail/thinkrail/app/.git/worktrees/*.path
+2026-11-30T06:36:35.0221463Z /home/runner/work/_temp/git-credentials-1d2ce0d3-b396-4d08-a6bf-460c73f817fa.config
+2026-11-30T06:36:35.0227526Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/thinkrail/thinkrail/app/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-1d2ce0d3\-b396\-4d08\-a6bf\-460c73f817fa\.config
+2026-11-30T06:36:35.0256791Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/app/.git.path
+2026-11-30T06:36:35.0276273Z /github/runner_temp/git-credentials-1d2ce0d3-b396-4d08-a6bf-460c73f817fa.config
+2026-11-30T06:36:35.0281501Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/app/.git.path \/github\/runner_temp\/git\-credentials\-1d2ce0d3\-b396\-4d08\-a6bf\-460c73f817fa\.config
+2026-11-30T06:36:35.0309132Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/app/.git/worktrees/*.path
+2026-11-30T06:36:35.0327760Z /github/runner_temp/git-credentials-1d2ce0d3-b396-4d08-a6bf-460c73f817fa.config
+2026-11-30T06:36:35.0332181Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/app/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-1d2ce0d3\-b396\-4d08\-a6bf\-460c73f817fa\.config
+2026-11-30T06:36:35.0359823Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-30T06:36:35.0567611Z Removing credentials config '/home/runner/work/_temp/git-credentials-1d2ce0d3-b396-4d08-a6bf-460c73f817fa.config'
+2026-11-30T06:36:35.0575995Z ##[endgroup]
+2026-11-30T06:36:35.0686111Z ##[group]Run git -C app apply --check "$GITHUB_WORKSPACE/harness/verification/single-pass-git-status/change.patch"
+2026-11-30T06:36:35.0686597Z [36;1mgit -C app apply --check "$GITHUB_WORKSPACE/harness/verification/single-pass-git-status/change.patch"[0m
+2026-11-30T06:36:35.0686988Z [36;1mgit -C app apply "$GITHUB_WORKSPACE/harness/verification/single-pass-git-status/change.patch"[0m
+2026-11-30T06:36:35.0687472Z [36;1mgit -C app add packages/server/src/git/SPEC.md packages/server/src/git/diffScope.ts packages/server/src/git/git.ts packages/server/src/git/git.test.ts[0m
+2026-11-30T06:36:35.0687918Z [36;1mtest "$(git -C app write-tree)" = "c56750fe0fb6ffcbf002f978560d2870aeaf8b5b"[0m
+2026-11-30T06:36:35.0688158Z [36;1mgit -C app diff --cached --check[0m
+2026-11-30T06:36:35.0718802Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-30T06:36:35.0719001Z env:
+2026-11-30T06:36:35.0719113Z   CI: true
+2026-11-30T06:36:35.0719221Z   NODE_ENV: test
+2026-11-30T06:36:35.0719374Z   DO_NOT_TRACK: 1
+2026-11-30T06:36:35.0719496Z   TURBO_TELEMETRY_DISABLED: 1
+2026-11-30T06:36:35.0719635Z ##[endgroup]
+2026-11-30T06:36:35.3246105Z ##[group]Run oven-sh/setup-bun@v2
+2026-11-30T06:36:35.3246266Z with:
+2026-11-30T06:36:35.3246393Z   bun-version-file: package.json
+2026-11-30T06:36:35.3246538Z   no-cache: false
+2026-11-30T06:36:35.3247899Z   token: ***
+2026-11-30T06:36:35.3248008Z env:
+2026-11-30T06:36:35.3248110Z   CI: true
+2026-11-30T06:36:35.3248214Z   NODE_ENV: test
+2026-11-30T06:36:35.3248338Z   DO_NOT_TRACK: 1
+2026-11-30T06:36:35.3248455Z   TURBO_TELEMETRY_DISABLED: 1
+2026-11-30T06:36:35.3248588Z ##[endgroup]
+2026-11-30T06:36:35.4298617Z ##[warning]File /home/runner/work/thinkrail/thinkrail/package.json not found
+2026-11-30T06:36:35.7694592Z Downloading a new version of Bun: https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-linux-x64.zip
+2026-11-30T06:36:36.0000465Z [command]/usr/bin/unzip -o -q /home/runner/work/_temp/29e4ca3e-94d3-4946-8b44-5baf47e43f3e.zip
+2026-11-30T06:36:36.6482755Z [command]/home/runner/.bun/bin/bun --revision
+2026-11-30T06:36:36.6534591Z 1.4.5+a7733435c
+2026-11-30T06:36:36.6696569Z ##[group]Run actions/setup-node@v7
+2026-11-30T06:36:36.6696728Z with:
+2026-11-30T06:36:36.6696845Z   node-version: 22
+2026-11-30T06:36:36.6696965Z   check-latest: false
+2026-11-30T06:36:36.6698281Z   token: ***
+2026-11-30T06:36:36.6698405Z   package-manager-cache: true
+2026-11-30T06:36:36.6698544Z env:
+2026-11-30T06:36:36.6698651Z   CI: true
+2026-11-30T06:36:36.6698757Z   NODE_ENV: test
+2026-11-30T06:36:36.6699016Z   DO_NOT_TRACK: 1
+2026-11-30T06:36:36.6699140Z   TURBO_TELEMETRY_DISABLED: 1
+2026-11-30T06:36:36.6699272Z ##[endgroup]
+2026-11-30T06:36:36.7525238Z Found in cache @ /opt/hostedtoolcache/node/22.23.5/x64
+2026-11-30T06:36:36.8167711Z ##[group]Environment details
+2026-11-30T06:36:37.0402871Z node: v22.23.5
+2026-11-30T06:36:37.0403144Z npm: 10.9.9
+2026-11-30T06:36:37.0403282Z yarn: 1.22.22
+2026-11-30T06:36:37.0403786Z ##[endgroup]
+2026-11-30T06:36:37.0509694Z ##[group]Run bun install --frozen-lockfile
+2026-11-30T06:36:37.0509901Z [36;1mbun install --frozen-lockfile[0m
+2026-11-30T06:36:37.0542238Z shell: /usr/bin/bash -e {0}
+2026-11-30T06:36:37.0542386Z env:
+2026-11-30T06:36:37.0542495Z   CI: true
+2026-11-30T06:36:37.0542602Z   NODE_ENV: test
+2026-11-30T06:36:37.0542719Z   DO_NOT_TRACK: 1
+2026-11-30T06:36:37.0542842Z   TURBO_TELEMETRY_DISABLED: 1
+2026-11-30T06:36:37.0542987Z ##[endgroup]
+2026-11-30T06:36:37.0624175Z bun install v1.4.5 (a7733435c)
+2026-11-30T06:36:37.0694597Z Resolving dependencies
+2026-11-30T06:36:37.0694985Z Resolved, downloaded and extracted [3]
+2026-11-30T06:36:41.0063752Z 
+2026-11-30T06:36:41.0066162Z $ husky
+2026-11-30T06:36:41.0494487Z 
+2026-11-30T06:36:41.0494950Z + @biomejs/biome@2.6.3
+2026-11-30T06:36:41.0495299Z + @changesets/changelog-github@1.0.1
+2026-11-30T06:36:41.0495563Z + @changesets/cli@3.0.3
+2026-11-30T06:36:41.0495854Z + @earendil-works/pi-coding-agent@1.6.1
+2026-11-30T06:36:41.0496203Z + @playwright/test@1.61.0
+2026-11-30T06:36:41.0496421Z + @types/bun@1.4.4
+2026-11-30T06:36:41.0496616Z + husky@9.1.7
+2026-11-30T06:36:41.0496844Z + mdast-util-from-markdown@2.1.0
+2026-11-30T06:36:41.0497101Z + oxc-parser@0.155.0
+2026-11-30T06:36:41.0497305Z + turbo@2.11.10
+2026-11-30T06:36:41.0497495Z + typescript@7.1.0-beta
+2026-11-30T06:36:41.0497614Z 
+2026-11-30T06:36:41.0497739Z 1030 packages installed [3.99s]
+2026-11-30T06:36:41.0497876Z 
+2026-11-30T06:36:41.0498085Z Blocked 2 postinstalls. Run `bun pm untrusted` for details.
+2026-11-30T06:36:41.0666461Z ##[group]Run bun run check:deps
+2026-11-30T06:36:41.0666641Z [36;1mbun run check:deps[0m
+2026-11-30T06:36:41.0693259Z shell: /usr/bin/bash -e {0}
+2026-11-30T06:36:41.0693553Z env:
+2026-11-30T06:36:41.0693654Z   CI: true
+2026-11-30T06:36:41.0693757Z   NODE_ENV: test
+2026-11-30T06:36:41.0693869Z   DO_NOT_TRACK: 1
+2026-11-30T06:36:41.0693991Z   TURBO_TELEMETRY_DISABLED: 1
+2026-11-30T06:36:41.0694127Z ##[endgroup]
+2026-11-30T06:36:41.0796849Z $ bun scripts/check-catalog.ts
+2026-11-30T06:36:41.0901112Z check-catalog: OK (35 catalog entries enforced)
+2026-11-30T06:36:41.0962018Z ##[group]Run bun run check:boundaries
+2026-11-30T06:36:41.0962210Z [36;1mbun run check:boundaries[0m
+2026-11-30T06:36:41.0993186Z shell: /usr/bin/bash -e {0}
+2026-11-30T06:36:41.0993470Z env:
+2026-11-30T06:36:41.0993588Z   CI: true
+2026-11-30T06:36:41.0993694Z   NODE_ENV: test
+2026-11-30T06:36:41.0993810Z   DO_NOT_TRACK: 1
+2026-11-30T06:36:41.0993934Z   TURBO_TELEMETRY_DISABLED: 1
+2026-11-30T06:36:41.0994072Z ##[endgroup]
+2026-11-30T06:36:41.1097378Z $ bun test scripts/checkModuleBoundaries.test.ts && bun scripts/check-module-boundaries.ts
+2026-11-30T06:36:41.1115945Z bun test v1.4.5 (a7733435c)
+2026-11-30T06:36:41.1180582Z 
+2026-11-30T06:36:41.1181004Z ##[group]scripts/checkModuleBoundaries.test.ts:
+2026-11-30T06:36:41.1351126Z (pass) accepts the declared package rings and thin launcher edges [8.01ms]
+2026-11-30T06:36:41.1376608Z (pass) keeps DAG orchestration portable and out of delegation and the unbundled host [2.59ms]
+2026-11-30T06:36:41.1396094Z (pass) keeps background commands portable and out of browser imports [1.97ms]
+2026-11-30T06:36:41.1418725Z (pass) keeps published pi packages free of host imports and unwired from the host until their wiring PR [2.26ms]
+2026-11-30T06:36:41.1449379Z (pass) keeps artifact test infrastructure out of product code [1.94ms]
+2026-11-30T06:36:41.1464357Z (pass) ignores generated framework files without excluding desktop source [2.03ms]
+2026-11-30T06:36:41.1485867Z (pass) rejects manifest, type-only, dynamic, CommonJS, and relative cross-boundary edges [2.58ms]
+2026-11-30T06:36:41.1503148Z (pass) scans JSX in plain JavaScript sources [1.84ms]
+2026-11-30T06:36:41.1522740Z (pass) parses .cjs sources as CommonJS [1.95ms]
+2026-11-30T06:36:41.1540090Z (pass) fails on a source file it cannot parse [1.74ms]
+2026-11-30T06:36:41.1572525Z (pass) rejects extension half crossings via side effect [3.22ms]
+2026-11-30T06:36:41.1599693Z (pass) rejects extension half crossings via type import [2.71ms]
+2026-11-30T06:36:41.1626823Z (pass) rejects extension half crossings via inline type [2.72ms]
+2026-11-30T06:36:41.1653680Z (pass) rejects extension half crossings via re-export [2.66ms]
+2026-11-30T06:36:41.1680127Z (pass) rejects extension half crossings via type re-export [2.65ms]
+2026-11-30T06:36:41.1715040Z (pass) rejects extension half crossings via inline type re-export [2.85ms]
+2026-11-30T06:36:41.1738239Z (pass) rejects extension half crossings via dynamic import [2.95ms]
+2026-11-30T06:36:41.1788487Z (pass) rejects extension half crossings via template import [2.86ms]
+2026-11-30T06:36:41.1814243Z (pass) rejects extension half crossings via require [3.64ms]
+2026-11-30T06:36:41.1863995Z (pass) rejects extension half crossings via import equals [4.38ms]
+2026-11-30T06:36:41.1880129Z (pass) rejects extension half crossings via import type expression [3.25ms]
+2026-11-30T06:36:41.1900884Z (pass) apps/web rejects extension entry  [2.08ms]
+2026-11-30T06:36:41.1919841Z (pass) apps/web rejects extension entry /server [1.89ms]
+2026-11-30T06:36:41.1938778Z (pass) apps/web rejects extension entry /web/internal [1.89ms]
+2026-11-30T06:36:41.1957857Z (pass) apps/web rejects extension entry /server/internal [1.90ms]
+2026-11-30T06:36:41.1976287Z (pass) apps/web rejects extension entry /web/../server [1.84ms]
+2026-11-30T06:36:41.1995455Z (pass) apps/web rejects extension entry /web/index.ts [1.91ms]
+2026-11-30T06:36:41.2014184Z (pass) apps/web rejects extension entry /server/index.ts [1.86ms]
+2026-11-30T06:36:41.2033225Z (pass) apps/web rejects relative imports even into the correct extension half [1.89ms]
+2026-11-30T06:36:41.2051739Z (pass) packages/server rejects extension entry  [1.85ms]
+2026-11-30T06:36:41.2071426Z (pass) packages/server rejects extension entry /web [1.96ms]
+2026-11-30T06:36:41.2089992Z (pass) packages/server rejects extension entry /web/internal [1.85ms]
+2026-11-30T06:36:41.2109374Z (pass) packages/server rejects extension entry /server/internal [1.88ms]
+2026-11-30T06:36:41.2128350Z (pass) packages/server rejects extension entry /web/../server [1.94ms]
+2026-11-30T06:36:41.2148635Z (pass) packages/server rejects extension entry /web/index.ts [2.01ms]
+2026-11-30T06:36:41.2167868Z (pass) packages/server rejects extension entry /server/index.ts [1.94ms]
+2026-11-30T06:36:41.2186609Z (pass) packages/server rejects relative imports even into the correct extension half [1.86ms]
+2026-11-30T06:36:41.2209169Z (pass) discovers new pi and ThinkRail extensions and rejects host and sibling dependencies [2.24ms]
+2026-11-30T06:36:41.2228111Z (pass) checks discovered SDK and extension manifest dependencies edges [1.90ms]
+2026-11-30T06:36:41.2246187Z (pass) checks discovered SDK and extension manifest devDependencies edges [1.81ms]
+2026-11-30T06:36:41.2264049Z (pass) checks discovered SDK and extension manifest optionalDependencies edges [1.78ms]
+2026-11-30T06:36:41.2281659Z (pass) checks discovered SDK and extension manifest peerDependencies edges [1.75ms]
+2026-11-30T06:36:41.2303191Z (pass) SDK sources cannot reach host internals or each other [2.15ms]
+2026-11-30T06:36:41.2322540Z (pass) apps/web/src/leak.ts rejects extension-api entry  [1.93ms]
+2026-11-30T06:36:41.2341072Z (pass) apps/web/src/leak.ts rejects extension-api entry /server [1.85ms]
+2026-11-30T06:36:41.2359779Z (pass) apps/web/src/leak.ts rejects extension-api entry /web/helpers [1.85ms]
+2026-11-30T06:36:41.2378153Z (pass) apps/web/src/leak.ts rejects extension-api entry /web/../server [1.84ms]
+2026-11-30T06:36:41.2396723Z (pass) apps/web/src/leak.ts rejects extension-api relative bypass [1.85ms]
+2026-11-30T06:36:41.2415096Z (pass) thinkrail-extensions/future/web/leak.ts rejects extension-api entry  [1.83ms]
+2026-11-30T06:36:41.2433158Z (pass) thinkrail-extensions/future/web/leak.ts rejects extension-api entry /server [1.79ms]
+2026-11-30T06:36:41.2452043Z (pass) thinkrail-extensions/future/web/leak.ts rejects extension-api entry /web/helpers [1.87ms]
+2026-11-30T06:36:41.2472539Z (pass) thinkrail-extensions/future/web/leak.ts rejects extension-api entry /web/../server [2.05ms]
+2026-11-30T06:36:41.2491571Z (pass) thinkrail-extensions/future/web/leak.ts rejects extension-api relative bypass [1.90ms]
+2026-11-30T06:36:41.2510653Z (pass) apps/web/src/chat/leak.ts cannot import the installed-extension contract [1.91ms]
+2026-11-30T06:36:41.2529971Z (pass) packages/server/src/agent/leak.ts cannot import the installed-extension contract [1.92ms]
+2026-11-30T06:36:41.2550520Z (pass) packages/server/src/extensions/leak.ts cannot import the installed-extension contract [2.05ms]
+2026-11-30T06:36:41.2569175Z (pass) thinkrail-extensions/future/web/leak.ts cannot import the installed-extension contract [1.86ms]
+2026-11-30T06:36:41.2587552Z (pass) thinkrail-extensions/future/server/leak.ts cannot import the installed-extension contract [1.83ms]
+2026-11-30T06:36:41.2613644Z (pass) only the extension runtimes import the installed-extension contract [2.59ms]
+2026-11-30T06:36:41.2633705Z (pass) extension-api src/web.ts cannot leak its server half [2.01ms]
+2026-11-30T06:36:41.2652815Z (pass) extension-api src/web/helpers.ts cannot leak its server half [1.93ms]
+2026-11-30T06:36:41.2672621Z (pass) extension-api web/index.ts cannot leak its server half [1.98ms]
+2026-11-30T06:36:41.2691967Z (pass) extension-api src/helpers.ts cannot leak its server half [1.93ms]
+2026-11-30T06:36:41.2718262Z (pass) apps/web/src/leak.ts rejects pi runtime imports but accepts explicit external pi types [2.61ms]
+2026-11-30T06:36:41.2744135Z (pass) packages/ui/src/leak.ts rejects pi runtime imports but accepts explicit external pi types [2.57ms]
+2026-11-30T06:36:41.2768363Z (pass) packages/contracts/src/leak.ts rejects pi runtime imports but accepts explicit external pi types [2.42ms]
+2026-11-30T06:36:41.2796240Z (pass) packages/extension-api/src/web.ts rejects pi runtime imports but accepts explicit external pi types [2.80ms]
+2026-11-30T06:36:41.2821369Z (pass) packages/extension-api/src/server.ts rejects pi runtime imports but accepts explicit external pi types [2.53ms]
+2026-11-30T06:36:41.2844511Z (pass) thinkrail-extensions/future/web/leak.ts rejects pi runtime imports but accepts explicit external pi types [2.29ms]
+2026-11-30T06:36:41.2871782Z (pass) accepts SDK edges, extension manifest unions, same-half sources, and public host entries [2.74ms]
+2026-11-30T06:36:41.2892612Z (pass) keeps resource renderers on contracts and ui, consumed by the web app only [2.07ms]
+2026-11-30T06:36:41.2915775Z (pass) locales is a leaf every UI surface and the host may import [2.33ms]
+2026-11-30T06:36:41.2948236Z (pass) accepts the published SDK's generation edges and a sample using only its public entries [3.23ms]
+2026-11-30T06:36:41.2978929Z (pass) apps/web/src/leak.ts cannot import @thinkrail/extension-sdk/web [3.02ms]
+2026-11-30T06:36:41.3009218Z (pass) packages/server/src/leak.ts cannot import @thinkrail/extension-sdk/server [3.04ms]
+2026-11-30T06:36:41.3038525Z (pass) apps/website/src/leak.ts cannot import @thinkrail/extension-sdk/web [2.93ms]
+2026-11-30T06:36:41.3068195Z (pass) apps/web/src/leak.ts cannot import @thinkrail/example-extension-sample/web/index [2.96ms]
+2026-11-30T06:36:41.3097891Z (pass) packages/server/src/leak.ts cannot import ../../../extension-examples/sample/server/index [2.96ms]
+2026-11-30T06:36:41.3127052Z (pass) thinkrail-extensions/future/web/leak.ts cannot import @thinkrail/extension-sdk/ui/button [2.91ms]
+2026-11-30T06:36:41.3156131Z (pass) rejects manifest edges onto the SDK and the samples [2.92ms]
+2026-11-30T06:36:41.3186885Z (pass) a sample's web/leak.ts cannot import @thinkrail/ui/button [3.06ms]
+2026-11-30T06:36:41.3216168Z (pass) a sample's web/leak.ts cannot import @thinkrail/extension-api/web [2.92ms]
+2026-11-30T06:36:41.3245178Z (pass) a sample's web/leak.ts cannot import @thinkrail/server [2.90ms]
+2026-11-30T06:36:41.3275001Z (pass) a sample's web/leak.ts cannot import @thinkrail/extension-sdk/src/builder/bundle [2.97ms]
+2026-11-30T06:36:41.3305772Z (pass) a sample's web/leak.ts cannot import ../../../packages/extension-sdk/src/shared [3.08ms]
+2026-11-30T06:36:41.3335373Z (pass) a sample's web/leak.ts cannot import @thinkrail/extension-sdk/server [2.96ms]
+2026-11-30T06:36:41.3365763Z (pass) a sample's web/leak.ts cannot import @thinkrail/extension-sdk/shared-modules.json [3.00ms]
+2026-11-30T06:36:41.3395024Z (pass) a sample's server/leak.ts cannot import @thinkrail/extension-sdk/web [2.96ms]
+2026-11-30T06:36:41.3432162Z (pass) a sample's web/leak.ts cannot import ../server/index [3.71ms]
+2026-11-30T06:36:41.3469518Z (pass) a sample's server/leak.ts cannot import ../web/index [3.74ms]
+2026-11-30T06:36:41.3499854Z (pass) a sample's web/leak.ts cannot import @earendil-works/pi-ai [3.03ms]
+2026-11-30T06:36:41.3531480Z (pass) the SDK's src/builder/bundle.ts cannot import @thinkrail/ui/button [3.16ms]
+2026-11-30T06:36:41.3562455Z (pass) the SDK's src/cli.ts cannot import @thinkrail/extension-api/web [3.08ms]
+2026-11-30T06:36:41.3595356Z (pass) the SDK's bin/launcher.js cannot import @thinkrail/resource-renderers [3.23ms]
+2026-11-30T06:36:41.3626834Z (pass) the SDK's tools/build.ts cannot import @thinkrail/server [3.14ms]
+2026-11-30T06:36:41.3659275Z (pass) the SDK's src/types/web.ts cannot import @thinkrail/shared [3.24ms]
+2026-11-30T06:36:41.3690849Z (pass) the SDK's src/server.ts cannot import @earendil-works/pi-coding-agent [3.15ms]
+2026-11-30T06:36:41.3722802Z (pass) the SDK's tools/build.ts cannot import @earendil-works/pi-ai [3.19ms]
+2026-11-30T06:36:41.3724104Z 
+2026-11-30T06:36:41.3724445Z ##[endgroup]
+2026-11-30T06:36:41.3724576Z 
+2026-11-30T06:36:41.3725613Z  98 pass
+2026-11-30T06:36:41.3734255Z  0 fail
+2026-11-30T06:36:41.3734515Z  326 expect() calls
+2026-11-30T06:36:41.3734834Z Ran 98 tests across 1 file. [260.00ms]
+2026-11-30T06:36:42.4179403Z check-module-boundaries: OK (33 module boundaries enforced)
+2026-11-30T06:36:42.4302344Z ##[group]Run bun run check:seams
+2026-11-30T06:36:42.4302528Z [36;1mbun run check:seams[0m
+2026-11-30T06:36:42.4329367Z shell: /usr/bin/bash -e {0}
+2026-11-30T06:36:42.4329507Z env:
+2026-11-30T06:36:42.4329615Z   CI: true
+2026-11-30T06:36:42.4329722Z   NODE_ENV: test
+2026-11-30T06:36:42.4329833Z   DO_NOT_TRACK: 1
+2026-11-30T06:36:42.4329953Z   TURBO_TELEMETRY_DISABLED: 1
+2026-11-30T06:36:42.4330090Z ##[endgroup]
+2026-11-30T06:36:42.4399916Z $ bun scripts/check-binary-seams.ts
+2026-11-30T06:36:42.4803998Z check-binary-seams: OK (4 known opaque import occurrences in 4 files across 8 pi packages, all handled or safe)
+2026-11-30T06:36:42.4878704Z ##[group]Run bun run check:spec-surface
+2026-11-30T06:36:42.4878910Z [36;1mbun run check:spec-surface[0m
+2026-11-30T06:36:42.4913117Z shell: /usr/bin/bash -e {0}
+2026-11-30T06:36:42.4913281Z env:
+2026-11-30T06:36:42.4913578Z   CI: true
+2026-11-30T06:36:42.4913685Z   NODE_ENV: test
+2026-11-30T06:36:42.4913800Z   DO_NOT_TRACK: 1
+2026-11-30T06:36:42.4913924Z   TURBO_TELEMETRY_DISABLED: 1
+2026-11-30T06:36:42.4914062Z ##[endgroup]
+2026-11-30T06:36:42.5004391Z $ bun scripts/check-spec-surface.ts
+2026-11-30T06:36:46.7986766Z check-spec-surface: OK (34 enrolled, 34 compared; 106 not enrolled). Run with --list-skipped to see every unenrolled spec.
+2026-11-30T06:36:46.8861930Z ##[group]Run bun run check:i18n
+2026-11-30T06:36:46.8862239Z [36;1mbun run check:i18n[0m
+2026-11-30T06:36:46.8899865Z shell: /usr/bin/bash -e {0}
+2026-11-30T06:36:46.8900111Z env:
+2026-11-30T06:36:46.8900281Z   CI: true
+2026-11-30T06:36:46.8900460Z   NODE_ENV: test
+2026-11-30T06:36:46.8900646Z   DO_NOT_TRACK: 1
+2026-11-30T06:36:46.8900850Z   TURBO_TELEMETRY_DISABLED: 1
+2026-11-30T06:36:46.8901076Z ##[endgroup]
+2026-11-30T06:36:46.9018345Z $ bun test scripts/checkI18n.test.ts scripts/i18nRenderReach.test.ts && bun scripts/check-i18n.ts
+2026-11-30T06:36:46.9033919Z bun test v1.4.5 (a7733435c)
+2026-11-30T06:36:46.9100526Z 
+2026-11-30T06:36:46.9114179Z ##[group]scripts/i18nRenderReach.test.ts:
+2026-11-30T06:36:47.1575427Z (pass) flags render-time global reads, translating helpers, selectors and getters [215.78ms]
+2026-11-30T06:36:47.2494153Z (pass) catches the reviewed bypasses: currentTranslator, defaults, classes, render props, module load, namespaces, summaries [91.27ms]
+2026-11-30T06:36:47.3551992Z (pass) normalizes namespace callables and named summaries [106.37ms]
+2026-11-30T06:36:47.3572457Z 
+2026-11-30T06:36:47.3573072Z ##[endgroup]
+2026-11-30T06:36:47.3573203Z 
+2026-11-30T06:36:47.3573602Z ##[group]scripts/checkI18n.test.ts:
+2026-11-30T06:36:47.3659121Z (pass) flags JSX text and text-bearing attributes, not structural ones [6.61ms]
+2026-11-30T06:36:47.3664464Z (pass) flags literals rendered as children through conditionals and templates [0.69ms]
+2026-11-30T06:36:47.3676680Z (pass) flags prose in text-named properties, toasts, and errorText fallbacks [1.19ms]
+2026-11-30T06:36:47.3684423Z (pass) ignores symbols, the bare brand, and translated calls [0.79ms]
+2026-11-30T06:36:47.3722129Z (pass) flags hardcoded text through transparent type wrappers [3.76ms]
+2026-11-30T06:36:47.3724294Z (pass) the catalog must be sorted, non-empty, and referenced [0.23ms]
+2026-11-30T06:36:47.3735648Z (pass) descends into JSX passed through props and handlers inside attributes [0.98ms]
+2026-11-30T06:36:47.3736095Z 
+2026-11-30T06:36:47.3736453Z ##[endgroup]
+2026-11-30T06:36:47.3736567Z 
+2026-11-30T06:36:47.3736656Z  10 pass
+2026-11-30T06:36:47.3736834Z  0 fail
+2026-11-30T06:36:47.3737039Z  22 expect() calls
+2026-11-30T06:36:47.3737297Z Ran 10 tests across 2 files. [470.00ms]
+2026-11-30T06:36:57.9461352Z check-i18n: OK (no hardcoded UI text; catalog sorted and fully referenced; no render-time global translator)
+2026-11-30T06:36:58.0546860Z ##[group]Run bun run check:compiler
+2026-11-30T06:36:58.0547051Z [36;1mbun run check:compiler[0m
+2026-11-30T06:36:58.0574052Z shell: /usr/bin/bash -e {0}
+2026-11-30T06:36:58.0574196Z env:
+2026-11-30T06:36:58.0574305Z   CI: true
+2026-11-30T06:36:58.0574409Z   NODE_ENV: test
+2026-11-30T06:36:58.0574523Z   DO_NOT_TRACK: 1
+2026-11-30T06:36:58.0574646Z   TURBO_TELEMETRY_DISABLED: 1
+2026-11-30T06:36:58.0574783Z ##[endgroup]
+2026-11-30T06:36:58.0643064Z $ bun --filter @thinkrail/web compiler:census:check
+2026-11-30T06:37:19.6079298Z @thinkrail/web compiler:census:check: compiler:census: generated output is up to date (v1)
+2026-11-30T06:37:19.6355659Z @thinkrail/web compiler:census:check: Exited with code 0
+2026-11-30T06:37:19.6392747Z ##[group]Run bun run lint
+2026-11-30T06:37:19.6392930Z [36;1mbun run lint[0m
+2026-11-30T06:37:19.6420569Z shell: /usr/bin/bash -e {0}
+2026-11-30T06:37:19.6420719Z env:
+2026-11-30T06:37:19.6420831Z   CI: true
+2026-11-30T06:37:19.6420944Z   NODE_ENV: test
+2026-11-30T06:37:19.6421062Z   DO_NOT_TRACK: 1
+2026-11-30T06:37:19.6421188Z   TURBO_TELEMETRY_DISABLED: 1
+2026-11-30T06:37:19.6421343Z ##[endgroup]
+2026-11-30T06:37:19.6487878Z $ biome check --error-on-warnings .
+2026-11-30T06:37:26.1189815Z Checked 3158 files in 6s. No fixes applied.
+2026-11-30T06:37:26.2131028Z ##[group]Run .github/scripts/prepare-electrobun.sh
+2026-11-30T06:37:26.2131399Z [36;1m.github/scripts/prepare-electrobun.sh[0m
+2026-11-30T06:37:26.2167841Z shell: /usr/bin/bash -e {0}
+2026-11-30T06:37:26.2168075Z env:
+2026-11-30T06:37:26.2168243Z   CI: true
+2026-11-30T06:37:26.2168413Z   NODE_ENV: test
+2026-11-30T06:37:26.2168596Z   DO_NOT_TRACK: 1
+2026-11-30T06:37:26.2168790Z   TURBO_TELEMETRY_DISABLED: 1
+2026-11-30T06:37:26.2169013Z ##[endgroup]
+2026-11-30T06:37:26.4299151Z Downloading Hutch 0.28.2 for Electrobun 2.0.5 (linux-x64)...
+2026-11-30T06:37:26.8758368Z hutch: downloading cottontail 0.7.3 for linux-x64
+2026-11-30T06:37:29.4205787Z hutch: downloading Electrobun 2.0.5 core for linux-x64
+2026-11-30T06:37:31.2496116Z hutch: downloading bun 1.4.4 toolchain for linux-x64
+2026-11-30T06:37:32.8215023Z electrobun prepare complete: /home/runner/work/thinkrail/thinkrail/app/apps/desktop/.hutch/devkit
+2026-11-30T06:37:32.8469920Z ##[group]Run bun run typecheck
+2026-11-30T06:37:32.8470208Z [36;1mbun run typecheck[0m
+2026-11-30T06:37:32.8498705Z shell: /usr/bin/bash -e {0}
+2026-11-30T06:37:32.8498854Z env:
+2026-11-30T06:37:32.8498968Z   CI: true
+2026-11-30T06:37:32.8499084Z   NODE_ENV: test
+2026-11-30T06:37:32.8499203Z   DO_NOT_TRACK: 1
+2026-11-30T06:37:32.8499333Z   TURBO_TELEMETRY_DISABLED: 1
+2026-11-30T06:37:32.8499476Z ##[endgroup]
+2026-11-30T06:37:32.8566628Z $ turbo run typecheck typecheck:root
+2026-11-30T06:37:32.9109676Z 
+2026-11-30T06:37:32.9112360Z    • Packages in scope: //, @thinkrail/artifact-tests, @thinkrail/cli, @thinkrail/contracts, @thinkrail/desktop, @thinkrail/example-extension-palette, @thinkrail/ext-ask-user-question, @thinkrail/ext-hint-mode, @thinkrail/ext-next-steps, @thinkrail/ext-outputs, @thinkrail/ext-session-insights, @thinkrail/ext-visualize, @thinkrail/ext-web-access, @thinkrail/extension-api, @thinkrail/extension-sdk, @thinkrail/locales, @thinkrail/pi-ask-user-question, @thinkrail/pi-next-steps, @thinkrail/pi-session-insights, @thinkrail/pi-visualize, @thinkrail/resource-renderers, @thinkrail/server, @thinkrail/shared, @thinkrail/ui, @thinkrail/web, @thinkrail/website, @thinkrail/website-analytics, pi-background-commands, pi-dag, pi-delegation, pi-spec-graph, pi-subagents, pi-thinkrail-workflow, pi-todos
+2026-11-30T06:37:32.9114412Z    • Running typecheck, typecheck:root in 34 packages
+2026-11-30T06:37:32.9114690Z    • Remote caching disabled
+2026-11-30T06:37:32.9114844Z 
+2026-11-30T06:37:34.0715118Z ##[group]@thinkrail/website-analytics:typecheck
+2026-11-30T06:37:34.0889542Z cache bypass, force executing 2f210019944e56b6
+2026-11-30T06:37:34.1100017Z $ tsc --noEmit
+2026-11-30T06:37:34.1124465Z ##[endgroup]
+2026-11-30T06:37:35.3953535Z ##[group]pi-thinkrail-workflow:typecheck
+2026-11-30T06:37:35.3994223Z cache bypass, force executing 86397d85ab7a9512
+2026-11-30T06:37:35.4064220Z $ tsc --noEmit
+2026-11-30T06:37:35.4144573Z ##[endgroup]
+2026-11-30T06:37:35.8950070Z ##[group]@thinkrail/contracts:typecheck
+2026-11-30T06:37:35.9074450Z cache bypass, force executing 136c3a867fd00454
+2026-11-30T06:37:35.9134617Z $ tsc --noEmit
+2026-11-30T06:37:35.9287526Z ##[endgroup]
+2026-11-30T06:37:37.0364884Z ##[group]pi-spec-graph:typecheck
+2026-11-30T06:37:37.0454707Z cache bypass, force executing 54e2aaf156778cd2
+2026-11-30T06:37:37.0524346Z $ tsc --noEmit
+2026-11-30T06:37:37.0594988Z ##[endgroup]
+2026-11-30T06:37:37.5904929Z ##[group]@thinkrail/pi-session-insights:typecheck
+2026-11-30T06:37:37.6030197Z cache bypass, force executing ec1fb753eaf7985e
+2026-11-30T06:37:37.6106457Z $ tsc --noEmit
+2026-11-30T06:37:37.6207473Z ##[endgroup]
+2026-11-30T06:37:37.9844743Z ##[group]pi-todos:typecheck
+2026-11-30T06:37:38.0099103Z cache bypass, force executing c75e07dd3fe5daff
+2026-11-30T06:37:38.0214397Z $ tsc --noEmit
+2026-11-30T06:37:38.0276175Z ##[endgroup]
+2026-11-30T06:37:38.2104674Z ##[group]@thinkrail/pi-next-steps:typecheck
+2026-11-30T06:37:38.2214678Z cache bypass, force executing 819f1703d3cfcf8e
+2026-11-30T06:37:38.2309180Z $ tsc --noEmit
+2026-11-30T06:37:38.2414658Z ##[endgroup]
+2026-11-30T06:37:38.5038198Z ##[group]@thinkrail/pi-ask-user-question:typecheck
+2026-11-30T06:37:38.5054196Z cache bypass, force executing 63b48f45706e5789
+2026-11-30T06:37:38.5092843Z $ tsc --noEmit
+2026-11-30T06:37:38.5192062Z ##[endgroup]
+2026-11-30T06:37:38.8524773Z ##[group]@thinkrail/pi-visualize:typecheck
+2026-11-30T06:37:38.8615241Z cache bypass, force executing 664695db6ecd830a
+2026-11-30T06:37:38.8674178Z $ tsc --noEmit
+2026-11-30T06:37:38.8774348Z ##[endgroup]
+2026-11-30T06:37:38.9654982Z ##[group]pi-background-commands:typecheck
+2026-11-30T06:37:38.9694231Z cache bypass, force executing 88f46761f4a5a266
+2026-11-30T06:37:38.9744452Z $ tsc --noEmit
+2026-11-30T06:37:38.9788672Z ##[endgroup]
+2026-11-30T06:37:39.2144703Z ##[group]@thinkrail/shared:typecheck
+2026-11-30T06:37:39.2215542Z cache bypass, force executing 28b0ab14f037ac54
+2026-11-30T06:37:39.2294323Z $ tsc --noEmit
+2026-11-30T06:37:39.2384448Z ##[endgroup]
+2026-11-30T06:37:39.5166760Z ##[group]pi-delegation:typecheck
+2026-11-30T06:37:39.5234805Z cache bypass, force executing ad87e9aa3744eb1d
+2026-11-30T06:37:39.5374448Z $ tsc --noEmit
+2026-11-30T06:37:39.5424484Z ##[endgroup]
+2026-11-30T06:37:41.6337791Z ##[group]@thinkrail/locales:typecheck
+2026-11-30T06:37:41.6404896Z cache bypass, force executing f0e519dceac6befd
+2026-11-30T06:37:41.6520800Z $ tsc --noEmit
+2026-11-30T06:37:41.6559190Z ##[endgroup]
+2026-11-30T06:37:43.2105840Z ##[group]pi-subagents:typecheck
+2026-11-30T06:37:43.2124414Z cache bypass, force executing 28a18e90d483d195
+2026-11-30T06:37:43.2154267Z $ tsc --noEmit
+2026-11-30T06:37:43.2174345Z ##[endgroup]
+2026-11-30T06:37:43.3854913Z ##[group]//:typecheck:root
+2026-11-30T06:37:43.3874731Z cache bypass, force executing f3d472899d03f928
+2026-11-30T06:37:43.3925550Z $ tsc -p tsconfig.json && tsc -p e2e/tsconfig.json
+2026-11-30T06:37:43.3964447Z ##[endgroup]
+2026-11-30T06:37:43.3990157Z ##[group]pi-dag:typecheck
+2026-11-30T06:37:43.4014100Z cache bypass, force executing ca4d51d73316cda5
+2026-11-30T06:37:43.4104043Z $ tsc --noEmit
+2026-11-30T06:37:43.4134094Z ##[endgroup]
+2026-11-30T06:37:44.5874798Z ##[group]@thinkrail/extension-sdk:build
+2026-11-30T06:37:44.5904074Z cache miss, executing 516c9403e2335b93
+2026-11-30T06:37:44.5953861Z $ bun tools/build.ts
+2026-11-30T06:37:44.5964082Z TypeScript Go is experimental. Some options will be unavailable.
+2026-11-30T06:37:44.5990807Z Emit types with TypeScript Go
+2026-11-30T06:37:44.6014245Z [33m[PLUGIN_TIMINGS] [0mJavaScript callbacks ran for 5.1s of this 5.2s build (98%).
+2026-11-30T06:37:44.6034136Z The slowest callbacks, timed inside each callback (the wait before a callback starts is excluded, the time it awaits is included):
+2026-11-30T06:37:44.6060329Z   - plugin rolldown-plugin-dts:generate buildStart (23%, 1.2s, 1 call)
+2026-11-30T06:37:44.6061288Z Additional callback time came from the callbacks below and from callbacks under 1s.
+2026-11-30T06:37:44.6062173Z 4 callbacks are listed without a time. Their calls overlapped, so the time inside one call includes work from other calls. To find their cost, profile the build with `node --cpu-prof`:
+2026-11-30T06:37:44.6062829Z   - plugin rolldown-plugin-dts:resolver resolveId (2528 calls)
+2026-11-30T06:37:44.6063229Z   - plugin rolldown-plugin-dts:fake-js transform (537 calls)
+2026-11-30T06:37:44.6064054Z   - plugin rolldown-plugin-dts:generate load (24 calls)
+2026-11-30T06:37:44.6064546Z   … and 1 more
+2026-11-30T06:37:44.6064995Z See https://rolldown.rs/reference/InputOptions.checks#bundlertimings for more details.
+2026-11-30T06:37:44.6065312Z 
+2026-11-30T06:37:44.6065416Z Emit types with TypeScript Go
+2026-11-30T06:37:44.6065641Z extension-sdk: built 15 files into dist/
+2026-11-30T06:37:44.6066011Z ##[endgroup]
+2026-11-30T06:37:45.5019585Z ##[group]@thinkrail/extension-api:typecheck
+2026-11-30T06:37:45.5020093Z cache bypass, force executing b3ca079e679399e4
+2026-11-30T06:37:45.5020408Z $ tsc --noEmit
+2026-11-30T06:37:45.5020745Z ##[endgroup]
+2026-11-30T06:37:45.5878147Z ##[group]@thinkrail/ui:typecheck
+2026-11-30T06:37:45.5974961Z cache bypass, force executing cd38685e74dfe796
+2026-11-30T06:37:45.6034617Z $ tsc --noEmit
+2026-11-30T06:37:45.6035531Z ##[endgroup]
+2026-11-30T06:37:47.1514661Z ##[group]@thinkrail/ext-web-access:typecheck
+2026-11-30T06:37:47.1624441Z cache bypass, force executing 6a4ac76012277688
+2026-11-30T06:37:47.1704250Z $ tsc --noEmit
+2026-11-30T06:37:47.1795509Z ##[endgroup]
+2026-11-30T06:37:48.5517705Z ##[group]@thinkrail/website:typecheck
+2026-11-30T06:37:48.5564290Z cache bypass, force executing bc26077e2a83bfde
+2026-11-30T06:37:48.5653946Z $ astro sync && tsc --noEmit --runExternalCode && bun run typecheck:functions && bun run typecheck:tests
+2026-11-30T06:37:48.5674404Z [2m06:37:43[22m [34m[content][39m Syncing content
+2026-11-30T06:37:48.5718774Z [2m06:37:44[22m [34m[content][39m Synced content
+2026-11-30T06:37:48.5804259Z [2m06:37:44[22m [34m[types][39m Generated [2m3.45s[22m
+2026-11-30T06:37:48.5854479Z $ tsc --noEmit -p tsconfig.functions.json
+2026-11-30T06:37:48.5873811Z $ tsc --noEmit --runExternalCode -p tsconfig.test.json
+2026-11-30T06:37:48.5953959Z ##[endgroup]
+2026-11-30T06:37:50.7974696Z ##[group]@thinkrail/ext-hint-mode:typecheck
+2026-11-30T06:37:50.8054445Z cache bypass, force executing 87df20547bf95ad0
+2026-11-30T06:37:50.8074249Z $ tsc --noEmit
+2026-11-30T06:37:50.8094572Z ##[endgroup]
+2026-11-30T06:37:51.6196768Z ##[group]@thinkrail/ext-next-steps:typecheck
+2026-11-30T06:37:51.6205413Z cache bypass, force executing d3f423e70e7b9d42
+2026-11-30T06:37:51.6224362Z $ tsc --noEmit
+2026-11-30T06:37:51.6254530Z ##[endgroup]
+2026-11-30T06:37:52.4296314Z ##[group]@thinkrail/resource-renderers:typecheck
+2026-11-30T06:37:52.4296993Z cache bypass, force executing 0e8c66c4a1ae9830
+2026-11-30T06:37:52.4297695Z $ tsc --noEmit
+2026-11-30T06:37:52.4298260Z ##[endgroup]
+2026-11-30T06:37:54.9734626Z ##[group]@thinkrail/ext-session-insights:typecheck
+2026-11-30T06:37:54.9794333Z cache bypass, force executing 243b6c8ea83766a7
+2026-11-30T06:37:54.9884344Z $ tsc --noEmit
+2026-11-30T06:37:55.0064383Z ##[endgroup]
+2026-11-30T06:38:01.0645023Z ##[group]@thinkrail/ext-ask-user-question:typecheck
+2026-11-30T06:38:01.0694246Z cache bypass, force executing b4211965d2bee425
+2026-11-30T06:38:01.0753987Z $ tsc --noEmit
+2026-11-30T06:38:01.0814176Z ##[endgroup]
+2026-11-30T06:38:01.1101689Z ##[group]@thinkrail/extension-sdk:typecheck
+2026-11-30T06:38:01.1124300Z cache bypass, force executing fd66690d859b83d8
+2026-11-30T06:38:01.1136546Z $ tsc --noEmit
+2026-11-30T06:38:01.1154320Z ##[endgroup]
+2026-11-30T06:38:01.7366217Z ##[group]@thinkrail/ext-visualize:typecheck
+2026-11-30T06:38:01.7368116Z cache bypass, force executing 5da1c9a80db4609c
+2026-11-30T06:38:01.7368716Z $ tsc --noEmit
+2026-11-30T06:38:01.7369252Z ##[endgroup]
+2026-11-30T06:38:01.9063759Z ##[group]@thinkrail/ext-outputs:typecheck
+2026-11-30T06:38:01.9064497Z cache bypass, force executing 631fcb4f786cde99
+2026-11-30T06:38:01.9065035Z $ tsc --noEmit
+2026-11-30T06:38:01.9065473Z ##[endgroup]
+2026-11-30T06:38:02.3708348Z ##[group]@thinkrail/example-extension-palette:typecheck
+2026-11-30T06:38:02.3709424Z cache bypass, force executing bced4801cf7b6aa1
+2026-11-30T06:38:02.3709940Z $ tsc --noEmit
+2026-11-30T06:38:02.3710436Z ##[endgroup]
+2026-11-30T06:38:05.5620794Z [;31m@thinkrail/server:typecheck[;0m
+2026-11-30T06:38:05.5635513Z cache bypass, force executing b33e503ce1f68bfa
+2026-11-30T06:38:05.5636173Z $ tsc --noEmit
+2026-11-30T06:38:05.5650504Z ##[error]src/git/git.test.ts(284,59): error TS2769: No overload matches this call.
+2026-11-30T06:38:05.5652427Z   The last overload gave the following error.
+2026-11-30T06:38:05.5653655Z     Argument of type '({ path: string; status: string; added: number; removed: number; } | { added?: never; removed?: never; path: string; status: string; })[]' is not assignable to parameter of type 'GitFileChange[]'.
+2026-11-30T06:38:05.5655417Z       Type '{ path: string; status: string; added: number; removed: number; } | { added?: never; removed?: never; path: string; status: string; }' is not assignable to type 'GitFileChange' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.
+2026-11-30T06:38:05.5656863Z         Type '{ path: string; status: string; added: number; removed: number; }' is not assignable to type 'GitFileChange'.
+2026-11-30T06:38:05.5657537Z           Types of property 'status' are incompatible.
+2026-11-30T06:38:05.5658058Z             Type 'string' is not assignable to type 'GitFileStatus'.
+2026-11-30T06:38:05.5660698Z ##[error]src/git/git.test.ts(293,34): error TS2345: Argument of type '{ readonly kind: "commit"; readonly sha: string; readonly baseTree?: never; readonly headTree?: never; } | { readonly sha?: never; readonly kind: "turn"; readonly baseTree: string; readonly headTree: string; }' is not assignable to parameter of type 'GitDiffScope | undefined'.
+2026-11-30T06:38:05.5663570Z   Type '{ readonly sha?: never; readonly kind: "turn"; readonly baseTree: string; readonly headTree: string; }' is not assignable to type 'GitDiffScope | undefined'.
+2026-11-30T06:38:05.5665300Z     Type '{ readonly sha?: never; readonly kind: "turn"; readonly baseTree: string; readonly headTree: string; }' is missing the following properties from type '{ kind: "turn"; id: string; baseTree: string; headTree: string; startedAt: number; }': id, startedAt
+2026-11-30T06:38:05.5666729Z ##[error]src/git/git.test.ts(293,59): error TS2769: No overload matches this call.
+2026-11-30T06:38:05.5667707Z   The last overload gave the following error.
+2026-11-30T06:38:05.5668697Z     Argument of type '({ path: string; status: string; added: number; removed: number; } | { added?: never; removed?: never; path: string; status: string; })[]' is not assignable to parameter of type 'GitFileChange[]'.
+2026-11-30T06:38:05.5670424Z       Type '{ path: string; status: string; added: number; removed: number; } | { added?: never; removed?: never; path: string; status: string; }' is not assignable to type 'GitFileChange' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.
+2026-11-30T06:38:05.5671815Z         Type '{ path: string; status: string; added: number; removed: number; }' is not assignable to type 'GitFileChange'.
+2026-11-30T06:38:05.5672483Z           Types of property 'status' are incompatible.
+2026-11-30T06:38:05.5672999Z             Type 'string' is not assignable to type 'GitFileStatus'.
+2026-11-30T06:38:06.2070908Z ##[group]@thinkrail/web:typecheck
+2026-11-30T06:38:06.2071411Z cache bypass, force executing 29f4f82a7b7f51cf
+2026-11-30T06:38:06.2071823Z $ tsc --noEmit && tsc --noEmit -p tsconfig.test.json
+2026-11-30T06:38:06.2072245Z ##[endgroup]
+2026-11-30T06:38:06.2075355Z ##[error]command (/home/runner/work/thinkrail/thinkrail/app/packages/server) /home/runner/.bun/bin/bun run typecheck exited (2)
+2026-11-30T06:38:06.2077295Z @thinkrail/server#typecheck:  ERROR  command (/home/runner/work/thinkrail/thinkrail/app/packages/server) /home/runner/.bun/bin/bun run typecheck exited (2)
+2026-11-30T06:38:06.2078016Z  ERROR  run failed: command  exited (2)
+2026-11-30T06:38:06.2078210Z 
+2026-11-30T06:38:06.2078328Z  Tasks:    30 successful, 32 total
+2026-11-30T06:38:06.2078606Z Cached:    0 cached, 32 total
+2026-11-30T06:38:06.2078828Z   Time:    33.322s 
+2026-11-30T06:38:06.2079113Z Failed:    @thinkrail/server#typecheck
+2026-11-30T06:38:06.2079276Z 
+2026-11-30T06:38:06.2158693Z ##[error]Process completed with exit code 2.
+2026-11-30T06:38:06.2236201Z Post job cleanup.
+2026-11-30T06:38:06.2836154Z [command]/usr/bin/git version
+2026-11-30T06:38:06.2868522Z git version 2.56.1
+2026-11-30T06:38:06.2893065Z Temporarily overriding HOME='/home/runner/work/_temp/364845af-c6d7-40f4-bee4-9152399a1714' before making global git config changes
+2026-11-30T06:38:06.2894042Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-30T06:38:06.2897080Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/thinkrail/thinkrail/app
+2026-11-30T06:38:06.2931094Z Removing SSH command configuration
+2026-11-30T06:38:06.2935800Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-30T06:38:06.2971320Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-30T06:38:06.3246040Z Removing HTTP extra header
+2026-11-30T06:38:06.3251030Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-30T06:38:06.3285214Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-30T06:38:06.3538622Z Removing includeIf entries pointing to credentials config files
+2026-11-30T06:38:06.3544867Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T06:38:06.3575434Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-30T06:38:06.3927484Z Post job cleanup.
+2026-11-30T06:38:06.4709735Z [command]/usr/bin/git version
+2026-11-30T06:38:06.4750842Z git version 2.56.1
+2026-11-30T06:38:06.4776016Z Temporarily overriding HOME='/home/runner/work/_temp/dca2e2dd-6d38-47ee-9a61-7aa3d285a746' before making global git config changes
+2026-11-30T06:38:06.4776605Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-30T06:38:06.4779316Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/thinkrail/thinkrail/harness
+2026-11-30T06:38:06.4814270Z Removing SSH command configuration
+2026-11-30T06:38:06.4819138Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-30T06:38:06.4850717Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-30T06:38:06.5112923Z Removing HTTP extra header
+2026-11-30T06:38:06.5119424Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-30T06:38:06.5160123Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-30T06:38:06.5414902Z Removing includeIf entries pointing to credentials config files
+2026-11-30T06:38:06.5420355Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T06:38:06.5451190Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-30T06:38:06.5808285Z Cleaning up orphan processes
+

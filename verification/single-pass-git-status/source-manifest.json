@@ -1,0 +1,22 @@
+{
+  "base_sha": "27241a387e63b62b1cc8d60b1692d0de49819285",
+  "local_source_sha": "164bca5d9eb48b2fd288378179d8019b3a47866a",
+  "source_tree": "f15787fa60638e0a8582968f3ddeb79dbc4d5c8a",
+  "validation_sha": "cd11d0dac496a1d6a585204c4aafe6997503658b",
+  "files": {
+    "packages/server/src/git/SPEC.md": "23616d638ef5672cc2faf1a948a67def6aee9b1c5486bed68254869a4992f47c",
+    "packages/server/src/git/diffScope.ts": "22295b111565a9d33c481cc6b35718841cc3e3ffd4dcb2228bd88b3ec3e60952",
+    "packages/server/src/git/git.ts": "315cb8f2046d85f4f1df60a7da04f4924f8312d6b4bdf60332d4ff26aa9f04bf",
+    "packages/server/src/git/git.test.ts": "a768290326bed0f3193d6784fafd3b38f2e149ee80016cc60bea51c1da21449f"
+  },
+  "source_author": {
+    "name": "Afloat",
+    "email": "ShuffleMonkey@163.com"
+  },
+  "source_committer": {
+    "name": "Afloat",
+    "email": "ShuffleMonkey@163.com"
+  },
+  "source_sha": "fa145202372f4f5d58d52e0179b544ffe3b4c42b",
+  "source_url": "https://github.com/Afloat16/thinkrail/commit/fa145202372f4f5d58d52e0179b544ffe3b4c42b"
+}

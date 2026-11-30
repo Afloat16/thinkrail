@@ -1,0 +1,1590 @@
+{
+  "repository": "JetBrains/thinkrail",
+  "date": "2026-11-30",
+  "base": "27241a387e63b62b1cc8d60b1692d0de49819285",
+  "author_prs": [
+    {
+      "number": 1550,
+      "title": "fix(fs): reject nonregular files before reading worktree content",
+      "state": "open",
+      "merged_at": null,
+      "url": "https://github.com/JetBrains/thinkrail/pull/1550"
+    },
+    {
+      "number": 1549,
+      "title": "fix(git): diff symbolic links as link contents",
+      "state": "open",
+      "merged_at": null,
+      "url": "https://github.com/JetBrains/thinkrail/pull/1549"
+    },
+    {
+      "number": 1548,
+      "title": "fix(todos): capture work baselines before the first commit",
+      "state": "open",
+      "merged_at": null,
+      "url": "https://github.com/JetBrains/thinkrail/pull/1548"
+    },
+    {
+      "number": 1547,
+      "title": "fix(git): bound actual reads of growing untracked files",
+      "state": "open",
+      "merged_at": null,
+      "url": "https://github.com/JetBrains/thinkrail/pull/1547"
+    },
+    {
+      "number": 1541,
+      "title": "fix(csv): keep large selections within argument limits",
+      "state": "open",
+      "merged_at": null,
+      "url": "https://github.com/JetBrains/thinkrail/pull/1541"
+    },
+    {
+      "number": 1512,
+      "title": "fix(server): harden fatal crash reports",
+      "state": "open",
+      "merged_at": null,
+      "url": "https://github.com/JetBrains/thinkrail/pull/1512"
+    },
+    {
+      "number": 1509,
+      "title": "fix(web): reveal the selected model and full IDs",
+      "state": "open",
+      "merged_at": null,
+      "url": "https://github.com/JetBrains/thinkrail/pull/1509"
+    },
+    {
+      "number": 1505,
+      "title": "fix(host): ignore terminal focus reports for activity",
+      "state": "closed",
+      "merged_at": "2026-11-25T09:49:00Z",
+      "url": "https://github.com/JetBrains/thinkrail/pull/1505"
+    },
+    {
+      "number": 1504,
+      "title": "feat(visualize): bound inline Mermaid diagrams",
+      "state": "open",
+      "merged_at": null,
+      "url": "https://github.com/JetBrains/thinkrail/pull/1504"
+    },
+    {
+      "number": 1503,
+      "title": "fix(workspaces): keep published branches when naming",
+      "state": "open",
+      "merged_at": null,
+      "url": "https://github.com/JetBrains/thinkrail/pull/1503"
+    },
+    {
+      "number": 1502,
+      "title": "fix(web): bound host request dispatch without reordering mutations",
+      "state": "open",
+      "merged_at": null,
+      "url": "https://github.com/JetBrains/thinkrail/pull/1502"
+    },
+    {
+      "number": 1501,
+      "title": "perf(agent): cache disk session state projections",
+      "state": "open",
+      "merged_at": null,
+      "url": "https://github.com/JetBrains/thinkrail/pull/1501"
+    },
+    {
+      "number": 1496,
+      "title": "feat(web): adapt diff layout to pane width",
+      "state": "open",
+      "merged_at": null,
+      "url": "https://github.com/JetBrains/thinkrail/pull/1496"
+    },
+    {
+      "number": 1495,
+      "title": "fix(agent): distinguish unsupported custom UI from cancellation",
+      "state": "closed",
+      "merged_at": "2026-11-26T08:53:36Z",
+      "url": "https://github.com/JetBrains/thinkrail/pull/1495"
+    },
+    {
+      "number": 1494,
+      "title": "fix(agent): reload current Claude plugin skill paths",
+      "state": "closed",
+      "merged_at": "2026-11-25T09:16:07Z",
+      "url": "https://github.com/JetBrains/thinkrail/pull/1494"
+    },
+    {
+      "number": 1493,
+      "title": "fix(watch): back off after worktree watcher quota failures",
+      "state": "closed",
+      "merged_at": "2026-11-25T09:49:00Z",
+      "url": "https://github.com/JetBrains/thinkrail/pull/1493"
+    },
+    {
+      "number": 1492,
+      "title": "fix(git): disable credential manager prompts for host commands",
+      "state": "closed",
+      "merged_at": "2026-11-25T14:43:33Z",
+      "url": "https://github.com/JetBrains/thinkrail/pull/1492"
+    },
+    {
+      "number": 1491,
+      "title": "feat(web): remember source diff line wrapping",
+      "state": "open",
+      "merged_at": null,
+      "url": "https://github.com/JetBrains/thinkrail/pull/1491"
+    },
+    {
+      "number": 1490,
+      "title": "fix(web): show attention on each chat tab",
+      "state": "closed",
+      "merged_at": "2026-11-25T14:55:37Z",
+      "url": "https://github.com/JetBrains/thinkrail/pull/1490"
+    },
+    {
+      "number": 1488,
+      "title": "fix(agent): bound outgoing image history by model limits",
+      "state": "open",
+      "merged_at": null,
+      "url": "https://github.com/JetBrains/thinkrail/pull/1488"
+    },
+    {
+      "number": 1486,
+      "title": "fix(extensions): keep build tooling out of production installs",
+      "state": "closed",
+      "merged_at": "2026-11-25T09:14:19Z",
+      "url": "https://github.com/JetBrains/thinkrail/pull/1486"
+    },
+    {
+      "number": 1485,
+      "title": "feat(terminal): add opt-in copy on select",
+      "state": "open",
+      "merged_at": null,
+      "url": "https://github.com/JetBrains/thinkrail/pull/1485"
+    },
+    {
+      "number": 1483,
+      "title": "fix(host): refresh branch reviews after agent turns",
+      "state": "open",
+      "merged_at": null,
+      "url": "https://github.com/JetBrains/thinkrail/pull/1483"
+    },
+    {
+      "number": 1481,
+      "title": "fix(agent): honor explicit output destinations",
+      "state": "closed",
+      "merged_at": "2026-11-26T12:42:02Z",
+      "url": "https://github.com/JetBrains/thinkrail/pull/1481"
+    },
+    {
+      "number": 1480,
+      "title": "feat(web): support Responses custom servers",
+      "state": "open",
+      "merged_at": null,
+      "url": "https://github.com/JetBrains/thinkrail/pull/1480"
+    },
+    {
+      "number": 1479,
+      "title": "fix(web): honor chat closes during initial reconciliation",
+      "state": "closed",
+      "merged_at": "2026-11-25T10:19:50Z",
+      "url": "https://github.com/JetBrains/thinkrail/pull/1479"
+    },
+    {
+      "number": 1477,
+      "title": "fix(ci): cover portable source guards on Windows",
+      "state": "closed",
+      "merged_at": "2026-11-25T09:17:09Z",
+      "url": "https://github.com/JetBrains/thinkrail/pull/1477"
+    },
+    {
+      "number": 1476,
+      "title": "fix(host): summarize abandoned request warnings",
+      "state": "closed",
+      "merged_at": "2026-11-25T09:16:07Z",
+      "url": "https://github.com/JetBrains/thinkrail/pull/1476"
+    },
+    {
+      "number": 1258,
+      "title": "Strip complete terminal control strings from notebook output",
+      "state": "closed",
+      "merged_at": "2026-11-11T17:49:44Z",
+      "url": "https://github.com/JetBrains/thinkrail/pull/1258"
+    },
+    {
+      "number": 1250,
+      "title": "Preserve literal filenames when marking ignored files",
+      "state": "closed",
+      "merged_at": null,
+      "url": "https://github.com/JetBrains/thinkrail/pull/1250"
+    },
+    {
+      "number": 1186,
+      "title": "fix(terminal): preserve Unicode boundaries when truncating output",
+      "state": "closed",
+      "merged_at": "2026-11-05T12:55:49Z",
+      "url": "https://github.com/JetBrains/thinkrail/pull/1186"
+    },
+    {
+      "number": 1185,
+      "title": "fix(fs): detect AVIF compatible brands within ftyp",
+      "state": "closed",
+      "merged_at": "2026-11-05T10:54:11Z",
+      "url": "https://github.com/JetBrains/thinkrail/pull/1185"
+    },
+    {
+      "number": 1184,
+      "title": "fix(fs): identify SVG by its document root",
+      "state": "closed",
+      "merged_at": "2026-11-06T13:32:15Z",
+      "url": "https://github.com/JetBrains/thinkrail/pull/1184"
+    }
+  ],
+  "branches": [
+    {
+      "branch": "assets/large-csv-selection-20261128",
+      "sha": "567e5363f9b5926a7ced89814709407121502f5b",
+      "file_exists": false,
+      "variant": 0
+    },
+    {
+      "branch": "assets/thinkrail-wrap-mermaid-20261127",
+      "sha": "d914cf88278a358258d929373282d09d8adf02e2",
+      "file_exists": false,
+      "variant": 0
+    },
+    {
+      "branch": "chore/validate-t01-20261113-5e9a274",
+      "sha": "5e9a274bf3e43af42e34970814973e6f67deffe5",
+      "file_exists": true,
+      "variant": 1
+    },
+    {
+      "branch": "chore/validate-t02-20261113-172782c",
+      "sha": "172782cfb23177191a75629429a3ae158482e310",
+      "file_exists": true,
+      "variant": 2
+    },
+    {
+      "branch": "chore/validate-t03-20261113-5ca0e53",
+      "sha": "5ca0e53d00d44b1b06b913d668ec9754ce3af8e2",
+      "file_exists": true,
+      "variant": 2
+    },
+    {
+      "branch": "chore/validate-t04-20261113-d4a89ab",
+      "sha": "d4a89abeaa763eea2393e148f963d18e17ac63bb",
+      "file_exists": true,
+      "variant": 2
+    },
+    {
+      "branch": "chore/validate-t05-20261113-beb7475",
+      "sha": "beb74751098aef1a21fbda447aeb0a5ab2193ab4",
+      "file_exists": true,
+      "variant": 2
+    },
+    {
+      "branch": "chore/validate-t06-20261113-d7814f8",
+      "sha": "d7814f8743154307563db65b651ab364ba308071",
+      "file_exists": true,
+      "variant": 2
+    },
+    {
+      "branch": "chore/validate-t07-20261113-6be29a9",
+      "sha": "6be29a92811fb79e2999c228dd7d1c5d2ae1bc33",
+      "file_exists": true,
+      "variant": 3
+    },
+    {
+      "branch": "chore/validate-t08-20261113-103a976",
+      "sha": "103a9761681b615954c6d07c48dc9a66b5fb5bea",
+      "file_exists": true,
+      "variant": 2
+    },
+    {
+      "branch": "chore/validate-t09-20261113-fc3dffd",
+      "sha": "fc3dffdddf7ed400dbe1f943acf7ae2e613c8356",
+      "file_exists": true,
+      "variant": 2
+    },
+    {
+      "branch": "chore/validate-t10-20261113-af973cf",
+      "sha": "af973cf6f6674ccf305547e02e959af2b847d4e4",
+      "file_exists": true,
+      "variant": 2
+    },
+    {
+      "branch": "chore/verify-thinkrail-submissions-20261113",
+      "sha": "1507562f64636e107c8f26f0450631affd3db2ee",
+      "file_exists": true,
+      "variant": 2
+    },
+    {
+      "branch": "feat/adaptive-diff-layout",
+      "sha": "ecd8bab8d079fcd44ba77a704aab49e6ed4aa8c8",
+      "file_exists": true,
+      "variant": 2
+    },
+    {
+      "branch": "feat/bounded-inline-mermaid",
+      "sha": "f0f44c812512bc80b0cdea9cdfce9f0cfe94d095",
+      "file_exists": true,
+      "variant": 2
+    },
+    {
+      "branch": "feat/custom-endpoint-responses",
+      "sha": "1a4c170ff0b79f5a70875403905e0ed52aa940c2",
+      "file_exists": true,
+      "variant": 2
+    },
+    {
+      "branch": "feat/diff-line-wrapping",
+      "sha": "725e4b7909788d2d7f93c90d4d3ced0804e6e433",
+      "file_exists": true,
+      "variant": 2
+    },
+    {
+      "branch": "feat/terminal-copy-on-select",
+      "sha": "6e316744ba9e23592c679bb9df5b4b19c772125d",
+      "file_exists": true,
+      "variant": 2
+    },
+    {
+      "branch": "fix/abandonment-log-summaries",
+      "sha": "dfeb3cf305c51e723991289900818d22a827c396",
+      "file_exists": true,
+      "variant": 2
+    },
+    {
+      "branch": "fix/aggregate-abandoned-request-warnings",
+      "sha": "9bdb90c233f661706c09e9c55e9217d615836600",
+      "file_exists": true,
+      "variant": 2
+    },
+    {
+      "branch": "fix/atomic-template-saves-20261112",
+      "sha": "3d0aa32438fe0c00f7840c364c66f3b6264cd361",
+      "file_exists": true,
+      "variant": 2
+    },
+    {
+      "branch": "fix/avif-compatible-brands-20261103",
+      "sha": "3411e8bc0ff01a62868255c92f287012307961b8",
+      "file_exists": true,
+      "variant": 4
+    },
+    {
+      "branch": "fix/backoff-exhausted-worktree-watches",
+      "sha": "e20cb41330177cfdbe70692c6fe67337a694db9a",
+      "file_exists": true,
+      "variant": 2
+    },
+    {
+      "branch": "fix/bound-host-request-dispatch",
+      "sha": "ef878ca9c949ed9192fb13d3d0b55434a6ee6be6",
+      "file_exists": true,
+      "variant": 2
+    },
+    {
+      "branch": "fix/chat-tab-attention-indicator",
+      "sha": "ae65c0ae17627c1e9cfe66bc4b1b9c5f5374f148",
+      "file_exists": true,
+      "variant": 2
+    },
+    {
+      "branch": "fix/csv-large-selection-20261128",
+      "sha": "b15b27a89bbe1eb91c87fbf3aa9e9303f2e72fa6",
+      "file_exists": true,
+      "variant": 2
+    },
+    {
+      "branch": "fix/detect-unsupported-custom-extension-ui",
+      "sha": "87563569d60992d98ec1758975983171688bb8ed",
+      "file_exists": true,
+      "variant": 2
+    },
+    {
+      "branch": "fix/dev-only-extension-sdk",
+      "sha": "b3a6439a36428c1c4aad445dd9ac222177d6a16a",
+      "file_exists": true,
+      "variant": 2
+    },
+    {
+      "branch": "fix/empty-model-listings-20261112",
+      "sha": "b3a84ed09e26bdb84bcf8585e755c8070331712c",
+      "file_exists": true,
+      "variant": 2
+    },
+    {
+      "branch": "fix/harden-crash-reports",
+      "sha": "1362f05542cd6a324eaf391bfd3586f8e85167c5",
+      "file_exists": true,
+      "variant": 2
+    },
+    {
+      "branch": "fix/ignore-terminal-focus-activity",
+      "sha": "3b84d026f8e9cf2c66358189fe1577246629dc48",
+      "file_exists": true,
+      "variant": 2
+    },
+    {
+      "branch": "fix/image-history-count-budget",
+      "sha": "b3eb6a237ed3c1260d2c78d2cbc5de2ee1e68795",
+      "file_exists": true,
+      "variant": 2
+    },
+    {
+      "branch": "fix/keep-published-workspace-branches",
+      "sha": "eefceb482b843828ef3edb3e1bd36349e1871fde",
+      "file_exists": true,
+      "variant": 2
+    },
+    {
+      "branch": "fix/large-range-reverts-20261112",
+      "sha": "8b42bba5ca20aed81ed0788689b43035fbaaaa49",
+      "file_exists": true,
+      "variant": 2
+    },
+    {
+      "branch": "fix/literal-dot-prefix-workspace-ownership-20261112",
+      "sha": "1d50b8e4164097cadbb9aacb8effbdf937376c1c",
+      "file_exists": true,
+      "variant": 2
+    },
+    {
+      "branch": "fix/literal-gitignored-paths",
+      "sha": "053890fff04a33c847d2c58babdc7b976136d3e7",
+      "file_exists": true,
+      "variant": 4
+    },
+    {
+      "branch": "fix/multiline-csv-delimiter-detection-20261112",
+      "sha": "07e78275e60be20afa612249281e393301a187ab",
+      "file_exists": true,
+      "variant": 2
+    },
+    {
+      "branch": "fix/noninteractive-gcm-auth",
+      "sha": "b1a067f262e01f9f1d18583fcf428b0edd758388",
+      "file_exists": true,
+      "variant": 2
+    },
+    {
+      "branch": "fix/plan-summary-heading-case-20261117",
+      "sha": "8d533628a188796aec7e4613da5b19ab122ebe8a",
+      "file_exists": true,
+      "variant": 2
+    },
+    {
+      "branch": "fix/preserve-repository-root-whitespace-20261112",
+      "sha": "83823016710d25a8f912861226cedd37aa73abdd",
+      "file_exists": true,
+      "variant": 3
+    },
+    {
+      "branch": "fix/refresh-reviews-after-agent-settles",
+      "sha": "333ca8576521e7e0c6618e27a020da463ce5e2c5",
+      "file_exists": true,
+      "variant": 2
+    },
+    {
+      "branch": "fix/reject-special-file-reads-20261112",
+      "sha": "982a5155b618b23b9bea199a34ea58feb87f102e",
+      "file_exists": true,
+      "variant": 2
+    },
+    {
+      "branch": "fix/reload-new-claude-plugin-skills",
+      "sha": "af9dc52e4b5fab64cc2d05b7b7d300bf1903e04c",
+      "file_exists": true,
+      "variant": 2
+    },
+    {
+      "branch": "fix/respect-artifact-destinations",
+      "sha": "61ec2a657d776d54b71e859a26b8aec67b6e0658",
+      "file_exists": true,
+      "variant": 2
+    },
+    {
+      "branch": "fix/respect-closed-chats-during-entry",
+      "sha": "481a9792a379cf68defcb25d54b9edc4b6e9fcae",
+      "file_exists": true,
+      "variant": 2
+    },
+    {
+      "branch": "fix/reveal-selected-model",
+      "sha": "09acd138f5df7911173230eb3c886dbd9ff389ef",
+      "file_exists": true,
+      "variant": 2
+    },
+    {
+      "branch": "fix/review-blank-line-context-20261112",
+      "sha": "8ab059e65c7cc75f8b16e1989a86f4bfaf8b42c7",
+      "file_exists": true,
+      "variant": 2
+    },
+    {
+      "branch": "fix/speech-download-short-writes-20261117",
+      "sha": "664a0e3a5e81aabc91cbcabce17d0849a2bcdc39",
+      "file_exists": true,
+      "variant": 2
+    },
+    {
+      "branch": "fix/submodule-package-switches-20261112",
+      "sha": "2adba28e703cc2be0ec50e20d979707c45c5f010",
+      "file_exists": true,
+      "variant": 2
+    },
+    {
+      "branch": "fix/svg-root-detection-20261103",
+      "sha": "7a1f461c53c5d58924de479336de553d7b265ff9",
+      "file_exists": true,
+      "variant": 4
+    },
+    {
+      "branch": "fix/terminal-unicode-truncation-20261103",
+      "sha": "463b74367b8bb195750e46293ff851e42437c478",
+      "file_exists": true,
+      "variant": 4
+    },
+    {
+      "branch": "fix/typed-json-array-identities-20261112",
+      "sha": "2c1880ff7b596879f8a19bc63e30e0e9620fe5bd",
+      "file_exists": true,
+      "variant": 2
+    },
+    {
+      "branch": "fix/untracked-read-byte-budget",
+      "sha": "6f57807c27e027a05e76caab7e1df9955d73867a",
+      "file_exists": true,
+      "variant": 5
+    },
+    {
+      "branch": "fix/untracked-symlink-counts-20261112",
+      "sha": "67800d263e31dce3870184c913c31a6a67e35e0c",
+      "file_exists": true,
+      "variant": 1
+    },
+    {
+      "branch": "fix/windows-source-guard-coverage",
+      "sha": "51b839a3bcb2a3dc33254254edc72da95106e12f",
+      "file_exists": true,
+      "variant": 2
+    },
+    {
+      "branch": "main",
+      "sha": "c10f8808cee693e4abffeeb1844a132ed0a91cc5",
+      "file_exists": true,
+      "variant": 4
+    },
+    {
+      "branch": "notebooks/terminal-control-strings",
+      "sha": "8f93c1e5f01cef2f672b1258746b27a48c6772a7",
+      "file_exists": true,
+      "variant": 2
+    },
+    {
+      "branch": "perf/bounded-review-quote-candidates-20261112",
+      "sha": "cd945478d9a353b3d4a618faa068eefc16aed653",
+      "file_exists": true,
+      "variant": 2
+    },
+    {
+      "branch": "perf/cache-disk-session-projections",
+      "sha": "b4849fe5ff8170b7818095e87c3c27ae27dc0cf8",
+      "file_exists": true,
+      "variant": 2
+    },
+    {
+      "branch": "perf/history-prompt-recall-20261130b",
+      "sha": "ef89e099689dd6c1b802197df2eb491dcce4066f",
+      "file_exists": true,
+      "variant": 2
+    },
+    {
+      "branch": "perf/json-duplicate-subtree-removal-20261112",
+      "sha": "4ba24edf098d068eb096a0c0f16ab369e1ab5a7b",
+      "file_exists": true,
+      "variant": 2
+    },
+    {
+      "branch": "r2/fix/nonregular-worktree-reads-20261129",
+      "sha": "8cdb7d9f7106c7a1c467cbc3d70fd35db2cac090",
+      "file_exists": true,
+      "variant": 2
+    },
+    {
+      "branch": "r2/fix/symlink-content-20261129",
+      "sha": "f50e932d91e9f2c66895ed1eef6c1150beeb4838",
+      "file_exists": true,
+      "variant": 6
+    },
+    {
+      "branch": "r2/fix/symlink-diff-20261129",
+      "sha": "41d9ea18f8282bacc9638e3348c79aafa6265df9",
+      "file_exists": true,
+      "variant": 7
+    },
+    {
+      "branch": "r2/fix/symlink-review-context-20261129",
+      "sha": "6df39a0411234b475e60be33e67e37af37ddb6c3",
+      "file_exists": true,
+      "variant": 6
+    },
+    {
+      "branch": "r2/fix/unborn-todo-baseline-20261129",
+      "sha": "72e106bdf2c36005e801465bdab5910d5015b7cc",
+      "file_exists": true,
+      "variant": 8
+    },
+    {
+      "branch": "r2/fix/unborn-todo-baseline-final-20261129",
+      "sha": "39ab9f94f1e15d0052afb7b26dddd74f5c46fca4",
+      "file_exists": true,
+      "variant": 8
+    },
+    {
+      "branch": "validation/history-prompt-recall-20261130b",
+      "sha": "9e21546763a9697d543bc964a77457ea4a9bcf9c",
+      "file_exists": true,
+      "variant": 2
+    },
+    {
+      "branch": "validation/pr-1491-merge-20261127",
+      "sha": "725e4b7909788d2d7f93c90d4d3ced0804e6e433",
+      "file_exists": true,
+      "variant": 2
+    },
+    {
+      "branch": "validation/pr-1504-merge-20261127",
+      "sha": "f0f44c812512bc80b0cdea9cdfce9f0cfe94d095",
+      "file_exists": true,
+      "variant": 2
+    },
+    {
+      "branch": "validation/r2-thinkrail-fifo-20261129",
+      "sha": "373515071150782b20b71de5fafe5e8533140132",
+      "file_exists": true,
+      "variant": 2
+    },
+    {
+      "branch": "validation/r2-thinkrail-symlink-20261129",
+      "sha": "d84252826162f5d0730646819a7df3087ec764db",
+      "file_exists": true,
+      "variant": 6
+    },
+    {
+      "branch": "validation/r2-thinkrail-symlink-review-20261129",
+      "sha": "3ac4d34e480983f29917ec6114764a622afbda3b",
+      "file_exists": true,
+      "variant": 6
+    },
+    {
+      "branch": "validation/r2-thinkrail-symlink-review-final-20261129",
+      "sha": "b8bcf08bed60ecfe79223e7fbb744fa7dc535cd9",
+      "file_exists": true,
+      "variant": 6
+    },
+    {
+      "branch": "validation/r2-thinkrail-unborn-20261129",
+      "sha": "0aa5c16680c74bb1a5116f640998942dfc4a07c7",
+      "file_exists": true,
+      "variant": 4
+    },
+    {
+      "branch": "validation/speech-short-write-20261117",
+      "sha": "664a0e3a5e81aabc91cbcabce17d0849a2bcdc39",
+      "file_exists": true,
+      "variant": 2
+    },
+    {
+      "branch": "verification/history-prompt-recall-20261130b",
+      "sha": "e7679cec6fa7f4a705044c061324a920b616f156",
+      "file_exists": true,
+      "variant": 2
+    }
+  ],
+  "variants": [
+    {
+      "id": 0,
+      "isError": true,
+      "branches": [
+        "assets/large-csv-selection-20261128",
+        "assets/thinkrail-wrap-mermaid-20261127"
+      ],
+      "git_ts_sha256": null
+    },
+    {
+      "id": 1,
+      "isError": false,
+      "branches": [
+        "chore/validate-t01-20261113-5e9a274",
+        "fix/untracked-symlink-counts-20261112"
+      ],
+      "git_ts_sha256": "71bf4c536aca3a7d52bbddfc1a7e25da3513372cdd46fafa5c0258297168ff3c",
+      "gitStatus_prefix": "export async function gitStatus(workspaceId: string, scope?: GitDiffScope): Promise<GitStatus> {\n\tconst ws = workspace(workspaceId);\n\tconst range = await resolveDiffRange(ws, scope);\n\tconst changes: GitFileChange[] = [];\n\tconst [counts, tracked] = await Promise.all([\n\t\tnumstat(ws.worktreePath, range),\n\t\tgitAsync(ws.worktreePath, changedFileArgs(range, \"--name-status\", true), { raw: true }),\n\t]);\n\tif (!tracked.ok) throw diffFailure(tracked.err);\n\tfor (const { code, path } of parseNameStatus(tracked.out)) {\n\t\tchanges.push({ path, status: mapStatus(code), ...counts.get(path) });\n\t}\n\n\tif (range.untracked) {\n\t\tconst untracked = await gitAsync(\n\t\t\tws.worktreePath,\n\t\t\t[\"ls-files\", \"-z\", \"--others\", \"--exclude-standard\"],\n\t\t\t{ raw: true },\n\t\t);\n\t\tif (!untracked.ok) throw diffFailure(untracked.err);\n\t\tconst paths = nulFields(untracked.out).filter("
+    },
+    {
+      "id": 2,
+      "isError": false,
+      "branches": [
+        "chore/validate-t02-20261113-172782c",
+        "chore/validate-t03-20261113-5ca0e53",
+        "chore/validate-t04-20261113-d4a89ab",
+        "chore/validate-t05-20261113-beb7475",
+        "chore/validate-t06-20261113-d7814f8",
+        "chore/validate-t08-20261113-103a976",
+        "chore/validate-t09-20261113-fc3dffd",
+        "chore/validate-t10-20261113-af973cf",
+        "chore/verify-thinkrail-submissions-20261113",
+        "feat/adaptive-diff-layout",
+        "feat/bounded-inline-mermaid",
+        "feat/custom-endpoint-responses",
+        "feat/diff-line-wrapping",
+        "feat/terminal-copy-on-select",
+        "fix/abandonment-log-summaries",
+        "fix/aggregate-abandoned-request-warnings",
+        "fix/atomic-template-saves-20261112",
+        "fix/backoff-exhausted-worktree-watches",
+        "fix/bound-host-request-dispatch",
+        "fix/chat-tab-attention-indicator",
+        "fix/csv-large-selection-20261128",
+        "fix/detect-unsupported-custom-extension-ui",
+        "fix/dev-only-extension-sdk",
+        "fix/empty-model-listings-20261112",
+        "fix/harden-crash-reports",
+        "fix/ignore-terminal-focus-activity",
+        "fix/image-history-count-budget",
+        "fix/keep-published-workspace-branches",
+        "fix/large-range-reverts-20261112",
+        "fix/literal-dot-prefix-workspace-ownership-20261112",
+        "fix/multiline-csv-delimiter-detection-20261112",
+        "fix/noninteractive-gcm-auth",
+        "fix/plan-summary-heading-case-20261117",
+        "fix/refresh-reviews-after-agent-settles",
+        "fix/reject-special-file-reads-20261112",
+        "fix/reload-new-claude-plugin-skills",
+        "fix/respect-artifact-destinations",
+        "fix/respect-closed-chats-during-entry",
+        "fix/reveal-selected-model",
+        "fix/review-blank-line-context-20261112",
+        "fix/speech-download-short-writes-20261117",
+        "fix/submodule-package-switches-20261112",
+        "fix/typed-json-array-identities-20261112",
+        "fix/windows-source-guard-coverage",
+        "notebooks/terminal-control-strings",
+        "perf/bounded-review-quote-candidates-20261112",
+        "perf/cache-disk-session-projections",
+        "perf/history-prompt-recall-20261130b",
+        "perf/json-duplicate-subtree-removal-20261112",
+        "r2/fix/nonregular-worktree-reads-20261129",
+        "validation/history-prompt-recall-20261130b",
+        "validation/pr-1491-merge-20261127",
+        "validation/pr-1504-merge-20261127",
+        "validation/r2-thinkrail-fifo-20261129",
+        "validation/speech-short-write-20261117",
+        "verification/history-prompt-recall-20261130b"
+      ],
+      "git_ts_sha256": "182feb2bf3f641274fa84de0ae33573024c6fe69c0fd8d0ec241ad94fcf99021",
+      "gitStatus_prefix": "export async function gitStatus(workspaceId: string, scope?: GitDiffScope): Promise<GitStatus> {\n\tconst ws = workspace(workspaceId);\n\tconst range = await resolveDiffRange(ws, scope);\n\tconst changes: GitFileChange[] = [];\n\tconst [counts, tracked] = await Promise.all([\n\t\tnumstat(ws.worktreePath, range),\n\t\tgitAsync(ws.worktreePath, changedFileArgs(range, \"--name-status\", true), { raw: true }),\n\t]);\n\tif (!tracked.ok) throw diffFailure(tracked.err);\n\tfor (const { code, path } of parseNameStatus(tracked.out)) {\n\t\tchanges.push({ path, status: mapStatus(code), ...counts.get(path) });\n\t}\n\n\tif (range.untracked) {\n\t\tconst untracked = await gitAsync(\n\t\t\tws.worktreePath,\n\t\t\t[\"ls-files\", \"-z\", \"--others\", \"--exclude-standard\"],\n\t\t\t{ raw: true },\n\t\t);\n\t\tif (!untracked.ok) throw diffFailure(untracked.err);\n\t\tconst paths = nulFields(untracked.out).filter("
+    },
+    {
+      "id": 3,
+      "isError": false,
+      "branches": [
+        "chore/validate-t07-20261113-6be29a9",
+        "fix/preserve-repository-root-whitespace-20261112"
+      ],
+      "git_ts_sha256": "cf480f6fe92d78893fce6b04a2f5d22d4b1fffbec7133bc7b5851c2228082030",
+      "gitStatus_prefix": "export async function gitStatus(workspaceId: string, scope?: GitDiffScope): Promise<GitStatus> {\n\tconst ws = workspace(workspaceId);\n\tconst range = await resolveDiffRange(ws, scope);\n\tconst changes: GitFileChange[] = [];\n\tconst [counts, tracked] = await Promise.all([\n\t\tnumstat(ws.worktreePath, range),\n\t\tgitAsync(ws.worktreePath, changedFileArgs(range, \"--name-status\", true), { raw: true }),\n\t]);\n\tif (!tracked.ok) throw diffFailure(tracked.err);\n\tfor (const { code, path } of parseNameStatus(tracked.out)) {\n\t\tchanges.push({ path, status: mapStatus(code), ...counts.get(path) });\n\t}\n\n\tif (range.untracked) {\n\t\tconst untracked = await gitAsync(\n\t\t\tws.worktreePath,\n\t\t\t[\"ls-files\", \"-z\", \"--others\", \"--exclude-standard\"],\n\t\t\t{ raw: true },\n\t\t);\n\t\tif (!untracked.ok) throw diffFailure(untracked.err);\n\t\tconst paths = nulFields(untracked.out).filter("
+    },
+    {
+      "id": 4,
+      "isError": false,
+      "branches": [
+        "fix/avif-compatible-brands-20261103",
+        "fix/literal-gitignored-paths",
+        "fix/svg-root-detection-20261103",
+        "fix/terminal-unicode-truncation-20261103",
+        "main",
+        "validation/r2-thinkrail-unborn-20261129"
+      ],
+      "git_ts_sha256": "0afd54c02801cf0911e623eef176aa0557cc20cf69aabff94aaca30522ba5208",
+      "gitStatus_prefix": "export async function gitStatus(workspaceId: string, scope?: GitDiffScope): Promise<GitStatus> {\n\tconst ws = workspace(workspaceId);\n\tconst range = await resolveDiffRange(ws, scope);\n\tconst changes: GitFileChange[] = [];\n\tconst [counts, tracked] = await Promise.all([\n\t\tnumstat(ws.worktreePath, range),\n\t\tgitAsync(ws.worktreePath, changedFileArgs(range, \"--name-status\", true), { raw: true }),\n\t]);\n\tif (!tracked.ok) throw diffFailure(tracked.err);\n\tfor (const { code, path } of parseNameStatus(tracked.out)) {\n\t\tchanges.push({ path, status: mapStatus(code), ...counts.get(path) });\n\t}\n\n\tif (range.untracked) {\n\t\tconst untracked = await gitAsync(\n\t\t\tws.worktreePath,\n\t\t\t[\"ls-files\", \"-z\", \"--others\", \"--exclude-standard\"],\n\t\t\t{ raw: true },\n\t\t);\n\t\tif (!untracked.ok) throw diffFailure(untracked.err);\n\t\tconst paths = nulFields(untracked.out).filter("
+    },
+    {
+      "id": 5,
+      "isError": false,
+      "branches": [
+        "fix/untracked-read-byte-budget"
+      ],
+      "git_ts_sha256": "5bfcb43391bded2e2973f5b56b02b1454b8358d14b6604e24357626956196a70",
+      "gitStatus_prefix": "export async function gitStatus(workspaceId: string, scope?: GitDiffScope): Promise<GitStatus> {\n\tconst ws = workspace(workspaceId);\n\tconst range = await resolveDiffRange(ws, scope);\n\tconst changes: GitFileChange[] = [];\n\tconst [counts, tracked] = await Promise.all([\n\t\tnumstat(ws.worktreePath, range),\n\t\tgitAsync(ws.worktreePath, changedFileArgs(range, \"--name-status\", true), { raw: true }),\n\t]);\n\tif (!tracked.ok) throw diffFailure(tracked.err);\n\tfor (const { code, path } of parseNameStatus(tracked.out)) {\n\t\tchanges.push({ path, status: mapStatus(code), ...counts.get(path) });\n\t}\n\n\tif (range.untracked) {\n\t\tconst untracked = await gitAsync(\n\t\t\tws.worktreePath,\n\t\t\t[\"ls-files\", \"-z\", \"--others\", \"--exclude-standard\"],\n\t\t\t{ raw: true },\n\t\t);\n\t\tif (!untracked.ok) throw diffFailure(untracked.err);\n\t\tconst paths = nulFields(untracked.out).filter("
+    },
+    {
+      "id": 6,
+      "isError": false,
+      "branches": [
+        "r2/fix/symlink-content-20261129",
+        "r2/fix/symlink-review-context-20261129",
+        "validation/r2-thinkrail-symlink-20261129",
+        "validation/r2-thinkrail-symlink-review-20261129",
+        "validation/r2-thinkrail-symlink-review-final-20261129"
+      ],
+      "git_ts_sha256": "2b9537358df9560c4ec3d600878ce1217620ea2ce8ce03041cd7229f99227fa5",
+      "gitStatus_prefix": "export async function gitStatus(workspaceId: string, scope?: GitDiffScope): Promise<GitStatus> {\n\tconst ws = workspace(workspaceId);\n\tconst range = await resolveDiffRange(ws, scope);\n\tconst changes: GitFileChange[] = [];\n\tconst [counts, tracked] = await Promise.all([\n\t\tnumstat(ws.worktreePath, range),\n\t\tgitAsync(ws.worktreePath, changedFileArgs(range, \"--name-status\", true), { raw: true }),\n\t]);\n\tif (!tracked.ok) throw diffFailure(tracked.err);\n\tfor (const { code, path } of parseNameStatus(tracked.out)) {\n\t\tchanges.push({ path, status: mapStatus(code), ...counts.get(path) });\n\t}\n\n\tif (range.untracked) {\n\t\tconst untracked = await gitAsync(\n\t\t\tws.worktreePath,\n\t\t\t[\"ls-files\", \"-z\", \"--others\", \"--exclude-standard\"],\n\t\t\t{ raw: true },\n\t\t);\n\t\tif (!untracked.ok) throw diffFailure(untracked.err);\n\t\tconst paths = nulFields(untracked.out).filter("
+    },
+    {
+      "id": 7,
+      "isError": false,
+      "branches": [
+        "r2/fix/symlink-diff-20261129"
+      ],
+      "git_ts_sha256": "e973384575abe46815ef54c027945c9ad178888a28651d2fda7ae83867ec9104",
+      "gitStatus_prefix": "export async function gitStatus(workspaceId: string, scope?: GitDiffScope): Promise<GitStatus> {\n\tconst ws = workspace(workspaceId);\n\tconst range = await resolveDiffRange(ws, scope);\n\tconst changes: GitFileChange[] = [];\n\tconst [counts, tracked] = await Promise.all([\n\t\tnumstat(ws.worktreePath, range),\n\t\tgitAsync(ws.worktreePath, changedFileArgs(range, \"--name-status\", true), { raw: true }),\n\t]);\n\tif (!tracked.ok) throw diffFailure(tracked.err);\n\tfor (const { code, path } of parseNameStatus(tracked.out)) {\n\t\tchanges.push({ path, status: mapStatus(code), ...counts.get(path) });\n\t}\n\n\tif (range.untracked) {\n\t\tconst untracked = await gitAsync(\n\t\t\tws.worktreePath,\n\t\t\t[\"ls-files\", \"-z\", \"--others\", \"--exclude-standard\"],\n\t\t\t{ raw: true },\n\t\t);\n\t\tif (!untracked.ok) throw diffFailure(untracked.err);\n\t\tconst paths = nulFields(untracked.out).filter("
+    },
+    {
+      "id": 8,
+      "isError": false,
+      "branches": [
+        "r2/fix/unborn-todo-baseline-20261129",
+        "r2/fix/unborn-todo-baseline-final-20261129"
+      ],
+      "git_ts_sha256": "e265a8d394bf9a5f1db817938f725c5dbab24c089c46512e3a0363be5b1ecb78",
+      "gitStatus_prefix": "export async function gitStatus(workspaceId: string, scope?: GitDiffScope): Promise<GitStatus> {\n\tconst ws = workspace(workspaceId);\n\tconst range = await resolveDiffRange(ws, scope);\n\tconst changes: GitFileChange[] = [];\n\tconst [counts, tracked] = await Promise.all([\n\t\tnumstat(ws.worktreePath, range),\n\t\tgitAsync(ws.worktreePath, changedFileArgs(range, \"--name-status\", true), { raw: true }),\n\t]);\n\tif (!tracked.ok) throw diffFailure(tracked.err);\n\tfor (const { code, path } of parseNameStatus(tracked.out)) {\n\t\tchanges.push({ path, status: mapStatus(code), ...counts.get(path) });\n\t}\n\n\tif (range.untracked) {\n\t\tconst untracked = await gitAsync(\n\t\t\tws.worktreePath,\n\t\t\t[\"ls-files\", \"-z\", \"--others\", \"--exclude-standard\"],\n\t\t\t{ raw: true },\n\t\t);\n\t\tif (!untracked.ok) throw diffFailure(untracked.err);\n\t\tconst paths = nulFields(untracked.out).filter("
+    }
+  ],
+  "upstream_searches": [
+    {
+      "query_index": 0,
+      "total_count": 2,
+      "incomplete_results": false,
+      "items": [
+        {
+          "number": 265,
+          "title": "Run git read paths off the event loop",
+          "state": "closed",
+          "url": "https://github.com/JetBrains/thinkrail/pull/265"
+        },
+        {
+          "number": 100,
+          "title": "Diff viewer: split viewer for diff  #19",
+          "state": "closed",
+          "url": "https://github.com/JetBrains/thinkrail/pull/100"
+        }
+      ]
+    },
+    {
+      "query_index": 1,
+      "total_count": 44,
+      "incomplete_results": false,
+      "items": [
+        {
+          "number": 1544,
+          "title": "feat: add about-thinkrail and configuring-thinkrail bundled host skills",
+          "state": "open",
+          "url": "https://github.com/JetBrains/thinkrail/pull/1544"
+        },
+        {
+          "number": 1376,
+          "title": "feat(web): expand read-only Vim navigation",
+          "state": "open",
+          "url": "https://github.com/JetBrains/thinkrail/pull/1376"
+        },
+        {
+          "number": 870,
+          "title": "fix(server): harden .git path protection on Windows",
+          "state": "closed",
+          "url": "https://github.com/JetBrains/thinkrail/pull/870"
+        },
+        {
+          "number": 1396,
+          "title": "fix(pr): carry an over-long compare description back whole instead of cutting it",
+          "state": "open",
+          "url": "https://github.com/JetBrains/thinkrail/pull/1396"
+        },
+        {
+          "number": 1488,
+          "title": "fix(agent): bound outgoing image history by model limits",
+          "state": "open",
+          "url": "https://github.com/JetBrains/thinkrail/pull/1488"
+        },
+        {
+          "number": 1413,
+          "title": "fix(server): strip ANSI codes from extension session names",
+          "state": "closed",
+          "url": "https://github.com/JetBrains/thinkrail/pull/1413"
+        },
+        {
+          "number": 1321,
+          "title": "fix: keep compacted turns visible above the summary marker",
+          "state": "closed",
+          "url": "https://github.com/JetBrains/thinkrail/pull/1321"
+        },
+        {
+          "number": 775,
+          "title": "fix: use one spelling for Windows directory and relative paths",
+          "state": "closed",
+          "url": "https://github.com/JetBrains/thinkrail/pull/775"
+        },
+        {
+          "number": 1165,
+          "title": "style(web): make the composer one flat surface in the chat panel",
+          "state": "closed",
+          "url": "https://github.com/JetBrains/thinkrail/pull/1165"
+        },
+        {
+          "number": 1522,
+          "title": "fix(extensions): say why an install failed, revive the palette live spec and fix three Settings points",
+          "state": "closed",
+          "url": "https://github.com/JetBrains/thinkrail/pull/1522"
+        },
+        {
+          "number": 654,
+          "title": "feat: shared promote-on-work loose TODO queue and a steadier Plan page",
+          "state": "closed",
+          "url": "https://github.com/JetBrains/thinkrail/pull/654"
+        },
+        {
+          "number": 265,
+          "title": "Run git read paths off the event loop",
+          "state": "closed",
+          "url": "https://github.com/JetBrains/thinkrail/pull/265"
+        },
+        {
+          "number": 960,
+          "title": "feat(web): add a heading outline beside Markdown previews",
+          "state": "closed",
+          "url": "https://github.com/JetBrains/thinkrail/pull/960"
+        },
+        {
+          "number": 652,
+          "title": "feat(web): browser attention notifications",
+          "state": "closed",
+          "url": "https://github.com/JetBrains/thinkrail/pull/652"
+        },
+        {
+          "number": 1025,
+          "title": "feat(extensions): install, view and switch pi packages from Settings \u2192 Extensions",
+          "state": "closed",
+          "url": "https://github.com/JetBrains/thinkrail/pull/1025"
+        },
+        {
+          "number": 1175,
+          "title": "fix(web): link usage page and provider settings on subscription-limit errors",
+          "state": "closed",
+          "url": "https://github.com/JetBrains/thinkrail/pull/1175"
+        },
+        {
+          "number": 364,
+          "title": "Git/GitHub cleanup: naming collision, sync-block hazard, e2e fixture duplication",
+          "state": "closed",
+          "url": "https://github.com/JetBrains/thinkrail/pull/364"
+        },
+        {
+          "number": 1105,
+          "title": "fix(artifact-tests): make installer-smoke failures diagnosable and clean up the installed app",
+          "state": "closed",
+          "url": "https://github.com/JetBrains/thinkrail/pull/1105"
+        },
+        {
+          "number": 806,
+          "title": "feat(web): start work from the palette's typed text",
+          "state": "closed",
+          "url": "https://github.com/JetBrains/thinkrail/pull/806"
+        },
+        {
+          "number": 581,
+          "title": "feat(review): engine-neutral review surface \u2014 Pierre diffs, rich anchors, host-owned reverts, rich-file renderers",
+          "state": "closed",
+          "url": "https://github.com/JetBrains/thinkrail/pull/581"
+        },
+        {
+          "number": 1251,
+          "title": "perf(locales): load bundled translations on demand",
+          "state": "closed",
+          "url": "https://github.com/JetBrains/thinkrail/pull/1251"
+        },
+        {
+          "number": 629,
+          "title": "feat(web): focus the rendered markdown diff on changed blocks and list items",
+          "state": "closed",
+          "url": "https://github.com/JetBrains/thinkrail/pull/629"
+        },
+        {
+          "number": 784,
+          "title": "feat(visualize): show workspace files and before/after mockups in chat through the shared resource renderers",
+          "state": "closed",
+          "url": "https://github.com/JetBrains/thinkrail/pull/784"
+        },
+        {
+          "number": 769,
+          "title": "feat: unconditional PII-free PostHog error tracking with readable stacks",
+          "state": "closed",
+          "url": "https://github.com/JetBrains/thinkrail/pull/769"
+        },
+        {
+          "number": 93,
+          "title": "feat(workspaces): add workspace lifecycle hooks (onCreate/onDelete)",
+          "state": "closed",
+          "url": "https://github.com/JetBrains/thinkrail/pull/93"
+        },
+        {
+          "number": 771,
+          "title": "feat: always show Remote and Pull request in the topbar with the branch's next step",
+          "state": "closed",
+          "url": "https://github.com/JetBrains/thinkrail/pull/771"
+        },
+        {
+          "number": 329,
+          "title": "Chat",
+          "state": "closed",
+          "url": "https://github.com/JetBrains/thinkrail/pull/329"
+        },
+        {
+          "number": 288,
+          "title": "feat(server): add Pino-backed rotated host logging",
+          "state": "closed",
+          "url": "https://github.com/JetBrains/thinkrail/pull/288"
+        },
+        {
+          "number": 165,
+          "title": "fix(changes): branch scope measures from the merge-base; a moved prefetch nudges its readers",
+          "state": "closed",
+          "url": "https://github.com/JetBrains/thinkrail/pull/165"
+        },
+        {
+          "number": 788,
+          "title": "feat(web): translate the interface and let users add their own languages",
+          "state": "closed",
+          "url": "https://github.com/JetBrains/thinkrail/pull/788"
+        },
+        {
+          "number": 464,
+          "title": "fix(activity): stop a stale failed chat from owning the worktree glyph",
+          "state": "closed",
+          "url": "https://github.com/JetBrains/thinkrail/pull/464"
+        },
+        {
+          "number": 597,
+          "title": "feat(pi-visualize): publish @thinkrail.ai/pi-visualize for vanilla pi with a parity gate and release pipeline",
+          "state": "closed",
+          "url": "https://github.com/JetBrains/thinkrail/pull/597"
+        },
+        {
+          "number": 182,
+          "title": "fix(ci): stop the Windows build failing on CRLF checkouts",
+          "state": "closed",
+          "url": "https://github.com/JetBrains/thinkrail/pull/182"
+        },
+        {
+          "number": 184,
+          "title": "fix(projects): one cwd, one ThinkRail identity",
+          "state": "closed",
+          "url": "https://github.com/JetBrains/thinkrail/pull/184"
+        },
+        {
+          "number": 659,
+          "title": "feat(web): redesign the topbar location strip as captioned segments",
+          "state": "closed",
+          "url": "https://github.com/JetBrains/thinkrail/pull/659"
+        },
+        {
+          "number": 489,
+          "title": "feat(resources): add chat-scoped command and subagent controls",
+          "state": "closed",
+          "url": "https://github.com/JetBrains/thinkrail/pull/489"
+        },
+        {
+          "number": 834,
+          "title": "fix(agent): upgrade Pi to remove fixed compaction output caps",
+          "state": "closed",
+          "url": "https://github.com/JetBrains/thinkrail/pull/834"
+        },
+        {
+          "number": 338,
+          "title": "feat(web): make workbench layouts frontend-local",
+          "state": "closed",
+          "url": "https://github.com/JetBrains/thinkrail/pull/338"
+        },
+        {
+          "number": 803,
+          "title": "fix(desktop): make Windows updates install and show the install journey across the restart",
+          "state": "closed",
+          "url": "https://github.com/JetBrains/thinkrail/pull/803"
+        },
+        {
+          "number": 268,
+          "title": "fix(web): persist Projects-rail expansion across reloads",
+          "state": "closed",
+          "url": "https://github.com/JetBrains/thinkrail/pull/268"
+        },
+        {
+          "number": 122,
+          "title": "feat(install): Windows-native installer for cmd + PowerShell (install.ps1)",
+          "state": "closed",
+          "url": "https://github.com/JetBrains/thinkrail/pull/122"
+        },
+        {
+          "number": 139,
+          "title": " Split the turn divider into specs vs changes, each linking the panel that owns it",
+          "state": "closed",
+          "url": "https://github.com/JetBrains/thinkrail/pull/139"
+        },
+        {
+          "number": 88,
+          "title": "feat: add project removal without touching the source repo (#53)",
+          "state": "closed",
+          "url": "https://github.com/JetBrains/thinkrail/pull/88"
+        },
+        {
+          "number": 156,
+          "title": "feat(web): preview tabs \u2014 one reusable italic slot per workspace",
+          "state": "closed",
+          "url": "https://github.com/JetBrains/thinkrail/pull/156"
+        }
+      ]
+    },
+    {
+      "query_index": 2,
+      "total_count": 0,
+      "incomplete_results": false,
+      "items": []
+    },
+    {
+      "query_index": 3,
+      "total_count": 70,
+      "incomplete_results": false,
+      "items": [
+        {
+          "number": 799,
+          "title": "Fix blinking on opening a diff and switching diff modes",
+          "state": "closed",
+          "url": "https://github.com/JetBrains/thinkrail/pull/799"
+        },
+        {
+          "number": 1418,
+          "title": "fix(ui): give header toolbars roving keyboard focus",
+          "state": "open",
+          "url": "https://github.com/JetBrains/thinkrail/pull/1418"
+        },
+        {
+          "number": 836,
+          "title": "docs: propose project-native spec-driven development and record its architecture discussion",
+          "state": "open",
+          "url": "https://github.com/JetBrains/thinkrail/pull/836"
+        },
+        {
+          "number": 783,
+          "title": "refactor(web): extract the file and diff renderers into @thinkrail/resource-renderers",
+          "state": "closed",
+          "url": "https://github.com/JetBrains/thinkrail/pull/783"
+        },
+        {
+          "number": 183,
+          "title": "feat(changes): honest diff scopes + remote awareness",
+          "state": "closed",
+          "url": "https://github.com/JetBrains/thinkrail/pull/183"
+        },
+        {
+          "number": 629,
+          "title": "feat(web): focus the rendered markdown diff on changed blocks and list items",
+          "state": "closed",
+          "url": "https://github.com/JetBrains/thinkrail/pull/629"
+        },
+        {
+          "number": 1393,
+          "title": "feat(web): compare question option previews full screen",
+          "state": "closed",
+          "url": "https://github.com/JetBrains/thinkrail/pull/1393"
+        },
+        {
+          "number": 100,
+          "title": "Diff viewer: split viewer for diff  #19",
+          "state": "closed",
+          "url": "https://github.com/JetBrains/thinkrail/pull/100"
+        },
+        {
+          "number": 1479,
+          "title": "fix(web): honor chat closes during initial reconciliation",
+          "state": "closed",
+          "url": "https://github.com/JetBrains/thinkrail/pull/1479"
+        },
+        {
+          "number": 1430,
+          "title": "feat(agents): add a catalog and global availability controls",
+          "state": "closed",
+          "url": "https://github.com/JetBrains/thinkrail/pull/1430"
+        },
+        {
+          "number": 784,
+          "title": "feat(visualize): show workspace files and before/after mockups in chat through the shared resource renderers",
+          "state": "closed",
+          "url": "https://github.com/JetBrains/thinkrail/pull/784"
+        },
+        {
+          "number": 732,
+          "title": "feat(web): default chat to 80 columns and let wide content grow past it",
+          "state": "closed",
+          "url": "https://github.com/JetBrains/thinkrail/pull/732"
+        },
+        {
+          "number": 668,
+          "title": "feat(web): continuous Changes review tab with hunk triage, turn receipts and a review guide",
+          "state": "closed",
+          "url": "https://github.com/JetBrains/thinkrail/pull/668"
+        },
+        {
+          "number": 350,
+          "title": "fix(web): guard Korean IME Enter composition in text inputs",
+          "state": "closed",
+          "url": "https://github.com/JetBrains/thinkrail/pull/350"
+        },
+        {
+          "number": 1177,
+          "title": "feat: add file tree context actions",
+          "state": "closed",
+          "url": "https://github.com/JetBrains/thinkrail/pull/1177"
+        },
+        {
+          "number": 359,
+          "title": "[Design] Workspace renaming",
+          "state": "closed",
+          "url": "https://github.com/JetBrains/thinkrail/pull/359"
+        },
+        {
+          "number": 1417,
+          "title": "feat(session-insights): analyze pi sessions locally in a Session insights panel and an /insights command",
+          "state": "closed",
+          "url": "https://github.com/JetBrains/thinkrail/pull/1417"
+        },
+        {
+          "number": 701,
+          "title": "ci: fail on React Compiler bailout drift against a census baseline",
+          "state": "closed",
+          "url": "https://github.com/JetBrains/thinkrail/pull/701"
+        },
+        {
+          "number": 1014,
+          "title": "fix(web): keep one workspace read in flight per site",
+          "state": "closed",
+          "url": "https://github.com/JetBrains/thinkrail/pull/1014"
+        },
+        {
+          "number": 827,
+          "title": "fix(web): keep focus in place when hiding a side or the bottom panel",
+          "state": "closed",
+          "url": "https://github.com/JetBrains/thinkrail/pull/827"
+        },
+        {
+          "number": 612,
+          "title": "fix(server): make ask_user_question length limits advisory",
+          "state": "closed",
+          "url": "https://github.com/JetBrains/thinkrail/pull/612"
+        },
+        {
+          "number": 934,
+          "title": "feat: let the agent start workspaces and check their status",
+          "state": "closed",
+          "url": "https://github.com/JetBrains/thinkrail/pull/934"
+        },
+        {
+          "number": 542,
+          "title": "feat(dag): add durable execution and portable pi adapter",
+          "state": "closed",
+          "url": "https://github.com/JetBrains/thinkrail/pull/542"
+        },
+        {
+          "number": 779,
+          "title": "feat(web): merge Changes into a VS Code-like Files panel",
+          "state": "closed",
+          "url": "https://github.com/JetBrains/thinkrail/pull/779"
+        },
+        {
+          "number": 540,
+          "title": "feat(delegation): add resource ownership and captured history",
+          "state": "closed",
+          "url": "https://github.com/JetBrains/thinkrail/pull/540"
+        },
+        {
+          "number": 775,
+          "title": "fix: use one spelling for Windows directory and relative paths",
+          "state": "closed",
+          "url": "https://github.com/JetBrains/thinkrail/pull/775"
+        },
+        {
+          "number": 489,
+          "title": "feat(resources): add chat-scoped command and subagent controls",
+          "state": "closed",
+          "url": "https://github.com/JetBrains/thinkrail/pull/489"
+        },
+        {
+          "number": 834,
+          "title": "fix(agent): upgrade Pi to remove fixed compaction output caps",
+          "state": "closed",
+          "url": "https://github.com/JetBrains/thinkrail/pull/834"
+        },
+        {
+          "number": 840,
+          "title": "fix(tools): bound large spec and TODO output",
+          "state": "closed",
+          "url": "https://github.com/JetBrains/thinkrail/pull/840"
+        },
+        {
+          "number": 210,
+          "title": "Chat: image attachments that can't brick a session, file-chip rendering, and a retry that doesn't duplicate the reply",
+          "state": "closed",
+          "url": "https://github.com/JetBrains/thinkrail/pull/210"
+        },
+        {
+          "number": 334,
+          "title": "test(server): wait for PTY readiness conditions",
+          "state": "closed",
+          "url": "https://github.com/JetBrains/thinkrail/pull/334"
+        },
+        {
+          "number": 1358,
+          "title": "feat: keep everything the agent produces in an Artifacts tool",
+          "state": "closed",
+          "url": "https://github.com/JetBrains/thinkrail/pull/1358"
+        },
+        {
+          "number": 804,
+          "title": "feat: global search palette \u2014 find chats, workspaces and projects, run commands, open Settings sections",
+          "state": "closed",
+          "url": "https://github.com/JetBrains/thinkrail/pull/804"
+        },
+        {
+          "number": 1016,
+          "title": "fix(web): fold fs-tick reads in branch status and preview",
+          "state": "closed",
+          "url": "https://github.com/JetBrains/thinkrail/pull/1016"
+        },
+        {
+          "number": 911,
+          "title": "feat: label an unnamed chat by its first prompt until the agent or the user names it",
+          "state": "closed",
+          "url": "https://github.com/JetBrains/thinkrail/pull/911"
+        },
+        {
+          "number": 706,
+          "title": "feat(web): move the plan to a TODO List side rail, add todo_promote, and render the plan summary as a PR body",
+          "state": "closed",
+          "url": "https://github.com/JetBrains/thinkrail/pull/706"
+        },
+        {
+          "number": 338,
+          "title": "feat(web): make workbench layouts frontend-local",
+          "state": "closed",
+          "url": "https://github.com/JetBrains/thinkrail/pull/338"
+        },
+        {
+          "number": 484,
+          "title": "Plan mode for chat with empty todo list",
+          "state": "closed",
+          "url": "https://github.com/JetBrains/thinkrail/pull/484"
+        },
+        {
+          "number": 762,
+          "title": "feat(visualize): render HTML UI mockups in chat (single, before/after, alternatives)",
+          "state": "closed",
+          "url": "https://github.com/JetBrains/thinkrail/pull/762"
+        },
+        {
+          "number": 266,
+          "title": "website: full-site Astro migration + Cloudflare PR previews",
+          "state": "closed",
+          "url": "https://github.com/JetBrains/thinkrail/pull/266"
+        },
+        {
+          "number": 153,
+          "title": "design/typography: as-implemented audit + reconciliation into a minimal semantic set",
+          "state": "closed",
+          "url": "https://github.com/JetBrains/thinkrail/pull/153"
+        },
+        {
+          "number": 90,
+          "title": "Clarify project and workspace context",
+          "state": "closed",
+          "url": "https://github.com/JetBrains/thinkrail/pull/90"
+        },
+        {
+          "number": 695,
+          "title": "feat(web): render MCP tool calls, resources and tool_search as cards",
+          "state": "closed",
+          "url": "https://github.com/JetBrains/thinkrail/pull/695"
+        },
+        {
+          "number": 553,
+          "title": "chore(deps): upgrade pi 0.86.1 \u2192 0.87.1",
+          "state": "closed",
+          "url": "https://github.com/JetBrains/thinkrail/pull/553"
+        },
+        {
+          "number": 307,
+          "title": "chore: bump pi to 0.84.3; exempt its CLI-only bundle from the seam scan",
+          "state": "closed",
+          "url": "https://github.com/JetBrains/thinkrail/pull/307"
+        },
+        {
+          "number": 693,
+          "title": "feat(web): track MCP status and list each chat's MCP servers in its resources",
+          "state": "closed",
+          "url": "https://github.com/JetBrains/thinkrail/pull/693"
+        },
+        {
+          "number": 472,
+          "title": "Route TODO plan review through pi-subagents delegation instead of chat injection  #363",
+          "state": "closed",
+          "url": "https://github.com/JetBrains/thinkrail/pull/472"
+        },
+        {
+          "number": 252,
+          "title": "Fix terminal replay after Project Home remount",
+          "state": "closed",
+          "url": "https://github.com/JetBrains/thinkrail/pull/252"
+        },
+        {
+          "number": 265,
+          "title": "Run git read paths off the event loop",
+          "state": "closed",
+          "url": "https://github.com/JetBrains/thinkrail/pull/265"
+        },
+        {
+          "number": 105,
+          "title": "feat: built-in Default workspace + an explicit choice between the two working modes",
+          "state": "closed",
+          "url": "https://github.com/JetBrains/thinkrail/pull/105"
+        },
+        {
+          "number": 788,
+          "title": "feat(web): translate the interface and let users add their own languages",
+          "state": "closed",
+          "url": "https://github.com/JetBrains/thinkrail/pull/788"
+        },
+        {
+          "number": 808,
+          "title": "feat(web): first-run onboarding \u2014 intro, privacy and connect-and-verify wizard, recommendations from detected accounts, and Start a new project",
+          "state": "closed",
+          "url": "https://github.com/JetBrains/thinkrail/pull/808"
+        },
+        {
+          "number": 268,
+          "title": "fix(web): persist Projects-rail expansion across reloads",
+          "state": "closed",
+          "url": "https://github.com/JetBrains/thinkrail/pull/268"
+        },
+        {
+          "number": 357,
+          "title": "[Design] Add copy actions and show more/less for long messages ",
+          "state": "closed",
+          "url": "https://github.com/JetBrains/thinkrail/pull/357"
+        },
+        {
+          "number": 92,
+          "title": "refactor(themes): manifest-driven theme engine \u2014 one JSON file per theme",
+          "state": "closed",
+          "url": "https://github.com/JetBrains/thinkrail/pull/92"
+        },
+        {
+          "number": 257,
+          "title": "[Design] Introduce spacing system and refine spacing across the app",
+          "state": "closed",
+          "url": "https://github.com/JetBrains/thinkrail/pull/257"
+        },
+        {
+          "number": 805,
+          "title": "feat: host search for the palette \u2014 files, specs, plans, chat transcripts and previews",
+          "state": "closed",
+          "url": "https://github.com/JetBrains/thinkrail/pull/805"
+        },
+        {
+          "number": 694,
+          "title": "feat: manage MCP servers in Settings",
+          "state": "closed",
+          "url": "https://github.com/JetBrains/thinkrail/pull/694"
+        },
+        {
+          "number": 296,
+          "title": "[Design] Migrate icons to new pack: \"Remix\" + unify icons sizes across the app",
+          "state": "closed",
+          "url": "https://github.com/JetBrains/thinkrail/pull/296"
+        },
+        {
+          "number": 80,
+          "title": "feat: live worktree refresh \u2014 watcher-driven updates for files, specs, changes, and open tabs",
+          "state": "closed",
+          "url": "https://github.com/JetBrains/thinkrail/pull/80"
+        },
+        {
+          "number": 233,
+          "title": "Landing page refinements + green primary design-system update",
+          "state": "closed",
+          "url": "https://github.com/JetBrains/thinkrail/pull/233"
+        },
+        {
+          "number": 139,
+          "title": " Split the turn divider into specs vs changes, each linking the panel that owns it",
+          "state": "closed",
+          "url": "https://github.com/JetBrains/thinkrail/pull/139"
+        },
+        {
+          "number": 228,
+          "title": "Mouse free ask user questions (add keyboard-first question cards)",
+          "state": "closed",
+          "url": "https://github.com/JetBrains/thinkrail/pull/228"
+        },
+        {
+          "number": 110,
+          "title": "feat(chat): prompt templates",
+          "state": "closed",
+          "url": "https://github.com/JetBrains/thinkrail/pull/110"
+        },
+        {
+          "number": 135,
+          "title": "feat: built-in Default workspace + an explicit choice between the two working modes",
+          "state": "closed",
+          "url": "https://github.com/JetBrains/thinkrail/pull/135"
+        },
+        {
+          "number": 263,
+          "title": "Plan \u2192 review \u2192 PR: the agent reviewer and a shipping-funnel plan page",
+          "state": "closed",
+          "url": "https://github.com/JetBrains/thinkrail/pull/263"
+        },
+        {
+          "number": 276,
+          "title": "web: clearer tab-strip affordances and faster tooltips",
+          "state": "closed",
+          "url": "https://github.com/JetBrains/thinkrail/pull/276"
+        },
+        {
+          "number": 94,
+          "title": "feat(agent): load portable cross-agent skills",
+          "state": "closed",
+          "url": "https://github.com/JetBrains/thinkrail/pull/94"
+        },
+        {
+          "number": 109,
+          "title": "feat(chat): Ctrl+R history search",
+          "state": "closed",
+          "url": "https://github.com/JetBrains/thinkrail/pull/109"
+        },
+        {
+          "number": 88,
+          "title": "feat: add project removal without touching the source repo (#53)",
+          "state": "closed",
+          "url": "https://github.com/JetBrains/thinkrail/pull/88"
+        }
+      ]
+    }
+  ],
+  "reviewed_related": [
+    {
+      "number": 265,
+      "url": "https://github.com/JetBrains/thinkrail/pull/265",
+      "finding": "Moved blocking readers to gitAsync and retained separate parallel --name-status/--numstat invocations. Current candidate removes duplicate native diff work, independent of that asynchronous migration."
+    },
+    {
+      "number": 100,
+      "url": "https://github.com/JetBrains/thinkrail/pull/100",
+      "finding": "Full original PR #100 git.ts patch independently checked: it introduced a separate numstat() helper and retained gitStatus name-status invocation. No combined raw/numstat implementation."
+    }
+  ],
+  "finding": "All 77 fork branch heads checked; 75 contained git.ts, representing 8 distinct valid implementations. None combine --raw with --numstat for gitStatus. Two asset-only branches have no git.ts. All 33 author PRs and related upstream history reviewed; no same mechanism found."
+}

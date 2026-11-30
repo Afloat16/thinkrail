@@ -1,0 +1,111 @@
+{
+  "repository": "JetBrains/thinkrail",
+  "release_range": "v0.4.0 to v0.5.0",
+  "refs": {
+    "base": "d32c6a13ff98109b916321113cbe08eaf2502677",
+    "head": "0880a5563c41650f4f9e011f0a61a974c0a0e930"
+  },
+  "corpus": "/workspace/scratch/bca8d20cf45d/systems_new/thinkrail-git-corpus",
+  "corpus_reproduction": "git init --bare CORPUS; git -C CORPUS fetch --depth=1 https://github.com/JetBrains/thinkrail.git d32c6a13ff98109b916321113cbe08eaf2502677 0880a5563c41650f4f9e011f0a61a974c0a0e930",
+  "scope": {
+    "kind": "turn",
+    "baseTree": "d32c6a13ff98109b916321113cbe08eaf2502677",
+    "headTree": "0880a5563c41650f4f9e011f0a61a974c0a0e930"
+  },
+  "measured": "Actual exported gitStatus function, including persistence loading, range verification, native Git subprocesses, parsing, and sorting; UI rendering is not timed.",
+  "cache": "Warm filesystem cache; two unmeasured calls per lane before ABBAABBA; no discarded measured samples.",
+  "cpu_affinity": "2",
+  "git": "git version 2.56.1",
+  "bun": "1.4.4",
+  "platform": "linux",
+  "kernel": "Linux 6.18.57",
+  "source": {
+    "baseline": {
+      "root": "/workspace/scratch/bca8d20cf45d/systems_new/thinkrail-git-baseline",
+      "head": "27241a387e63b62b1cc8d60b1692d0de49819285",
+      "files": {
+        "packages/server/src/git/git.ts": "182feb2bf3f641274fa84de0ae33573024c6fe69c0fd8d0ec241ad94fcf99021",
+        "packages/server/src/git/diffScope.ts": "66f3932fbc9d558f5fce2795cee3fd1de8655e6448682779c177a10e5cb310e0"
+      }
+    },
+    "candidate": {
+      "root": "/workspace/scratch/bca8d20cf45d/systems_new/thinkrail-git-status",
+      "head": "27241a387e63b62b1cc8d60b1692d0de49819285",
+      "files": {
+        "packages/server/src/git/git.ts": "315cb8f2046d85f4f1df60a7da04f4924f8312d6b4bdf60332d4ff26aa9f04bf",
+        "packages/server/src/git/diffScope.ts": "22295b111565a9d33c481cc6b35718841cc3e3ffd4dcb2228bd88b3ec3e60952"
+      }
+    }
+  },
+  "changes": 1597,
+  "status_counts": {
+    "added": 806,
+    "deleted": 18,
+    "modified": 765,
+    "renamed": 8
+  },
+  "output_sha256": "a8d638ce9968ee62d1365dd1989e4dce743172b5e612be28f7ae9d4591781c3a",
+  "runs": [
+    {
+      "lane": "baseline",
+      "milliseconds": 363.484741,
+      "changes": 1597,
+      "output_sha256": "a8d638ce9968ee62d1365dd1989e4dce743172b5e612be28f7ae9d4591781c3a",
+      "process_rss_bytes": 57729024
+    },
+    {
+      "lane": "candidate",
+      "milliseconds": 264.015486,
+      "changes": 1597,
+      "output_sha256": "a8d638ce9968ee62d1365dd1989e4dce743172b5e612be28f7ae9d4591781c3a",
+      "process_rss_bytes": 59305984
+    },
+    {
+      "lane": "candidate",
+      "milliseconds": 265.59324000000015,
+      "changes": 1597,
+      "output_sha256": "a8d638ce9968ee62d1365dd1989e4dce743172b5e612be28f7ae9d4591781c3a",
+      "process_rss_bytes": 59674624
+    },
+    {
+      "lane": "baseline",
+      "milliseconds": 349.46869100000004,
+      "changes": 1597,
+      "output_sha256": "a8d638ce9968ee62d1365dd1989e4dce743172b5e612be28f7ae9d4591781c3a",
+      "process_rss_bytes": 61227008
+    },
+    {
+      "lane": "baseline",
+      "milliseconds": 339.8735919999999,
+      "changes": 1597,
+      "output_sha256": "a8d638ce9968ee62d1365dd1989e4dce743172b5e612be28f7ae9d4591781c3a",
+      "process_rss_bytes": 60841984
+    },
+    {
+      "lane": "candidate",
+      "milliseconds": 263.08360600000015,
+      "changes": 1597,
+      "output_sha256": "a8d638ce9968ee62d1365dd1989e4dce743172b5e612be28f7ae9d4591781c3a",
+      "process_rss_bytes": 58171392
+    },
+    {
+      "lane": "candidate",
+      "milliseconds": 331.94386799999984,
+      "changes": 1597,
+      "output_sha256": "a8d638ce9968ee62d1365dd1989e4dce743172b5e612be28f7ae9d4591781c3a",
+      "process_rss_bytes": 58413056
+    },
+    {
+      "lane": "baseline",
+      "milliseconds": 333.96833800000013,
+      "changes": 1597,
+      "output_sha256": "a8d638ce9968ee62d1365dd1989e4dce743172b5e612be28f7ae9d4591781c3a",
+      "process_rss_bytes": 59199488
+    }
+  ],
+  "median_milliseconds": {
+    "baseline": 344.6711415,
+    "candidate": 264.8043630000001
+  },
+  "memory_note": "RSS is the shared Bun process after each call; it is not an isolated per-lane peak-memory measure."
+}

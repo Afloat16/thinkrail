@@ -1,0 +1,1540 @@
+﻿2026-11-30T06:40:43.6975782Z Current runner version: '2.338.2'
+2026-11-30T06:40:43.6997986Z ##[group]Runner Image Provisioner
+2026-11-30T06:40:43.6998861Z Hosted Compute Agent
+2026-11-30T06:40:43.6999675Z Version: 20261111.635
+2026-11-30T06:40:43.7000381Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-11-30T06:40:43.7001392Z Build Date: 2026-11-11T01:49:01Z
+2026-11-30T06:40:43.7002488Z Worker ID: {449fe9ca-27d7-4092-85ce-0f6eaf332efa}
+2026-11-30T06:40:43.7003409Z Region: eastus2
+2026-11-30T06:40:43.7004108Z Cloud: Azure
+2026-11-30T06:40:43.7004684Z ##[endgroup]
+2026-11-30T06:40:43.7006430Z ##[group]Operating System
+2026-11-30T06:40:43.7007244Z Microsoft Windows Server 2025
+2026-11-30T06:40:43.7008001Z 10.0.26100
+2026-11-30T06:40:43.7008946Z Datacenter
+2026-11-30T06:40:43.7009736Z ##[endgroup]
+2026-11-30T06:40:43.7010424Z ##[group]Runner Image
+2026-11-30T06:40:43.7011130Z Image: windows-2025-vs2026
+2026-11-30T06:40:43.7011784Z Version: 20261123.321.1
+2026-11-30T06:40:43.7013838Z Included Software: https://github.com/actions/runner-images/blob/win25-vs2026/20261123.321/images/windows/Windows2025-VS2026-Readme.md
+2026-11-30T06:40:43.7015964Z Image Release: https://github.com/actions/runner-images/releases/tag/win25-vs2026%2F20261123.321
+2026-11-30T06:40:43.7017252Z ##[endgroup]
+2026-11-30T06:40:43.7018543Z ##[group]GITHUB_TOKEN Permissions
+2026-11-30T06:40:43.7020606Z Contents: read
+2026-11-30T06:40:43.7021245Z Metadata: read
+2026-11-30T06:40:43.7021871Z ##[endgroup]
+2026-11-30T06:40:43.7024555Z Secret source: Actions
+2026-11-30T06:40:43.7025628Z Cache mode: write
+2026-11-30T06:40:43.7026564Z Prepare workflow directory
+2026-11-30T06:40:43.7391724Z Prepare all required actions
+2026-11-30T06:40:43.7437701Z Getting action download info
+2026-11-30T06:40:43.9048428Z Download action repository 'actions/checkout@v7' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-11-30T06:40:44.0094575Z Download action repository 'oven-sh/setup-bun@v2' (SHA:0c5077e51419868618aeaa5fe8019c62421857d6)
+2026-11-30T06:40:44.2755812Z Complete job name: Binary smoke (windows)
+2026-11-30T06:40:44.3890182Z ##[group]Run actions/checkout@v7
+2026-11-30T06:40:44.3891040Z with:
+2026-11-30T06:40:44.3891329Z   path: harness
+2026-11-30T06:40:44.3891654Z   persist-credentials: false
+2026-11-30T06:40:44.3892021Z   repository: Afloat16/thinkrail
+2026-11-30T06:40:44.3895037Z   token: ***
+2026-11-30T06:40:44.3895333Z   ssh-strict: true
+2026-11-30T06:40:44.3895641Z   ssh-user: git
+2026-11-30T06:40:44.3895927Z   clean: true
+2026-11-30T06:40:44.3896360Z   sparse-checkout-cone-mode: true
+2026-11-30T06:40:44.3896809Z   fetch-depth: 1
+2026-11-30T06:40:44.3897103Z   fetch-tags: false
+2026-11-30T06:40:44.3897411Z   show-progress: true
+2026-11-30T06:40:44.3897722Z   lfs: false
+2026-11-30T06:40:44.3897998Z   submodules: false
+2026-11-30T06:40:44.3898300Z   set-safe-directory: true
+2026-11-30T06:40:44.3898645Z   allow-unsafe-pr-checkout: false
+2026-11-30T06:40:44.3899215Z env:
+2026-11-30T06:40:44.3899475Z   CI: true
+2026-11-30T06:40:44.3899772Z   NODE_ENV: test
+2026-11-30T06:40:44.3900102Z   DO_NOT_TRACK: 1
+2026-11-30T06:40:44.3900410Z   TURBO_TELEMETRY_DISABLED: 1
+2026-11-30T06:40:44.3900747Z ##[endgroup]
+2026-11-30T06:40:44.5093132Z Syncing repository: Afloat16/thinkrail
+2026-11-30T06:40:44.5094434Z ##[group]Getting Git version info
+2026-11-30T06:40:44.5094927Z Working directory is 'D:\a\thinkrail\thinkrail\harness'
+2026-11-30T06:40:44.5804738Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-11-30T06:40:44.8512225Z git version 2.56.1.windows.1
+2026-11-30T06:40:44.8555012Z ##[endgroup]
+2026-11-30T06:40:44.8567785Z Temporarily overriding HOME='D:\a\_temp\1d02224b-ec63-4c78-b94c-b5833984b7f0' before making global git config changes
+2026-11-30T06:40:44.8568790Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-30T06:40:44.8575821Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\thinkrail\thinkrail\harness
+2026-11-30T06:40:44.9129210Z ##[group]Determining repository object format
+2026-11-30T06:40:44.9131843Z ##[endgroup]
+2026-11-30T06:40:44.9132342Z ##[group]Initializing the repository
+2026-11-30T06:40:44.9139159Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\thinkrail\thinkrail\harness
+2026-11-30T06:40:44.9771271Z Initialized empty Git repository in D:/a/thinkrail/thinkrail/harness/.git/
+2026-11-30T06:40:44.9811971Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/Afloat16/thinkrail
+2026-11-30T06:40:45.0370664Z ##[endgroup]
+2026-11-30T06:40:45.0371738Z ##[group]Disabling automatic garbage collection
+2026-11-30T06:40:45.0379033Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2026-11-30T06:40:45.0694919Z ##[endgroup]
+2026-11-30T06:40:45.0695825Z ##[group]Setting up auth
+2026-11-30T06:40:45.0696431Z Removing SSH command configuration
+2026-11-30T06:40:45.0702646Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-11-30T06:40:45.1001036Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-11-30T06:40:46.2998989Z Removing HTTP extra header
+2026-11-30T06:40:46.3006966Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-30T06:40:46.3329353Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-11-30T06:40:46.7938781Z Removing includeIf entries pointing to credentials config files
+2026-11-30T06:40:46.7947039Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T06:40:46.8245048Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-11-30T06:40:47.2864268Z [command]"C:\Program Files\Git\bin\git.exe" config --file D:\a\_temp\git-credentials-28fbf266-c196-49ce-8f8a-82d7580d2bf9.config http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2026-11-30T06:40:47.3179202Z [command]"C:\Program Files\Git\bin\git.exe" config --local includeIf.gitdir:D:/a/thinkrail/thinkrail/harness/.git.path D:\a\_temp\git-credentials-28fbf266-c196-49ce-8f8a-82d7580d2bf9.config
+2026-11-30T06:40:47.3479428Z [command]"C:\Program Files\Git\bin\git.exe" config --local includeIf.gitdir:D:/a/thinkrail/thinkrail/harness/.git/worktrees/*.path D:\a\_temp\git-credentials-28fbf266-c196-49ce-8f8a-82d7580d2bf9.config
+2026-11-30T06:40:47.3850307Z [command]"C:\Program Files\Git\bin\git.exe" config --local includeIf.gitdir:/github/workspace/harness/.git.path /github/runner_temp/git-credentials-28fbf266-c196-49ce-8f8a-82d7580d2bf9.config
+2026-11-30T06:40:47.4170096Z [command]"C:\Program Files\Git\bin\git.exe" config --local includeIf.gitdir:/github/workspace/harness/.git/worktrees/*.path /github/runner_temp/git-credentials-28fbf266-c196-49ce-8f8a-82d7580d2bf9.config
+2026-11-30T06:40:47.4485429Z ##[endgroup]
+2026-11-30T06:40:47.4485891Z ##[group]Fetching the repository
+2026-11-30T06:40:47.4495818Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +cd11d0dac496a1d6a585204c4aafe6997503658b:refs/remotes/origin/validation/single-pass-git-status-20261130b
+2026-11-30T06:40:48.6361983Z From https://github.com/Afloat16/thinkrail
+2026-11-30T06:40:48.6363810Z  * [new ref]         cd11d0dac496a1d6a585204c4aafe6997503658b -> origin/validation/single-pass-git-status-20261130b
+2026-11-30T06:40:48.6407110Z [command]"C:\Program Files\Git\bin\git.exe" branch --list --remote origin/validation/single-pass-git-status-20261130b
+2026-11-30T06:40:48.6767760Z   origin/validation/single-pass-git-status-20261130b
+2026-11-30T06:40:48.6812960Z [command]"C:\Program Files\Git\bin\git.exe" rev-parse refs/remotes/origin/validation/single-pass-git-status-20261130b
+2026-11-30T06:40:48.7124784Z cd11d0dac496a1d6a585204c4aafe6997503658b
+2026-11-30T06:40:48.7153253Z ##[endgroup]
+2026-11-30T06:40:48.7153797Z ##[group]Determining the checkout info
+2026-11-30T06:40:48.7154629Z ##[endgroup]
+2026-11-30T06:40:48.7161769Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout disable
+2026-11-30T06:40:48.7569529Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all extensions.worktreeConfig
+2026-11-30T06:40:48.7863875Z ##[group]Checking out the ref
+2026-11-30T06:40:48.7870497Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force -B validation/single-pass-git-status-20261130b refs/remotes/origin/validation/single-pass-git-status-20261130b
+2026-11-30T06:40:49.7876213Z Switched to a new branch 'validation/single-pass-git-status-20261130b'
+2026-11-30T06:40:49.7931775Z branch 'validation/single-pass-git-status-20261130b' set up to track 'origin/validation/single-pass-git-status-20261130b'.
+2026-11-30T06:40:49.7991746Z ##[endgroup]
+2026-11-30T06:40:49.8387285Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2026-11-30T06:40:49.8664607Z cd11d0dac496a1d6a585204c4aafe6997503658b
+2026-11-30T06:40:49.8698665Z ##[group]Removing auth
+2026-11-30T06:40:49.8699086Z Removing SSH command configuration
+2026-11-30T06:40:49.8705655Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-11-30T06:40:49.9003003Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-11-30T06:40:50.3547618Z Removing HTTP extra header
+2026-11-30T06:40:50.3555291Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-30T06:40:50.3889409Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-11-30T06:40:50.8455466Z Removing includeIf entries pointing to credentials config files
+2026-11-30T06:40:50.8461883Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T06:40:50.8740056Z includeif.gitdir:D:/a/thinkrail/thinkrail/harness/.git.path
+2026-11-30T06:40:50.8740745Z includeif.gitdir:D:/a/thinkrail/thinkrail/harness/.git/worktrees/*.path
+2026-11-30T06:40:50.8741724Z includeif.gitdir:/github/workspace/harness/.git.path
+2026-11-30T06:40:50.8742108Z includeif.gitdir:/github/workspace/harness/.git/worktrees/*.path
+2026-11-30T06:40:50.8781647Z [command]"C:\Program Files\Git\bin\git.exe" config --local --get-all includeif.gitdir:D:/a/thinkrail/thinkrail/harness/.git.path
+2026-11-30T06:40:50.9176805Z D:\a\_temp\git-credentials-28fbf266-c196-49ce-8f8a-82d7580d2bf9.config
+2026-11-30T06:40:50.9222603Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset includeif.gitdir:D:/a/thinkrail/thinkrail/harness/.git.path D\:\\a\\_temp\\git\-credentials\-28fbf266\-c196\-49ce\-8f8a\-82d7580d2bf9\.config
+2026-11-30T06:40:50.9550130Z [command]"C:\Program Files\Git\bin\git.exe" config --local --get-all includeif.gitdir:D:/a/thinkrail/thinkrail/harness/.git/worktrees/*.path
+2026-11-30T06:40:50.9820313Z D:\a\_temp\git-credentials-28fbf266-c196-49ce-8f8a-82d7580d2bf9.config
+2026-11-30T06:40:50.9857318Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset includeif.gitdir:D:/a/thinkrail/thinkrail/harness/.git/worktrees/*.path D\:\\a\\_temp\\git\-credentials\-28fbf266\-c196\-49ce\-8f8a\-82d7580d2bf9\.config
+2026-11-30T06:40:51.0156147Z [command]"C:\Program Files\Git\bin\git.exe" config --local --get-all includeif.gitdir:/github/workspace/harness/.git.path
+2026-11-30T06:40:51.0413681Z /github/runner_temp/git-credentials-28fbf266-c196-49ce-8f8a-82d7580d2bf9.config
+2026-11-30T06:40:51.0448587Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset includeif.gitdir:/github/workspace/harness/.git.path \/github\/runner_temp\/git\-credentials\-28fbf266\-c196\-49ce\-8f8a\-82d7580d2bf9\.config
+2026-11-30T06:40:51.0744216Z [command]"C:\Program Files\Git\bin\git.exe" config --local --get-all includeif.gitdir:/github/workspace/harness/.git/worktrees/*.path
+2026-11-30T06:40:51.1002233Z /github/runner_temp/git-credentials-28fbf266-c196-49ce-8f8a-82d7580d2bf9.config
+2026-11-30T06:40:51.1037312Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset includeif.gitdir:/github/workspace/harness/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-28fbf266\-c196\-49ce\-8f8a\-82d7580d2bf9\.config
+2026-11-30T06:40:51.1341368Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-11-30T06:40:51.5887167Z Removing credentials config 'D:\a\_temp\git-credentials-28fbf266-c196-49ce-8f8a-82d7580d2bf9.config'
+2026-11-30T06:40:51.5897008Z ##[endgroup]
+2026-11-30T06:40:51.6286867Z ##[group]Run actions/checkout@v7
+2026-11-30T06:40:51.6287111Z with:
+2026-11-30T06:40:51.6287270Z   repository: Afloat16/thinkrail
+2026-11-30T06:40:51.6287479Z   ref: 27241a387e63b62b1cc8d60b1692d0de49819285
+2026-11-30T06:40:51.6287687Z   path: app
+2026-11-30T06:40:51.6287838Z   persist-credentials: false
+2026-11-30T06:40:51.6289827Z   token: ***
+2026-11-30T06:40:51.6289980Z   ssh-strict: true
+2026-11-30T06:40:51.6290129Z   ssh-user: git
+2026-11-30T06:40:51.6290266Z   clean: true
+2026-11-30T06:40:51.6290422Z   sparse-checkout-cone-mode: true
+2026-11-30T06:40:51.6290611Z   fetch-depth: 1
+2026-11-30T06:40:51.6290754Z   fetch-tags: false
+2026-11-30T06:40:51.6290906Z   show-progress: true
+2026-11-30T06:40:51.6291061Z   lfs: false
+2026-11-30T06:40:51.6291192Z   submodules: false
+2026-11-30T06:40:51.6291368Z   set-safe-directory: true
+2026-11-30T06:40:51.6291548Z   allow-unsafe-pr-checkout: false
+2026-11-30T06:40:51.6291725Z env:
+2026-11-30T06:40:51.6291885Z   CI: true
+2026-11-30T06:40:51.6292022Z   NODE_ENV: test
+2026-11-30T06:40:51.6292164Z   DO_NOT_TRACK: 1
+2026-11-30T06:40:51.6292316Z   TURBO_TELEMETRY_DISABLED: 1
+2026-11-30T06:40:51.6292492Z ##[endgroup]
+2026-11-30T06:40:51.7201833Z Syncing repository: Afloat16/thinkrail
+2026-11-30T06:40:51.7205923Z ##[group]Getting Git version info
+2026-11-30T06:40:51.7206322Z Working directory is 'D:\a\thinkrail\thinkrail\app'
+2026-11-30T06:40:51.7661067Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-11-30T06:40:51.7939119Z git version 2.56.1.windows.1
+2026-11-30T06:40:51.7975805Z ##[endgroup]
+2026-11-30T06:40:51.7987241Z Temporarily overriding HOME='D:\a\_temp\50a49987-d0b3-459e-b531-7a86454b5552' before making global git config changes
+2026-11-30T06:40:51.7987795Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-30T06:40:51.7995237Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\thinkrail\thinkrail\app
+2026-11-30T06:40:51.8297955Z ##[group]Determining repository object format
+2026-11-30T06:40:51.8300058Z ##[endgroup]
+2026-11-30T06:40:51.8300483Z ##[group]Initializing the repository
+2026-11-30T06:40:51.8308184Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\thinkrail\thinkrail\app
+2026-11-30T06:40:51.8670826Z Initialized empty Git repository in D:/a/thinkrail/thinkrail/app/.git/
+2026-11-30T06:40:51.8712787Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/Afloat16/thinkrail
+2026-11-30T06:40:51.9033366Z ##[endgroup]
+2026-11-30T06:40:51.9033684Z ##[group]Disabling automatic garbage collection
+2026-11-30T06:40:51.9042038Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2026-11-30T06:40:51.9351464Z ##[endgroup]
+2026-11-30T06:40:51.9351762Z ##[group]Setting up auth
+2026-11-30T06:40:51.9352884Z Removing SSH command configuration
+2026-11-30T06:40:51.9361492Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-11-30T06:40:51.9660278Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-11-30T06:40:52.3962701Z Removing HTTP extra header
+2026-11-30T06:40:52.3971506Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-30T06:40:52.4284180Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-11-30T06:40:52.9032863Z Removing includeIf entries pointing to credentials config files
+2026-11-30T06:40:52.9042295Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T06:40:52.9349639Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-11-30T06:40:53.4108455Z [command]"C:\Program Files\Git\bin\git.exe" config --file D:\a\_temp\git-credentials-45bf5e54-7bda-47e3-a2d5-bdac61606476.config http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2026-11-30T06:40:53.4407693Z [command]"C:\Program Files\Git\bin\git.exe" config --local includeIf.gitdir:D:/a/thinkrail/thinkrail/app/.git.path D:\a\_temp\git-credentials-45bf5e54-7bda-47e3-a2d5-bdac61606476.config
+2026-11-30T06:40:53.4697883Z [command]"C:\Program Files\Git\bin\git.exe" config --local includeIf.gitdir:D:/a/thinkrail/thinkrail/app/.git/worktrees/*.path D:\a\_temp\git-credentials-45bf5e54-7bda-47e3-a2d5-bdac61606476.config
+2026-11-30T06:40:53.5084775Z [command]"C:\Program Files\Git\bin\git.exe" config --local includeIf.gitdir:/github/workspace/app/.git.path /github/runner_temp/git-credentials-45bf5e54-7bda-47e3-a2d5-bdac61606476.config
+2026-11-30T06:40:53.5410014Z [command]"C:\Program Files\Git\bin\git.exe" config --local includeIf.gitdir:/github/workspace/app/.git/worktrees/*.path /github/runner_temp/git-credentials-45bf5e54-7bda-47e3-a2d5-bdac61606476.config
+2026-11-30T06:40:53.5709372Z ##[endgroup]
+2026-11-30T06:40:53.5709666Z ##[group]Fetching the repository
+2026-11-30T06:40:53.5719454Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 27241a387e63b62b1cc8d60b1692d0de49819285
+2026-11-30T06:40:54.2130952Z From https://github.com/Afloat16/thinkrail
+2026-11-30T06:40:54.2131463Z  * branch            27241a387e63b62b1cc8d60b1692d0de49819285 -> FETCH_HEAD
+2026-11-30T06:40:54.2172965Z [command]"C:\Program Files\Git\bin\git.exe" rev-parse --verify --quiet 27241a387e63b62b1cc8d60b1692d0de49819285^{object}
+2026-11-30T06:40:54.2451805Z 27241a387e63b62b1cc8d60b1692d0de49819285
+2026-11-30T06:40:54.2480986Z ##[endgroup]
+2026-11-30T06:40:54.2481312Z ##[group]Determining the checkout info
+2026-11-30T06:40:54.2482425Z ##[endgroup]
+2026-11-30T06:40:54.2489731Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout disable
+2026-11-30T06:40:54.2819563Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all extensions.worktreeConfig
+2026-11-30T06:40:54.3126233Z ##[group]Checking out the ref
+2026-11-30T06:40:54.3133848Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force 27241a387e63b62b1cc8d60b1692d0de49819285
+2026-11-30T06:40:55.1131221Z Note: switching to '27241a387e63b62b1cc8d60b1692d0de49819285'.
+2026-11-30T06:40:55.1131611Z 
+2026-11-30T06:40:55.1131855Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-11-30T06:40:55.1132459Z changes and commit them, and you can discard any commits you make in this
+2026-11-30T06:40:55.1134144Z state without impacting any branches by switching back to a branch.
+2026-11-30T06:40:55.1134497Z 
+2026-11-30T06:40:55.1134727Z If you want to create a new branch to retain commits you create, you may
+2026-11-30T06:40:55.1135260Z do so (now or later) by using -c with the switch command. Example:
+2026-11-30T06:40:55.1135565Z 
+2026-11-30T06:40:55.1135757Z   git switch -c <new-branch-name>
+2026-11-30T06:40:55.1135966Z 
+2026-11-30T06:40:55.1136086Z Or undo this operation with:
+2026-11-30T06:40:55.1136283Z 
+2026-11-30T06:40:55.1136374Z   git switch -
+2026-11-30T06:40:55.1136518Z 
+2026-11-30T06:40:55.1136769Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-11-30T06:40:55.1137156Z 
+2026-11-30T06:40:55.1137510Z HEAD is now at 27241a3 feat(review): configurable number of automatic fix rounds (default 3) (#1542)
+2026-11-30T06:40:55.1203631Z ##[endgroup]
+2026-11-30T06:40:55.1545245Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2026-11-30T06:40:55.1863233Z 27241a387e63b62b1cc8d60b1692d0de49819285
+2026-11-30T06:40:55.1921900Z ##[group]Removing auth
+2026-11-30T06:40:55.1922228Z Removing SSH command configuration
+2026-11-30T06:40:55.1930469Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-11-30T06:40:55.2421854Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-11-30T06:40:55.7228096Z Removing HTTP extra header
+2026-11-30T06:40:55.7238239Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-30T06:40:55.7559118Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-11-30T06:40:56.1902400Z Removing includeIf entries pointing to credentials config files
+2026-11-30T06:40:56.1910250Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T06:40:56.2177488Z includeif.gitdir:D:/a/thinkrail/thinkrail/app/.git.path
+2026-11-30T06:40:56.2178046Z includeif.gitdir:D:/a/thinkrail/thinkrail/app/.git/worktrees/*.path
+2026-11-30T06:40:56.2178992Z includeif.gitdir:/github/workspace/app/.git.path
+2026-11-30T06:40:56.2179324Z includeif.gitdir:/github/workspace/app/.git/worktrees/*.path
+2026-11-30T06:40:56.2214719Z [command]"C:\Program Files\Git\bin\git.exe" config --local --get-all includeif.gitdir:D:/a/thinkrail/thinkrail/app/.git.path
+2026-11-30T06:40:56.2481631Z D:\a\_temp\git-credentials-45bf5e54-7bda-47e3-a2d5-bdac61606476.config
+2026-11-30T06:40:56.2520776Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset includeif.gitdir:D:/a/thinkrail/thinkrail/app/.git.path D\:\\a\\_temp\\git\-credentials\-45bf5e54\-7bda\-47e3\-a2d5\-bdac61606476\.config
+2026-11-30T06:40:56.2830483Z [command]"C:\Program Files\Git\bin\git.exe" config --local --get-all includeif.gitdir:D:/a/thinkrail/thinkrail/app/.git/worktrees/*.path
+2026-11-30T06:40:56.3106800Z D:\a\_temp\git-credentials-45bf5e54-7bda-47e3-a2d5-bdac61606476.config
+2026-11-30T06:40:56.3145650Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset includeif.gitdir:D:/a/thinkrail/thinkrail/app/.git/worktrees/*.path D\:\\a\\_temp\\git\-credentials\-45bf5e54\-7bda\-47e3\-a2d5\-bdac61606476\.config
+2026-11-30T06:40:56.3462473Z [command]"C:\Program Files\Git\bin\git.exe" config --local --get-all includeif.gitdir:/github/workspace/app/.git.path
+2026-11-30T06:40:56.3734512Z /github/runner_temp/git-credentials-45bf5e54-7bda-47e3-a2d5-bdac61606476.config
+2026-11-30T06:40:56.3770951Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset includeif.gitdir:/github/workspace/app/.git.path \/github\/runner_temp\/git\-credentials\-45bf5e54\-7bda\-47e3\-a2d5\-bdac61606476\.config
+2026-11-30T06:40:56.4083044Z [command]"C:\Program Files\Git\bin\git.exe" config --local --get-all includeif.gitdir:/github/workspace/app/.git/worktrees/*.path
+2026-11-30T06:40:56.4340517Z /github/runner_temp/git-credentials-45bf5e54-7bda-47e3-a2d5-bdac61606476.config
+2026-11-30T06:40:56.4373430Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset includeif.gitdir:/github/workspace/app/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-45bf5e54\-7bda\-47e3\-a2d5\-bdac61606476\.config
+2026-11-30T06:40:56.4676490Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-11-30T06:40:56.9213948Z Removing credentials config 'D:\a\_temp\git-credentials-45bf5e54-7bda-47e3-a2d5-bdac61606476.config'
+2026-11-30T06:40:56.9223300Z ##[endgroup]
+2026-11-30T06:40:56.9471121Z ##[group]Run git -C app apply --check "$GITHUB_WORKSPACE/harness/verification/single-pass-git-status/change.patch"
+2026-11-30T06:40:56.9471873Z [36;1mgit -C app apply --check "$GITHUB_WORKSPACE/harness/verification/single-pass-git-status/change.patch"[0m
+2026-11-30T06:40:56.9472424Z [36;1mgit -C app apply "$GITHUB_WORKSPACE/harness/verification/single-pass-git-status/change.patch"[0m
+2026-11-30T06:40:56.9473091Z [36;1mgit -C app add packages/server/src/git/SPEC.md packages/server/src/git/diffScope.ts packages/server/src/git/git.ts packages/server/src/git/git.test.ts[0m
+2026-11-30T06:40:56.9473682Z [36;1mtest "$(git -C app write-tree)" = "f15787fa60638e0a8582968f3ddeb79dbc4d5c8a"[0m
+2026-11-30T06:40:56.9473990Z [36;1mgit -C app diff --cached --check[0m
+2026-11-30T06:40:56.9487640Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-11-30T06:40:56.9487936Z env:
+2026-11-30T06:40:56.9488072Z   CI: true
+2026-11-30T06:40:56.9488238Z   NODE_ENV: test
+2026-11-30T06:40:56.9488393Z   DO_NOT_TRACK: 1
+2026-11-30T06:40:56.9488543Z   TURBO_TELEMETRY_DISABLED: 1
+2026-11-30T06:40:56.9488718Z ##[endgroup]
+2026-11-30T06:40:57.3654311Z ##[group]Run oven-sh/setup-bun@v2
+2026-11-30T06:40:57.3654569Z with:
+2026-11-30T06:40:57.3654741Z   bun-version-file: package.json
+2026-11-30T06:40:57.3654932Z   no-cache: true
+2026-11-30T06:40:57.3656895Z   token: ***
+2026-11-30T06:40:57.3657037Z env:
+2026-11-30T06:40:57.3657161Z   CI: true
+2026-11-30T06:40:57.3657299Z   NODE_ENV: test
+2026-11-30T06:40:57.3657439Z   DO_NOT_TRACK: 1
+2026-11-30T06:40:57.3657590Z   TURBO_TELEMETRY_DISABLED: 1
+2026-11-30T06:40:57.3657762Z ##[endgroup]
+2026-11-30T06:40:57.5288822Z ##[warning]File D:\a\thinkrail\thinkrail\package.json not found
+2026-11-30T06:40:57.8183630Z Downloading a new version of Bun: https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-windows-x64.zip
+2026-11-30T06:40:58.3455993Z [command]"C:\Program Files\PowerShell\7\pwsh.exe" -NoLogo -NoProfile -NonInteractive -ExecutionPolicy Unrestricted -Command "$ErrorActionPreference = 'Stop' ; try { Add-Type -AssemblyName System.IO.Compression.ZipFile } catch { } ; try { [System.IO.Compression.ZipFile]::ExtractToDirectory('D:\a\_temp\d204f047-3e86-451e-bf4f-ae7c887b96d2.zip', 'D:\a\_temp\35090010-e1ba-40b5-b2f3-3e7a112f0d59', $true) } catch { if (($_.Exception.GetType().FullName -eq 'System.Management.Automation.MethodException') -or ($_.Exception.GetType().FullName -eq 'System.Management.Automation.RuntimeException') ){ Expand-Archive -LiteralPath 'D:\a\_temp\d204f047-3e86-451e-bf4f-ae7c887b96d2.zip' -DestinationPath 'D:\a\_temp\35090010-e1ba-40b5-b2f3-3e7a112f0d59' -Force } else { throw $_ } } ;"
+2026-11-30T06:40:59.0753057Z [command]C:\Users\runneradmin\.bun\bin\bun.exe --revision
+2026-11-30T06:40:59.8790095Z 1.4.5+a7733435c
+2026-11-30T06:40:59.9088687Z ##[group]Run bun install --frozen-lockfile
+2026-11-30T06:40:59.9089150Z [36;1mbun install --frozen-lockfile[0m
+2026-11-30T06:41:00.0354595Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-11-30T06:41:00.0355052Z env:
+2026-11-30T06:41:00.0355511Z   CI: true
+2026-11-30T06:41:00.0355705Z   NODE_ENV: test
+2026-11-30T06:41:00.0355919Z   DO_NOT_TRACK: 1
+2026-11-30T06:41:00.0356158Z   TURBO_TELEMETRY_DISABLED: 1
+2026-11-30T06:41:00.0356436Z ##[endgroup]
+2026-11-30T06:41:00.4138246Z bun install v1.4.5 (a7733435c)
+2026-11-30T06:41:00.4311551Z Resolving dependencies
+2026-11-30T06:41:00.4316347Z Resolved, downloaded and extracted [3]
+2026-11-30T06:41:50.8119767Z 
+2026-11-30T06:41:50.8803709Z $ husky
+2026-11-30T06:41:53.2924462Z 
+2026-11-30T06:41:53.2925235Z + @biomejs/biome@2.6.3
+2026-11-30T06:41:53.2925595Z + @changesets/changelog-github@1.0.1
+2026-11-30T06:41:53.2925919Z + @changesets/cli@3.0.3
+2026-11-30T06:41:53.2926495Z + @earendil-works/pi-coding-agent@1.6.1
+2026-11-30T06:41:53.2926851Z + @playwright/test@1.61.0
+2026-11-30T06:41:53.2927103Z + @types/bun@1.4.4
+2026-11-30T06:41:53.2927318Z + husky@9.1.7
+2026-11-30T06:41:53.2927558Z + mdast-util-from-markdown@2.1.0
+2026-11-30T06:41:53.2927832Z + oxc-parser@0.155.0
+2026-11-30T06:41:53.2928081Z + turbo@2.11.10
+2026-11-30T06:41:53.2928299Z + typescript@7.1.0-beta
+2026-11-30T06:41:53.2928466Z 
+2026-11-30T06:41:53.2928578Z 1026 packages installed [52.88s]
+2026-11-30T06:41:53.2928762Z 
+2026-11-30T06:41:53.2928969Z Blocked 2 postinstalls. Run `bun pm untrusted` for details.
+2026-11-30T06:41:53.3916437Z ##[group]Run bun test packages/spec-graph
+2026-11-30T06:41:53.3916771Z [36;1mbun test packages/spec-graph[0m
+2026-11-30T06:41:53.3983319Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-11-30T06:41:53.3983591Z env:
+2026-11-30T06:41:53.3983741Z   CI: true
+2026-11-30T06:41:53.3983885Z   NODE_ENV: test
+2026-11-30T06:41:53.3984033Z   DO_NOT_TRACK: 1
+2026-11-30T06:41:53.3984189Z   TURBO_TELEMETRY_DISABLED: 1
+2026-11-30T06:41:53.3984369Z ##[endgroup]
+2026-11-30T06:41:53.6297200Z bun test v1.4.5 (a7733435c)
+2026-11-30T06:41:53.6470586Z 
+2026-11-30T06:41:53.6471291Z ##[group]packages\spec-graph\core\core.test.ts:
+2026-11-30T06:41:53.7417612Z (pass) the finite-vocabulary tuples carry exactly their members [0.11ms]
+2026-11-30T06:41:53.7515717Z (pass) FIELDS is the single source for field names and the field tuples derive from it [0.06ms]
+2026-11-30T06:41:53.7516978Z (pass) parseFile splits frontmatter (scalars + inline arrays) from body [9.73ms]
+2026-11-30T06:41:53.7528898Z (pass) parseFile reads block-style (multi-line) YAML arrays, normalizing them to a string list [1.33ms]
+2026-11-30T06:41:53.7541026Z (pass) parseFile returns null frontmatter for a malformed YAML block instead of throwing [1.21ms]
+2026-11-30T06:41:53.7541535Z (pass) parseFile returns null frontmatter without a leading fence [0.04ms]
+2026-11-30T06:41:53.7542484Z (pass) isSpec requires id and type [0.11ms]
+2026-11-30T06:41:53.7572571Z (pass) serializeFrontmatter emits in the given key order, arrays inline, empties dropped [2.97ms]
+2026-11-30T06:41:53.7577362Z (pass) serializeFrontmatter emits status where the object places it [0.45ms]
+2026-11-30T06:41:53.7592876Z (pass) serialize <-> parse round-trips [1.56ms]
+2026-11-30T06:41:53.7613801Z (pass) serialize <-> parse round-trips a list item containing a comma [2.05ms]
+2026-11-30T06:41:53.7617404Z (pass) parseFile strips a trailing CR so a CRLF-authored last field isn't corrupted [0.34ms]
+2026-11-30T06:41:53.7623243Z (pass) parseFile survives a CRLF file whose last frontmatter line is a flow list [0.59ms]
+2026-11-30T06:41:53.7655028Z (pass) updateFrontmatterText preserves comments and non-dialect fields through an edit [3.15ms]
+2026-11-30T06:41:53.7661118Z (pass) updateFrontmatterText writes the file back in its original CRLF line ending [0.59ms]
+2026-11-30T06:41:53.7666580Z (pass) updateFrontmatterText leaves the prose body byte-identical, mixed line endings included [0.48ms]
+2026-11-30T06:41:53.7670730Z (pass) updateFrontmatterText reads the line ending from the frontmatter, not from any body line [0.44ms]
+2026-11-30T06:41:53.7680981Z (pass) updateFrontmatterText keeps a leading BOM the split step strips off [1.02ms]
+2026-11-30T06:41:53.7683586Z (pass) updateFrontmatterText rejects set on a list field (use addList/removeList instead) [0.25ms]
+2026-11-30T06:41:53.7691744Z (pass) updateFrontmatterText never un-specs: refuses to blank/rename/remove id/type [0.77ms]
+2026-11-30T06:41:53.7695989Z (pass) buildGraph derives forward + reverse edges [0.41ms]
+2026-11-30T06:41:53.7696521Z (pass) buildGraph tracks duplicate ids (first file wins the node) [0.06ms]
+2026-11-30T06:41:53.7700202Z (pass) graphSlice subtree walks children down the parent tree [0.35ms]
+2026-11-30T06:41:53.7701693Z (pass) graphSlice ancestors walks up the parent chain [0.14ms]
+2026-11-30T06:41:53.7703905Z (pass) graphSlice neighbors traverses a chosen edge and its reverse [0.20ms]
+2026-11-30T06:41:53.7704830Z (pass) graphSlice neighbors records each edge once across depth [0.08ms]
+2026-11-30T06:41:53.7708787Z (pass) finished task-specs drop out of grep and slices unless task-specs are asked for [0.34ms]
+2026-11-30T06:41:53.7710244Z (pass) grepSpecs matches with metadata filters [0.16ms]
+2026-11-30T06:41:53.7711235Z (pass) grepSpecs marks truncated only when a match exists beyond the limit [0.06ms]
+2026-11-30T06:41:53.7711958Z (pass) grepSpecs strips the CR of a CRLF spec so anchored patterns still match [0.07ms]
+2026-11-30T06:41:53.7716837Z (pass) grepSpecs falls back to the default limit rather than reporting a silent truncation [0.08ms]
+2026-11-30T06:41:53.7717575Z (pass) validateGraph flags dangling links, duplicate ids, and parent cycles [0.28ms]
+2026-11-30T06:41:53.7825652Z (pass) SpecIndex globs specs, ignoring non-specs, node_modules, and other assistants' scratch directories [10.93ms]
+2026-11-30T06:41:53.7842246Z (pass) SpecIndex re-globs to pick up an externally added spec on the next read [1.59ms]
+2026-11-30T06:41:53.7862984Z (pass) SpecIndex re-parses an externally modified spec [2.14ms]
+2026-11-30T06:41:53.7885445Z (pass) SpecIndex drops an externally deleted spec [2.23ms]
+2026-11-30T06:41:53.7905171Z (pass) SpecIndex memoizes the graph and rebuilds it only when the spec set changes [1.95ms]
+2026-11-30T06:41:53.7916882Z (pass) SpecIndex.recordForId returns the cached read (path + text + frontmatter) for update to reuse [1.16ms]
+2026-11-30T06:41:53.7938136Z (pass) SpecIndex tracks a file entering and leaving spec-hood via its frontmatter [2.06ms]
+2026-11-30T06:41:53.7954865Z (pass) resolveSpecPath returns the canonical relative path the index would report [1.72ms]
+2026-11-30T06:41:53.7963159Z (pass) resolveSpecPath rejects every path the index could never see [0.83ms]
+2026-11-30T06:41:53.7963762Z (pass) Windows drive and stream syntax is never a root-relative spec path [0.07ms]
+2026-11-30T06:41:53.7964596Z (pass) the final containment gate catches Windows drive-relative traversal after joining [0.06ms]
+2026-11-30T06:41:53.7972205Z (pass) resolveSpecPath rejects Windows drive-relative and stream paths [0.74ms]
+2026-11-30T06:41:53.7972738Z (skip) Windows-only syntax keeps its literal index identity on POSIX
+2026-11-30T06:41:53.8025036Z (pass) resolveSpecPath rejects a symlinked directory even when it points back inside the root [5.25ms]
+2026-11-30T06:41:53.8044329Z (pass) resolveSpecPath rejects a symlink at the leaf, dangling or not [1.93ms]
+2026-11-30T06:41:53.8047429Z (pass) resolvePathSegment canonicalizes to the on-disk spelling and never guesses [0.23ms]
+2026-11-30T06:41:53.8048516Z (pass) resolvePathSegment refuses an ignored directory in any spelling, existing or not [0.13ms]
+2026-11-30T06:41:53.8069998Z (pass) resolveSpecPath resolves a case alias to the spelling the index will walk [2.16ms]
+2026-11-30T06:41:53.8070568Z (pass) resolveSpecPath fails closed when the root does not exist [0.07ms]
+2026-11-30T06:41:53.8071457Z (skip) resolveSpecPath fails closed when a parent directory exists but cannot be listed
+2026-11-30T06:41:53.8105592Z (pass) SpecIndex walks in a stable order, so a duplicate id resolves the same everywhere [3.46ms]
+2026-11-30T06:41:53.8134816Z (pass) SpecIndex walks a directory in its place among its sibling files, not before or after them [2.91ms]
+2026-11-30T06:41:53.8152023Z (pass) the glob keeps the byte-exact ignored rule the resolver deliberately over-refuses [1.71ms]
+2026-11-30T06:41:53.8153079Z (pass) the walk order compares NFC-normalized names, not raw code units [0.10ms]
+2026-11-30T06:41:53.8153772Z (pass) the walk order is total, so canonically equivalent names sort the same either way round [0.07ms]
+2026-11-30T06:41:53.8177340Z (pass) SpecIndex resolves a duplicate id the same way for canonically equivalent directory names [2.31ms]
+2026-11-30T06:41:53.8177905Z 
+2026-11-30T06:41:53.8178344Z ##[endgroup]
+2026-11-30T06:41:53.8178480Z 
+2026-11-30T06:41:53.8178881Z ##[group]packages\spec-graph\core\search.test.ts:
+2026-11-30T06:41:53.8223271Z (pass) tokenize splits identifiers into their parts and keeps the joined form [0.75ms]
+2026-11-30T06:41:53.8224257Z (pass) tokenize drops stopwords and one-character words but reports surface offsets [0.11ms]
+2026-11-30T06:41:53.8229890Z (pass) tokenize folds case and diacritics, composed or not, and keeps offsets into the text [0.52ms]
+2026-11-30T06:41:53.8267653Z (pass) a query in either spelling finds the section, and the phrase boost folds too [3.78ms]
+2026-11-30T06:41:53.8269536Z (pass) the stemmer meets word forms without merging derivations [0.19ms]
+2026-11-30T06:41:53.8274040Z (pass) sections follow headings of every level, skip fenced headings and keep file line numbers [0.35ms]
+2026-11-30T06:41:53.8276158Z (pass) fences follow CommonMark: no backtick in a backtick fence's info string, and a list item's fence ends with the item [0.26ms]
+2026-11-30T06:41:53.8280944Z (pass) HTML blocks and comments hold no headings, and a block ends with the list item or quote holding it [0.47ms]
+2026-11-30T06:41:53.8287764Z (pass) each finer block rule, and each place micromark departs from CommonMark, decides the headings [0.66ms]
+2026-11-30T06:41:53.8292093Z (pass) a lone leading H1 names the document, not every section's trail [0.42ms]
+2026-11-30T06:41:53.8326025Z (pass) words in any order find the sections, and every query word beats some of them [3.36ms]
+2026-11-30T06:41:53.8349396Z (pass) headings weigh more than body text and word forms still match [2.32ms]
+2026-11-30T06:41:53.8361533Z (pass) an exact phrase ranks above the same words scattered [1.22ms]
+2026-11-30T06:41:53.8375840Z (pass) a hit names its section by heading trail and occurrence, which an edit above it does not change [1.32ms]
+2026-11-30T06:41:53.8388226Z (pass) durable specs win ties over task-specs, then path order [1.29ms]
+2026-11-30T06:41:53.8433509Z (pass) a partial last word matches the words it starts [4.48ms]
+2026-11-30T06:41:53.8448583Z (pass) several phrasings fuse by reciprocal rank [1.50ms]
+2026-11-30T06:41:53.8464130Z (pass) filters narrow by metadata and limit caps the page, not the total [1.56ms]
+2026-11-30T06:41:53.8477518Z (pass) a hit carries its heading line, the best line as snippet and highlight ranges [1.32ms]
+2026-11-30T06:41:53.8483618Z (pass) a long line is cut around its first match with ellipses and shifted ranges [0.61ms]
+2026-11-30T06:41:53.8497726Z (pass) re-indexing reuses unchanged files and re-tokenizes only the changed one [1.32ms]
+2026-11-30T06:41:54.3204785Z (pass) indexing about two megabytes of specs stays linear: a twenty-second blowup guard, not a speed gate [470.63ms]
+2026-11-30T06:41:54.3205595Z 
+2026-11-30T06:41:54.3206084Z ##[endgroup]
+2026-11-30T06:41:54.3206287Z 
+2026-11-30T06:41:54.3206690Z ##[group]packages\spec-graph\tools\tools.test.ts:
+2026-11-30T06:41:55.0410898Z (pass) spec_grep pages by bytes without losing or repeating matches [5.16ms]
+2026-11-30T06:41:55.0450331Z (pass) an oversized spec match is preserved privately without changing its source [3.99ms]
+2026-11-30T06:41:55.0468840Z (pass) errors keep their model-facing failure status when the message is oversized [1.84ms]
+2026-11-30T06:41:55.0527469Z (pass) unavailable temporary storage preserves mutation outcomes and oversized errors [5.84ms]
+2026-11-30T06:41:55.0550514Z (pass) grep count limits are clamped and continuation keeps filters [2.30ms]
+2026-11-30T06:41:55.0922971Z (pass) large graph, node and validation text also remains bounded and file-backed [37.16ms]
+2026-11-30T06:41:55.0923931Z (pass) finite-vocabulary param schemas derive their enum from the core tuples [0.08ms]
+2026-11-30T06:41:55.0924428Z (pass) registers exactly the eight spec tools [0.04ms]
+2026-11-30T06:41:55.0975864Z (pass) spec_search lists ranked sections as path:line with the spec, heading and snippet [5.16ms]
+2026-11-30T06:41:55.1044553Z (pass) spec_search fuses several phrasings, marks partial matches, filters and clamps the limit [6.88ms]
+2026-11-30T06:41:55.1101226Z (pass) spec_search says so when nothing matches and sees an edit on the next call [5.66ms]
+2026-11-30T06:41:55.1128220Z (pass) spec_create scaffolds frontmatter + body; spec_get resolves it (no body) [2.69ms]
+2026-11-30T06:41:55.1156444Z (pass) spec_create rejects a duplicate id and an existing path [2.81ms]
+2026-11-30T06:41:55.1170102Z (pass) spec_create refuses a path the index could never see, and writes nothing [1.34ms]
+2026-11-30T06:41:55.1176375Z (pass) spec_create refuses Windows drive-relative and stream paths [0.63ms]
+2026-11-30T06:41:55.1186295Z (pass) spec_create refuses a case alias of an ignored directory, and writes nothing [0.95ms]
+2026-11-30T06:41:55.1212129Z (pass) spec_create writes nothing through a symlink, dangling leaf included [2.58ms]
+2026-11-30T06:41:55.1233828Z (pass) spec_create reports the canonical path the index will produce, not the caller's spelling [2.15ms]
+2026-11-30T06:41:55.1245900Z (pass) spec_create refuses params that would write a file born a non-spec [1.20ms]
+2026-11-30T06:41:55.1296886Z (pass) spec_graph returns a bounded subtree; spec_grep searches within specs + metadata filter [5.03ms]
+2026-11-30T06:41:55.1334652Z (pass) spec_update edits frontmatter only (body preserved); refuses protected + unknown id [3.76ms]
+2026-11-30T06:41:55.1378370Z (pass) spec_validate flags a dangling link then clean; spec_delete removes the file [4.37ms]
+2026-11-30T06:41:55.1405983Z (pass) spec_create writes canonical frontmatter order with inline arrays into nested dirs [2.75ms]
+2026-11-30T06:41:55.1460535Z (pass) spec_create scaffolds body headings by type (and none for an unknown type) [5.44ms]
+2026-11-30T06:41:55.1545755Z (pass) spec_get resolves forward and reverse links and marks a missing target [8.52ms]
+2026-11-30T06:41:55.1551286Z (pass) spec_get errors on an unknown id [0.56ms]
+2026-11-30T06:41:55.1639693Z (pass) spec_graph subtree is bounded by depth [8.79ms]
+2026-11-30T06:41:55.1718762Z (pass) spec_graph ancestors climbs the parent chain to the root [7.90ms]
+2026-11-30T06:41:55.1795306Z (pass) spec_graph neighbors traverses a chosen edge and reverse (defaulting to depends-on) [7.64ms]
+2026-11-30T06:41:55.1877460Z (pass) spec_graph errors on an unknown root and reports missing targets [8.21ms]
+2026-11-30T06:41:55.1897227Z (pass) spec_grep supports regex, case-sensitivity, and an empty result [1.99ms]
+2026-11-30T06:41:55.1919417Z (pass) spec_grep caps at limit and flags truncation only when more exist [2.17ms]
+2026-11-30T06:41:55.1937984Z (pass) spec_grep surfaces a malformed regex as an error, not a crash [1.85ms]
+2026-11-30T06:41:55.1979637Z (pass) spec_grep narrows by each metadata filter (type / tag / parent / depends-on) [4.16ms]
+2026-11-30T06:41:55.2016612Z (pass) spec_update sets/removes fields, dedupes/prunes links, and preserves multi-line prose [3.66ms]
+2026-11-30T06:41:55.2044462Z (pass) spec_update can rewrite type via set but never removes id/type [2.81ms]
+2026-11-30T06:41:55.2066795Z (pass) spec_update never un-specs: rejects renaming id via set and blanking id/type [2.22ms]
+2026-11-30T06:41:55.2139607Z (pass) spec_delete errors on an unknown id and leaves a dangling link behind [7.26ms]
+2026-11-30T06:41:55.2167939Z (pass) spec_validate: clean graph, then dangling links across every kind [2.84ms]
+2026-11-30T06:41:55.2193111Z (pass) spec_validate: duplicate ids and parent cycles from pre-existing files [2.47ms]
+2026-11-30T06:41:55.2247311Z (pass) spec_update manages covers/tags lists (append, dedupe, prune) via addList/removeList [5.41ms]
+2026-11-30T06:41:55.2279332Z (pass) spec_update rejects set on a list field and preserves comments + non-dialect fields [3.19ms]
+2026-11-30T06:41:55.2279976Z 
+2026-11-30T06:41:55.2280305Z ##[endgroup]
+2026-11-30T06:41:55.2280436Z 
+2026-11-30T06:41:55.2280769Z ##[group]packages\spec-graph\core\bench\bench.test.ts:
+2026-11-30T06:41:55.8223724Z (pass) the question → section benchmark finds the expected section in the top three [590.40ms]
+2026-11-30T06:41:55.8224231Z 
+2026-11-30T06:41:55.8224589Z ##[endgroup]
+2026-11-30T06:41:55.8224716Z 
+2026-11-30T06:41:55.8224818Z 2 tests skipped:
+2026-11-30T06:41:55.8225191Z (skip) Windows-only syntax keeps its literal index identity on POSIX
+2026-11-30T06:41:55.8225804Z (skip) resolveSpecPath fails closed when a parent directory exists but cannot be listed
+2026-11-30T06:41:55.8226518Z 
+2026-11-30T06:41:55.8226605Z  121 pass
+2026-11-30T06:41:55.8226797Z  2 skip
+2026-11-30T06:41:55.8226973Z  0 fail
+2026-11-30T06:41:55.8227170Z  528 expect() calls
+2026-11-30T06:41:55.8227390Z Ran 123 tests across 4 files. [2.19s]
+2026-11-30T06:41:55.9527258Z ##[group]Run bun test packages/pi-background-commands
+2026-11-30T06:41:55.9527644Z [36;1mbun test packages/pi-background-commands[0m
+2026-11-30T06:41:55.9636179Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-11-30T06:41:55.9636460Z env:
+2026-11-30T06:41:55.9636607Z   CI: true
+2026-11-30T06:41:55.9636750Z   NODE_ENV: test
+2026-11-30T06:41:55.9636904Z   DO_NOT_TRACK: 1
+2026-11-30T06:41:55.9637061Z   TURBO_TELEMETRY_DISABLED: 1
+2026-11-30T06:41:55.9637239Z ##[endgroup]
+2026-11-30T06:41:56.2045177Z bun test v1.4.5 (a7733435c)
+2026-11-30T06:41:56.2287554Z 
+2026-11-30T06:41:56.2289557Z ##[group]packages\pi-background-commands\src\extension.test.ts:
+2026-11-30T06:41:56.8162506Z (pass) vanilla Pi calls the real command tool, acknowledges immediately, and receives a natural follow-up [218.66ms]
+2026-11-30T06:41:56.8472048Z (pass) injected jobs survive resource reload; a completion in the gap replays once into the new binding [30.91ms]
+2026-11-30T06:41:56.8522081Z (pass) current shell env matches Pi bash including managed-bin PATH, stale marker removal and live model settings [4.98ms]
+2026-11-30T06:41:57.2734999Z (pass) standalone launches read current trusted shell settings, never an untrusted project prefix [421.26ms]
+2026-11-30T06:41:57.3503528Z (pass) tool and user stop display cancellation without waking an idle parent; output/list use the same records [76.81ms]
+2026-11-30T06:41:57.5250053Z (pass) a detached command survives the parent-turn signal and reports after parent abort [174.52ms]
+2026-11-30T06:41:59.2503513Z (pass) standalone shutdown kills owned process trees silently [1725.44ms]
+2026-11-30T06:41:59.2714458Z (pass) deletion tombstones defer bounded completion messages until rollback, without a resource reload [21.04ms]
+2026-11-30T06:41:59.3667089Z (pass) tool actions reject cross-action inputs and unknown or foreign identities [95.22ms]
+2026-11-30T06:41:59.3890428Z (pass) a command finishing during a tool turn reaches the next request of the same run [22.34ms]
+2026-11-30T06:41:59.4146550Z (pass) a finished command whose output the model read is never reported again [25.57ms]
+2026-11-30T06:41:59.4352672Z (pass) a host read of finished output never suppresses the command's report [20.58ms]
+2026-11-30T06:41:59.4696570Z (pass) commands released to an idle parent together wake exactly one run [34.38ms]
+2026-11-30T06:41:59.4844659Z (pass) a command finishing before the post-settle flush wakes the idle parent in the same tick [14.80ms]
+2026-11-30T06:41:59.5078318Z (pass) commands finishing while Pi settles the idle parent wake it only once [23.36ms]
+2026-11-30T06:41:59.5288387Z (pass) a command held when the user stops the parent is shown without waking it [20.98ms]
+2026-11-30T06:41:59.5628237Z (pass) several commands held when the user stops the parent are all shown without waking it [33.94ms]
+2026-11-30T06:41:59.5889362Z (pass) a rejected waking send keeps the wake for the retry instead of losing it [26.09ms]
+2026-11-30T06:41:59.6516500Z (pass) one factory serving two sessions keeps each session's Stop to itself [62.69ms]
+2026-11-30T06:41:59.6521759Z 
+2026-11-30T06:41:59.6522307Z ##[endgroup]
+2026-11-30T06:41:59.6522846Z 
+2026-11-30T06:41:59.6523257Z ##[group]packages\pi-background-commands\src\service.test.ts:
+2026-11-30T06:41:59.8258948Z (pass) a real command acknowledges running, streams output, and settles successfully [169.96ms]
+2026-11-30T06:41:59.8342762Z (pass) admission counts stopping work, rejects invalid inputs, and never queues a ninth command [8.40ms]
+2026-11-30T06:41:59.8404435Z (pass) terminal settlement owns status, user stop is isolated and idempotent [6.16ms]
+2026-11-30T06:41:59.8469348Z (pass) unsignalled null exit and rejected launch remain bounded inspectable errors [6.46ms]
+2026-11-30T06:41:59.9779492Z (pass) only the latest twenty settled records survive; active work is never evicted [130.95ms]
+2026-11-30T06:42:00.4150439Z (pass) streaming snapshots are non-consuming UTF-8-safe bounded tails, not byte change events [436.74ms]
+2026-11-30T06:42:00.4210553Z (pass) completion latches survive rebind, gaps, a closed deletion gate and rollback [6.37ms]
+2026-11-30T06:42:00.4270023Z (pass) reentrant completion bindings cannot claim twice and a failed send can be replayed [5.95ms]
+2026-11-30T06:42:00.4543746Z (pass) disposal signals every job before waiting, closes admission, stays silent and is bounded [27.31ms]
+2026-11-30T06:42:00.4603327Z (pass) each completion binding has independent ownership even when the callback object is reused [5.98ms]
+2026-11-30T06:42:00.5534911Z (pass) real executor handles stderr, nonzero exits, launch failure and timeout [93.11ms]
+2026-11-30T06:42:00.5541636Z (pass) context, shell settings, timeout and session identity are captured independently for every launch [0.70ms]
+2026-11-30T06:42:00.5543361Z (pass) failing observers cannot strand commands and synchronous launch failure remains a record [0.16ms]
+2026-11-30T06:42:00.5608051Z (pass) split multibyte characters do not appear partially, and incomplete final bytes are decoded once [6.44ms]
+2026-11-30T06:42:00.5669786Z (pass) a completion claim only suppresses the report of a command that has finished [6.15ms]
+2026-11-30T06:42:00.5670258Z 
+2026-11-30T06:42:00.5670733Z ##[endgroup]
+2026-11-30T06:42:00.5670869Z 
+2026-11-30T06:42:00.5670943Z  34 pass
+2026-11-30T06:42:00.5671115Z  0 fail
+2026-11-30T06:42:00.5671318Z  179 expect() calls
+2026-11-30T06:42:00.5671559Z Ran 34 tests across 2 files. [4.36s]
+2026-11-30T06:42:00.6724342Z ##[group]Run bun test packages/server/src/subprocess
+2026-11-30T06:42:00.6724875Z [36;1mbun test packages/server/src/subprocess[0m
+2026-11-30T06:42:00.6786966Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-11-30T06:42:00.6787383Z env:
+2026-11-30T06:42:00.6787606Z   CI: true
+2026-11-30T06:42:00.6787810Z   NODE_ENV: test
+2026-11-30T06:42:00.6788028Z   DO_NOT_TRACK: 1
+2026-11-30T06:42:00.6788263Z   TURBO_TELEMETRY_DISABLED: 1
+2026-11-30T06:42:00.6788532Z ##[endgroup]
+2026-11-30T06:42:00.9243895Z bun test v1.4.5 (a7733435c)
+2026-11-30T06:42:00.9385478Z 
+2026-11-30T06:42:00.9386449Z ##[group]packages\server\src\subprocess\runBounded.test.ts:
+2026-11-30T06:42:00.9813563Z (pass) captures stdout, stderr and the exit code [34.64ms]
+2026-11-30T06:42:01.0116738Z (pass) captures output larger than a pipe buffer [30.31ms]
+2026-11-30T06:42:01.0415760Z (pass) the bytes mode preserves stdout that is not valid UTF-8 [29.91ms]
+2026-11-30T06:42:01.0423848Z (pass) a pre-aborted signal never launches a child, for text or bytes [0.82ms]
+2026-11-30T06:42:01.2199614Z (pass) abort retains output and returns only after the direct child exits [177.48ms]
+2026-11-30T06:42:01.3061655Z (pass) abort kills the process tree [86.20ms]
+2026-11-30T06:42:01.3062057Z (skip) abort after natural exit cannot cancel the drain or kill healthy descendants
+2026-11-30T06:42:01.3096814Z (pass) a failed launch is a result, not a throw [3.56ms]
+2026-11-30T06:42:01.3428498Z (pass) completes when the child exits, even while a grandchild still holds the pipes [33.08ms]
+2026-11-30T06:42:01.3428984Z (skip) a child that exits inside the drain grace is not reported as a timeout
+2026-11-30T06:42:01.3429363Z (skip) the exit path waits out the drain grace when the pipes cannot reach EOF
+2026-11-30T06:42:01.3739250Z (pass) cwd and env reach the child [31.08ms]
+2026-11-30T06:42:01.4331853Z (pass) stdin reaches the child, also when it exits before reading it [59.20ms]
+2026-11-30T06:42:01.4633903Z (pass) the env defaults to the live process.env, not a launch-time snapshot [30.19ms]
+2026-11-30T06:42:01.9520306Z (pass) a timeoutMs setTimeout cannot represent does not collapse into an instant timeout [488.63ms]
+2026-11-30T06:42:03.0155350Z (pass) the timeout kills the whole process tree, not just the child [1063.48ms]
+2026-11-30T06:42:03.7029940Z (skip) the timeout path drains after the kill, bounded by the grace
+2026-11-30T06:42:03.7030480Z (pass) the idle deadline lets a chatty child run past it and stops a silent one [687.45ms]
+2026-11-30T06:42:04.0905856Z (pass) a throwing stderr callback neither stops the drain nor trips the idle deadline [387.59ms]
+2026-11-30T06:42:04.1237971Z (pass) streamBounded hands stdout over as it arrives and closes on a clean exit [33.19ms]
+2026-11-30T06:42:04.1532580Z (pass) streamBounded errors the stream instead of closing it when the child exits nonzero [29.45ms]
+2026-11-30T06:42:04.3920102Z (pass) streamBounded kills the child when the consumer cancels, and on expiry [238.68ms]
+2026-11-30T06:42:04.3920911Z (skip) streamBounded completes when the child exits, even while a grandchild still holds stdout
+2026-11-30T06:42:04.3932731Z (pass) streamBounded reports a failed launch through both the stream and the exit [1.32ms]
+2026-11-30T06:42:04.3933196Z 
+2026-11-30T06:42:04.3933628Z ##[endgroup]
+2026-11-30T06:42:04.3933772Z 
+2026-11-30T06:42:04.3934123Z ##[group]packages\server\src\subprocess\supervised.test.ts:
+2026-11-30T06:42:04.4398597Z (pass) a supervised child reports its exit code and keeps a stderr tail [45.15ms]
+2026-11-30T06:42:04.4933652Z (pass) stop kills a long-lived child and resolves on its exit [53.47ms]
+2026-11-30T06:42:04.4939668Z (pass) a failed launch is a null exit, never a throw [0.63ms]
+2026-11-30T06:42:04.4940218Z (skip) a child spawned with exitWithParent dies when its host is killed outright
+2026-11-30T06:42:04.4940638Z (skip) the watchdog keeps the child's exit code
+2026-11-30T06:42:04.4942917Z (skip) a watched child killed by a signal still reports a null exit
+2026-11-30T06:42:04.4943214Z 
+2026-11-30T06:42:04.4943513Z ##[endgroup]
+2026-11-30T06:42:04.4943607Z 
+2026-11-30T06:42:04.4943876Z ##[group]packages\server\src\subprocess\windowsConsole.test.ts:
+2026-11-30T06:42:04.6912671Z (pass) detached control gives an ordinary grandchild its own console [195.80ms]
+2026-11-30T06:42:04.7882813Z (pass) bounded children preserve a nonvisual console for ordinary grandchildren [96.97ms]
+2026-11-30T06:42:04.7883157Z 
+2026-11-30T06:42:04.7883453Z ##[endgroup]
+2026-11-30T06:42:04.7883544Z 
+2026-11-30T06:42:04.7883602Z 8 tests skipped:
+2026-11-30T06:42:04.7883866Z (skip) abort after natural exit cannot cancel the drain or kill healthy descendants
+2026-11-30T06:42:04.7884784Z (skip) a child that exits inside the drain grace is not reported as a timeout
+2026-11-30T06:42:04.7885995Z (skip) the exit path waits out the drain grace when the pipes cannot reach EOF
+2026-11-30T06:42:04.7886695Z (skip) the timeout path drains after the kill, bounded by the grace
+2026-11-30T06:42:04.7887694Z (skip) streamBounded completes when the child exits, even while a grandchild still holds stdout
+2026-11-30T06:42:04.7888415Z (skip) a child spawned with exitWithParent dies when its host is killed outright
+2026-11-30T06:42:04.7889181Z (skip) the watchdog keeps the child's exit code
+2026-11-30T06:42:04.7889756Z (skip) a watched child killed by a signal still reports a null exit
+2026-11-30T06:42:04.7889968Z 
+2026-11-30T06:42:04.7890029Z  24 pass
+2026-11-30T06:42:04.7890167Z  8 skip
+2026-11-30T06:42:04.7890305Z  0 fail
+2026-11-30T06:42:04.7890438Z  82 expect() calls
+2026-11-30T06:42:04.7890612Z Ran 32 tests across 3 files. [3.86s]
+2026-11-30T06:42:04.8950966Z ##[group]Run bun test packages/ui/keyboard.test.ts packages/server/src/agent/packages/settingsView.test.ts
+2026-11-30T06:42:04.8951601Z [36;1mbun test packages/ui/keyboard.test.ts packages/server/src/agent/packages/settingsView.test.ts[0m
+2026-11-30T06:42:04.9006841Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-11-30T06:42:04.9007109Z env:
+2026-11-30T06:42:04.9007254Z   CI: true
+2026-11-30T06:42:04.9007389Z   NODE_ENV: test
+2026-11-30T06:42:04.9007539Z   DO_NOT_TRACK: 1
+2026-11-30T06:42:04.9007693Z   TURBO_TELEMETRY_DISABLED: 1
+2026-11-30T06:42:04.9007867Z ##[endgroup]
+2026-11-30T06:42:05.1170319Z bun test v1.4.5 (a7733435c)
+2026-11-30T06:42:05.1312941Z 
+2026-11-30T06:42:05.1313607Z ##[group]packages\ui\keyboard.test.ts:
+2026-11-30T06:42:05.1864632Z (pass) the platform modifier > is Cmd on Apple platforms and Ctrl elsewhere, never both [0.22ms]
+2026-11-30T06:42:05.1865723Z (pass) chordPressed > matches the physical key with exact modifiers, Mod being Cmd on Apple and Ctrl elsewhere [0.16ms]
+2026-11-30T06:42:05.1866734Z (pass) chordPressed > a letter matches by code whatever the layout types, and Shift only when asked to ignore it [0.10ms]
+2026-11-30T06:42:05.1867682Z (pass) chordPressed > a typed chord matches the character, and no Alt chord fires under AltGraph off Apple [0.07ms]
+2026-11-30T06:42:05.1870009Z (pass) caps and aria-keyshortcuts > caps spell the modifiers per platform; codes read as their US labels [0.21ms]
+2026-11-30T06:42:05.1872396Z (pass) caps and aria-keyshortcuts > aria-keyshortcuts names one platform's modifiers, never both Meta and Control [0.22ms]
+2026-11-30T06:42:05.1873315Z (pass) a typing chord has no Mod, Ctrl or Alt and is neither Escape nor an F-key [0.09ms]
+2026-11-30T06:42:05.1874150Z (pass) the arrow twins are H/J/K/L by physical key, one per arrow [0.13ms]
+2026-11-30T06:42:05.1874764Z (pass) isImeComposing > an event inside a composition belongs to the IME [0.03ms]
+2026-11-30T06:42:05.1875529Z (pass) isImeComposing > the 229 sentinel belongs to the IME after compositionend already fired [0.03ms]
+2026-11-30T06:42:05.1876228Z (pass) isImeComposing > an ordinary key is the field's own [0.02ms]
+2026-11-30T06:42:05.1876967Z (pass) yieldEscapeToIme > a composing Escape keeps the layer open and skips the caller's handler [0.15ms]
+2026-11-30T06:42:05.1877836Z (pass) yieldEscapeToIme > an ordinary Escape reaches the caller and leaves dismissal to Radix [0.05ms]
+2026-11-30T06:42:05.1878651Z (pass) yieldEscapeToIme > an ordinary Escape without a caller handler is left untouched [0.03ms]
+2026-11-30T06:42:05.1916941Z (pass) text-field key handlers yield to an active IME > a file that handles keys on a text field checks isImeComposing [3.85ms]
+2026-11-30T06:42:05.1922233Z (pass) text-field key handlers yield to an active IME > every allow-listed file still handles text-field keys without the guard [0.52ms]
+2026-11-30T06:42:05.1923019Z 
+2026-11-30T06:42:05.1923500Z ##[endgroup]
+2026-11-30T06:42:05.1926055Z 
+2026-11-30T06:42:05.1926607Z ##[group]packages\server\src\agent\packages\settingsView.test.ts:
+2026-11-30T06:42:05.5376343Z (pass) createPiSettings > shows all, only enabled, or no declarations, and a view refuses package writes [9.68ms]
+2026-11-30T06:42:05.5401174Z (pass) createPiSettings > re-evaluates the switch set on every read [2.54ms]
+2026-11-30T06:42:05.5516973Z (pass) the host opens pi settings only through createPiSettings > no other source file calls SettingsManager.create [11.51ms]
+2026-11-30T06:42:05.5517572Z 
+2026-11-30T06:42:05.5518844Z ##[endgroup]
+2026-11-30T06:42:05.5519122Z 
+2026-11-30T06:42:05.5519204Z  19 pass
+2026-11-30T06:42:05.5519722Z  0 fail
+2026-11-30T06:42:05.5519914Z  59 expect() calls
+2026-11-30T06:42:05.5520142Z Ran 19 tests across 2 files. [435.00ms]
+2026-11-30T06:42:05.6602158Z ##[group]Run bun run test:windows-paths
+2026-11-30T06:42:05.6602464Z [36;1mbun run test:windows-paths[0m
+2026-11-30T06:42:05.6657871Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-11-30T06:42:05.6658139Z env:
+2026-11-30T06:42:05.6658282Z   CI: true
+2026-11-30T06:42:05.6658421Z   NODE_ENV: test
+2026-11-30T06:42:05.6658568Z   DO_NOT_TRACK: 1
+2026-11-30T06:42:05.6658724Z   TURBO_TELEMETRY_DISABLED: 1
+2026-11-30T06:42:05.6658898Z ##[endgroup]
+2026-11-30T06:42:05.9020170Z $ bun test --timeout 30000 packages/server/src/host/directorySpelling.test.ts packages/server/src/persistence/storedDirectories.test.ts packages/server/src/projects/projects.test.ts packages/server/src/workspaces/workspaces.test.ts packages/server/src/history/testFixtures.test.ts packages/server/src/host/historyScope.test.ts packages/server/src/fs/files.test.ts packages/server/src/reviews/reviews.test.ts packages/server/src/host/requestReview.test.ts packages/server/src/git/objectName.test.ts packages/server/src/dialog/dialog.test.ts && bun test packages/artifact-tests/src/installerScripts.test.ts -t install.ps1
+2026-11-30T06:42:05.9075850Z bun test v1.4.5 (a7733435c)
+2026-11-30T06:42:05.9231394Z 
+2026-11-30T06:42:05.9232143Z ##[group]packages\server\src\dialog\dialog.test.ts:
+2026-11-30T06:42:11.1137687Z (pass) macOS picker uses osascript 'choose folder' [0.12ms]
+2026-11-30T06:42:11.1138356Z (pass) Linux picker tries zenity then kdialog, both as directory pickers [0.09ms]
+2026-11-30T06:42:11.1139928Z (pass) Windows picker: a PowerShell FolderBrowserDialog, -Sta, owned by a top-most form [0.18ms]
+2026-11-30T06:42:13.3694999Z (pass) Windows picker preserves Unicode through powershell.exe stdout under a legacy code page [2255.42ms]
+2026-11-30T06:42:15.7524945Z (pass) Windows picker preserves Unicode through pwsh.exe stdout under a legacy code page [2382.98ms]
+2026-11-30T06:42:15.7526921Z (pass) pickers distinguish cancellation from a failed non-zero exit [0.26ms]
+2026-11-30T06:42:15.7527486Z (pass) unknown platform has no native picker [0.02ms]
+2026-11-30T06:42:15.7529169Z (pass) a failed picker names a cause — never an empty message, never a stray CR [0.10ms]
+2026-11-30T06:42:15.7529799Z (pass) no runnable picker points at the fix on Linux, names the platform elsewhere [0.10ms]
+2026-11-30T06:42:15.7533707Z (pass) headless Linux fails before spawning a graphical picker [0.38ms]
+2026-11-30T06:42:15.7535104Z (pass) a genuine Linux cancel returns null and does not open the fallback picker [0.14ms]
+2026-11-30T06:42:15.7536894Z (pass) a failed Linux picker falls through to the next candidate [0.17ms]
+2026-11-30T06:42:15.7538294Z (pass) picker exhaustion throws a diagnostic instead of cancellation [0.11ms]
+2026-11-30T06:42:15.7539454Z (pass) picker output is trimmed, the platform's trailing separators dropped, empty → null [0.08ms]
+2026-11-30T06:42:15.7540369Z (pass) a picked filesystem root stays a root [0.05ms]
+2026-11-30T06:42:15.7545702Z (pass) THINKRAIL_PICK_DIR overrides the native picker [0.55ms]
+2026-11-30T06:42:15.7560818Z (pass) a picker override file can force a deterministic failure before native selection [1.49ms]
+2026-11-30T06:42:15.7574640Z (pass) THINKRAIL_PICK_DIR reads its value from a file when it names one (live per call) [1.37ms]
+2026-11-30T06:42:15.7575047Z 
+2026-11-30T06:42:15.7575388Z ##[endgroup]
+2026-11-30T06:42:15.7575510Z 
+2026-11-30T06:42:15.7575776Z ##[group]packages\server\src\fs\files.test.ts:
+2026-11-30T06:42:15.7868834Z (pass) readDir reports worktree-relative paths with forward slashes on every platform [5.48ms]
+2026-11-30T06:42:15.7891597Z (pass) workspaceRelativePath names a contained path worktree-relative with / separators [2.33ms]
+2026-11-30T06:42:15.7912814Z (pass) workspaceRelativePath rejects a path outside the worktree [2.12ms]
+2026-11-30T06:42:15.7913399Z (skip) readDir classifies symlinks by target and refuses escaping ones
+2026-11-30T06:42:15.7961785Z (pass) readableFileSize answers a regular file's size and missing for what readFile would not serve [4.61ms]
+2026-11-30T06:42:15.7962558Z (skip) readableFileSize follows a symlink only as far as readFile does: inside the worktree it is the target's size, out of it or into .git it is missing
+2026-11-30T06:42:15.8070211Z (pass) readFile with maxBytes reads at most the cap and refuses a larger file, contained as before [11.00ms]
+2026-11-30T06:42:15.8070720Z 
+2026-11-30T06:42:15.8071092Z ##[endgroup]
+2026-11-30T06:42:15.8071221Z 
+2026-11-30T06:42:15.8071525Z ##[group]packages\server\src\git\objectName.test.ts:
+2026-11-30T06:42:16.5141298Z (pass) on Windows a blob path written with backslashes names the same git object [340.79ms]
+2026-11-30T06:42:16.5141761Z (skip) on POSIX a backslash stays part of the file name
+2026-11-30T06:42:16.5141938Z 
+2026-11-30T06:42:16.5142232Z ##[endgroup]
+2026-11-30T06:42:16.5142322Z 
+2026-11-30T06:42:16.5143489Z ##[group]packages\server\src\history\testFixtures.test.ts:
+2026-11-30T06:42:16.8570148Z (pass) writeFixtureSession — pinned against pi's real SessionManager > explicit sessionDir layout: SessionManager.list(cwd, dir) round-trips id/cwd/name/messageCount [8.02ms]
+2026-11-30T06:42:16.8593511Z (pass) writeFixtureSession — pinned against pi's real SessionManager > canonical ask_user_question toolCall + ack details round-trip through SessionManager [2.39ms]
+2026-11-30T06:42:16.8608443Z (pass) writeFixtureSession — pinned against pi's real SessionManager > system messages, a model change and a compaction round-trip through SessionManager's context [1.55ms]
+2026-11-30T06:42:16.8641517Z (pass) writeFixtureSession — pinned against pi's real SessionManager > an assistant's provider, model, usage and duration and an erroring tool result round-trip through SessionManager [3.16ms]
+2026-11-30T06:42:16.8679666Z (pass) writeFixtureSession — pinned against pi's real SessionManager > a custom message lands as pi's custom_message entry in the conversation [3.89ms]
+2026-11-30T06:42:16.8698409Z (pass) writeFixtureSession — pinned against pi's real SessionManager > a child transcript written under delegationSessionDirFor is the one pi-delegation finds for its parent [1.89ms]
+2026-11-30T06:42:16.8729444Z (pass) writeFixtureSession — pinned against pi's real SessionManager > default layout: no-arg discovery finds a fixture written under defaultSessionDirFor's encoded dir [3.07ms]
+2026-11-30T06:42:16.8761682Z (pass) writeFixtureSession — pinned against pi's real SessionManager > default layout: pi's real no-arg listAll() finds what HistoryIndex's own default walk must also find [3.21ms]
+2026-11-30T06:42:16.8790304Z (pass) pi records a new transcript's cwd in resolved spelling (stored directories rely on it) [2.85ms]
+2026-11-30T06:42:16.8790823Z 
+2026-11-30T06:42:16.8791296Z ##[endgroup]
+2026-11-30T06:42:16.8791438Z 
+2026-11-30T06:42:16.8791808Z ##[group]packages\server\src\host\directorySpelling.test.ts:
+2026-11-30T06:42:18.2771315Z (pass) a chat in a project's Default workspace lives its whole lifecycle [975.71ms]
+2026-11-30T06:42:18.9636259Z (pass) a chat in an attached existing worktree lives its whole lifecycle [686.30ms]
+2026-11-30T06:42:19.5405769Z (pass) chats recorded under a stored spelling pi resolves stay reachable once the record heals [577.05ms]
+2026-11-30T06:42:19.5574367Z 
+2026-11-30T06:42:19.5574892Z ##[endgroup]
+2026-11-30T06:42:19.5575215Z 
+2026-11-30T06:42:19.5575566Z ##[group]packages\server\src\host\historyScope.test.ts:
+2026-11-30T06:42:19.5609768Z (pass) all scope: filter matches any cwd + sessionId [0.06ms]
+2026-11-30T06:42:19.5610247Z (pass) chat scope: filter matches only the exact sessionId [0.05ms]
+2026-11-30T06:42:19.5611160Z (pass) workspace scope: filter matches the worktreePath of a known workspace [0.09ms]
+2026-11-30T06:42:19.5611933Z (pass) workspace scope with unknown workspaceId: filter always returns false, even with other workspaces in registry [0.07ms]
+2026-11-30T06:42:19.5613386Z (pass) project scope: filter matches cwds of any workspace in the project [0.07ms]
+2026-11-30T06:42:19.5614932Z (pass) labels: build a worktreePath → {workspaceId, projectId} map from all projects' workspaces [0.12ms]
+2026-11-30T06:42:19.5615414Z (pass) unknown scope kind: filter always returns false, never throws [0.04ms]
+2026-11-30T06:42:19.5617469Z (pass) a cwd the client may not learn of is out of every scope, whatever the scope names [0.24ms]
+2026-11-30T06:42:19.5617811Z 
+2026-11-30T06:42:19.5618002Z ##[endgroup]
+2026-11-30T06:42:19.5618086Z 
+2026-11-30T06:42:19.5618302Z ##[group]packages\server\src\host\requestReview.test.ts:
+2026-11-30T06:42:19.6540696Z (pass) parseVerdict extracts a fenced json verdict and stamps host-owned id/title [0.28ms]
+2026-11-30T06:42:19.6541507Z (pass) parseVerdict reads a reviewer's backslashes as path separators [0.17ms]
+2026-11-30T06:42:19.6542217Z (pass) parseVerdict accepts an approve with no findings and no fence (bare json) [0.05ms]
+2026-11-30T06:42:19.6542956Z (pass) parseVerdict rejects malformed / missing / bad-verdict output [0.08ms]
+2026-11-30T06:42:19.6544426Z (pass) composeText tracks the fix budget: a live cycle tells the worker to fix, a spent one to wait [0.13ms]
+2026-11-30T06:42:19.6545294Z (pass) an approve the host refused to settle tells the worker to resolve, not that it is done [0.04ms]
+2026-11-30T06:42:19.6546043Z (pass) composeText for approve names the step and never asks for a fix [0.03ms]
+2026-11-30T06:42:19.6546794Z (pass) parseVerdict strips a model-supplied host-only field (blockedByOpenFindings) [0.04ms]
+2026-11-30T06:42:19.6547555Z (pass) parseVerdict defaults a finding's kind and drops absent location fields [0.03ms]
+2026-11-30T06:42:19.6547986Z 
+2026-11-30T06:42:19.6548339Z ##[endgroup]
+2026-11-30T06:42:19.6548477Z 
+2026-11-30T06:42:19.6548885Z ##[group]packages\server\src\persistence\storedDirectories.test.ts:
+2026-11-30T06:42:19.6575160Z (pass) a stored directory loads in the host's resolved spelling, however it was written [2.32ms]
+2026-11-30T06:42:19.6754244Z (pass) the next save persists the healed spelling [17.84ms]
+2026-11-30T06:42:19.6772579Z (pass) a value that is not an absolute path on this host is left as stored [1.87ms]
+2026-11-30T06:42:19.6778936Z (pass) a blank THINKRAIL_DATA_DIR falls back to ~/.thinkrail instead of the host's cwd [0.63ms]
+2026-11-30T06:42:19.6784780Z (pass) a nonblank THINKRAIL_DATA_DIR keeps its surrounding spaces [0.58ms]
+2026-11-30T06:42:19.6790941Z (pass) a THINKRAIL_DATA_DIR starting with ~ is under the home directory [0.61ms]
+2026-11-30T06:42:19.6796346Z (pass) a relative THINKRAIL_DATA_DIR still names one absolute data directory [0.52ms]
+2026-11-30T06:42:19.6796766Z 
+2026-11-30T06:42:19.6797107Z ##[endgroup]
+2026-11-30T06:42:19.6797196Z 
+2026-11-30T06:42:19.6797433Z ##[group]packages\server\src\projects\projects.test.ts:
+2026-11-30T06:42:20.0226681Z (pass) openProject refuses a checkout already attached as an external workspace [284.89ms]
+2026-11-30T06:42:20.4504668Z (pass) openProject refuses a ThinkRail-managed worktree dir, whatever symlinks the path carries [427.79ms]
+2026-11-30T06:42:20.8050836Z (pass) openProject still reopens a closed project whose own Default workspace holds its cwd [354.58ms]
+2026-11-30T06:42:20.8059327Z (pass) inspectProjectPath: a path that doesn't exist is `missing` [0.95ms]
+2026-11-30T06:42:20.8070197Z (pass) inspectProjectPath: a file is `notDirectory` [1.06ms]
+2026-11-30T06:42:20.8443470Z (pass) inspectProjectPath: a plain directory is `initable` [37.26ms]
+2026-11-30T06:42:21.1586992Z (pass) inspectProjectPath: a git repo (and any subdirectory) is `repo` [314.31ms]
+2026-11-30T06:42:21.8973579Z (pass) host-home paths resolve consistently across inspect, open, and init [738.64ms]
+2026-11-30T06:42:22.2259280Z (pass) on Windows a home path may use the native separator [328.58ms]
+2026-11-30T06:42:22.2266284Z (pass) relative project paths are rejected instead of using the host process cwd [0.74ms]
+2026-11-30T06:42:22.6119079Z (pass) initProject: initialises a plain folder, commits its contents, and opens it [385.17ms]
+2026-11-30T06:42:23.0575587Z (pass) initProject: an empty folder gets an empty initial commit (a HEAD), so worktrees work [445.62ms]
+2026-11-30T06:42:23.3598846Z (pass) createProject: makes the folder and missing parents, bootstraps a repo, and opens it [302.33ms]
+2026-11-30T06:42:23.7290635Z (pass) createProject: preserves Unicode parent and project names on disk and in saved records [369.19ms]
+2026-11-30T06:42:23.9900295Z (pass) createProject: reuses an empty folder but rejects a non-empty one or a file [260.90ms]
+2026-11-30T06:42:24.5193841Z (pass) createProject: a folder inside an enclosing repo becomes its own project [529.37ms]
+2026-11-30T06:42:25.0863575Z (pass) createProject: a failed bootstrap removes the folder it made, but nothing written into it meanwhile [566.95ms]
+2026-11-30T06:42:25.0870593Z (pass) createProject: rejects names that are not one plain folder name [0.77ms]
+2026-11-30T06:42:25.5065769Z (pass) initProject: commits even with no configured git identity (the -c fallback) [419.39ms]
+2026-11-30T06:42:25.9705906Z (pass) initProject: an existing repo is opened, not re-initialised (dedupe, history preserved) [464.03ms]
+2026-11-30T06:42:25.9706443Z (skip) a timed-out top-level probe is an error, never an init offer for a real repo
+2026-11-30T06:42:25.9706846Z (skip) initProject keeps a .git it did not create when the initial commit fails
+2026-11-30T06:42:25.9707208Z (skip) initProject shows git's own error when the initial commit fails
+2026-11-30T06:42:25.9707549Z (skip) a repository git refuses to trust is an error, never an init offer
+2026-11-30T06:42:25.9707902Z (skip) initProject removes the .git it created when the initial commit fails
+2026-11-30T06:42:25.9708303Z (skip) a git identity probe that times out fails the init instead of committing as ThinkRail
+2026-11-30T06:42:25.9708705Z (skip) initProject keeps the host event loop running while git adds and commits
+2026-11-30T06:42:25.9709139Z (skip) an overlapping init waits for the in-flight bootstrap and its cleanup, then re-evaluates
+2026-11-30T06:42:25.9709602Z (skip) overlapping requests for a folder createProject is bootstrapping wait for its cleanup
+2026-11-30T06:42:25.9709985Z (skip) the initial commit cannot start git's automatic maintenance
+2026-11-30T06:42:26.4543850Z (pass) legacy project records default to open in both projections [483.79ms]
+2026-11-30T06:42:26.8296045Z (pass) close/reopen preserves the stable project identity and workspace associations [375.19ms]
+2026-11-30T06:42:26.8303128Z (pass) closeProject rejects an unknown id instead of reporting a success with no lifecycle event [0.76ms]
+2026-11-30T06:42:27.1703085Z (pass) renameProject changes only the display name, publishes it, and survives close/reopen [339.91ms]
+2026-11-30T06:42:27.1907716Z (pass) moveProject places a project before or after another, publishing and persisting only that record [20.48ms]
+2026-11-30T06:42:27.1967797Z (pass) moveProject ignores closed projects and renumbers the open ones when neighbours leave no room [6.03ms]
+2026-11-30T06:42:28.1697946Z (pass) opening puts a new or reopened project on top without disturbing the others' order [972.92ms]
+2026-11-30T06:42:28.5038272Z (pass) setProjectTrust: persists a revocable, fail-closed trust decision [334.04ms]
+2026-11-30T06:42:28.8378938Z (pass) setProjectTrust: pi-level resource trust needs its own explicit grant, and a revoke clears both [334.02ms]
+2026-11-30T06:42:29.1278851Z (pass) a record that predates pi-level trust is not grandfathered: it stays as stored and reads untrusted [289.97ms]
+2026-11-30T06:42:29.7799177Z (pass) a newly added project starts untrusted unless pi already trusts its path [652.06ms]
+2026-11-30T06:42:30.1115177Z (pass) MCP approvals and per-project overrides persist in the project record and clear cleanly [331.51ms]
+2026-11-30T06:42:30.4516487Z (pass) MCP tool grants: deduplicated per server, reset by a new target, removed with the last tool [340.16ms]
+2026-11-30T06:42:30.7174303Z (pass) recent projects omit closed records whose folders are definitively gone [265.75ms]
+2026-11-30T06:42:30.7220933Z (pass) recent projects follow the last completed folder check of a closed record [4.65ms]
+2026-11-30T06:42:30.7449880Z (pass) a folder check that outlasts the budget neither blocks the refresh nor repeats [22.92ms]
+2026-11-30T06:42:30.7450406Z (skip) recent projects keep a closed record whose folder cannot be inspected
+2026-11-30T06:42:31.0443228Z (pass) a skill group switch records an explicit project choice in exactly one list [299.29ms]
+2026-11-30T06:42:31.0444984Z 
+2026-11-30T06:42:31.0445510Z ##[endgroup]
+2026-11-30T06:42:31.0446146Z 
+2026-11-30T06:42:31.0446585Z ##[group]packages\server\src\reviews\reviews.test.ts:
+2026-11-30T06:42:31.1996025Z (pass) anchorProblem: real path + in-range line passes, hallucinated path and past-EOF line fail [148.36ms]
+2026-11-30T06:42:31.4354877Z (pass) add fills contentHash + textQuote, publishes a full snapshot [235.90ms]
+2026-11-30T06:42:31.6699486Z (pass) get re-anchors against the worktree: edit above → moved, fragment gone → outdated [234.39ms]
+2026-11-30T06:42:31.8643504Z (pass) a workspace removed while creation awaits git gets no resurrected review file [194.43ms]
+2026-11-30T06:42:32.1749979Z (pass) Clear serializes with a first lazy review read [310.63ms]
+2026-11-30T06:42:32.6259190Z (pass) review creation retries when the diff target changes during base resolution [450.90ms]
+2026-11-30T06:42:32.8625271Z (pass) a concurrent get's re-anchor persist can't delete a mutation's just-saved comment [236.55ms]
+2026-11-30T06:42:33.1091281Z (pass) reanchorWorkspace publishes only when something moved [246.62ms]
+2026-11-30T06:42:33.3625696Z (pass) update edits drafts only; manual resolve stamps resolvedBy user; resolved is final [253.42ms]
+2026-11-30T06:42:33.6049814Z (pass) send lifecycle: sendable drafts → sent with session link; the file's chat is pinned and reused [242.34ms]
+2026-11-30T06:42:33.8404368Z (pass) the implicit batch sweeps agent drafts too — findings ride the user's send on equal terms [235.46ms]
+2026-11-30T06:42:34.0786304Z (pass) mark sent rejects lifecycle drift without partially updating the surviving draft [238.18ms]
+2026-11-30T06:42:34.3136222Z (pass) rollbackSend undoes an optimistic markSent (pre-turn rejection) → drafts again, chat unpinned [235.00ms]
+2026-11-30T06:42:34.5507932Z (pass) rollbackSend keeps a reused chat's pin when another comment still backs it [237.11ms]
+2026-11-30T06:42:34.9239505Z (pass) rollbackSend is a no-op for a session that never sent these comments (fault after acceptance) [373.13ms]
+2026-11-30T06:42:35.2423477Z (pass) rollbackSend after clear is a clean no-op — it never resurrects cleared comments [318.38ms]
+2026-11-30T06:42:35.4717282Z (pass) a review-level remark pins its own bucket chat, so a second one continues the discussion [229.39ms]
+2026-11-30T06:42:35.7046812Z (pass) agent resolve: sent → resolved with note; unknown/duplicate fail loud [232.91ms]
+2026-11-30T06:42:35.9403077Z (pass) agent resolve is bound to the chat the comment was actually sent to — no other session, sent or not [235.60ms]
+2026-11-30T06:42:36.1750247Z (pass) an open-snapshot mutation cannot overwrite an agent resolution across its async return [234.74ms]
+2026-11-30T06:42:36.4349830Z (pass) a draft finding is unresolvable through resolve_comment even when self-authored by the agent — the reviewer must not clear its own unsent finding [259.88ms]
+2026-11-30T06:42:36.7814359Z (pass) the first worktree comment captures its anchor after lazy snapshot creation [346.48ms]
+2026-11-30T06:42:37.0899965Z (pass) clear keeps an agent resolution that lands while the fresh base resolves [308.55ms]
+2026-11-30T06:42:37.4032730Z (pass) clear archives records, discards drafts, and publishes only the fresh snapshot [313.26ms]
+2026-11-30T06:42:37.6357481Z (pass) delete is draft-only: an unsent remark goes, a sent one is a record [232.46ms]
+2026-11-30T06:42:38.0326158Z (pass) purge removes the workspace's active review and archives [396.86ms]
+2026-11-30T06:42:38.1802416Z (pass) a path-segment workspace id is refused by every file touch — no traversal out of the reviews dir [147.47ms]
+2026-11-30T06:42:38.4944253Z (pass) clear refuses an unsafe persisted review id instead of escaping the archive directory [314.28ms]
+2026-11-30T06:42:38.9431461Z (pass) a base-side anchor is captured from the BASE blob and never re-anchored [448.72ms]
+2026-11-30T06:42:39.6034748Z (pass) a base anchor pins its ref to a commit oid, so a later commit can't move the fragment under it [660.31ms]
+2026-11-30T06:42:39.8652453Z (pass) a base-side anchor on a path the base doesn't have is rejected, never re-pointed [261.74ms]
+2026-11-30T06:42:40.6563786Z (pass) the review's base is the FORK POINT, not a target tip that advanced past it [791.14ms]
+2026-11-30T06:42:40.9248656Z (pass) the review pins its base to a full oid at creation (what Reject reverts to) [268.47ms]
+2026-11-30T06:42:41.1634789Z (pass) a byte-only worktree file hashes its BYTES, keeps the selectors verbatim, and goes outdated when they change [238.57ms]
+2026-11-30T06:42:41.7344240Z (pass) a base-side blob is captured as BYTES: invalid UTF-8 hashes raw, a BOM stays in hash + fragment [570.92ms]
+2026-11-30T06:42:41.9747352Z (pass) addComment validates the incoming selectors before capturing anything [240.32ms]
+2026-11-30T06:42:42.2141986Z (pass) review-level comments carry no anchor; validation rejects bad shapes [239.43ms]
+2026-11-30T06:42:42.4535475Z (pass) a DAMAGED review file is refused, never replaced — the comments stay on disk [239.32ms]
+2026-11-30T06:42:42.6943505Z (pass) an unreadable review file fails the read instead of starting an empty review [240.80ms]
+2026-11-30T06:42:42.8529511Z (pass) review read diagnostics keep filesystem messages out of their closed classification [158.57ms]
+2026-11-30T06:42:43.0879987Z (pass) writes land atomically: a rename, and no temp file left behind [235.07ms]
+2026-11-30T06:42:43.3365197Z 2026-11-30T06:42:43.336Z WARN [reviews] active review could not be read for workspace ws-broken (damaged)
+2026-11-30T06:42:43.3435163Z (pass) resolve_comment skips a damaged sibling review rather than failing the resolve it belongs to [255.55ms]
+2026-11-30T06:42:43.5823100Z (pass) markFileDone: only a fully-resolved file; a new comment re-opens it [238.74ms]
+2026-11-30T06:42:43.8206482Z (pass) an anchor naming a file by absolute or non-POSIX spelling is stored worktree-relative [238.31ms]
+2026-11-30T06:42:44.0568970Z (pass) a reading order cites files worktree-relative and keeps an outside path as written [236.23ms]
+2026-11-30T06:42:44.0569317Z 
+2026-11-30T06:42:44.0569680Z ##[endgroup]
+2026-11-30T06:42:44.0570017Z 
+2026-11-30T06:42:44.0570518Z ##[group]packages\server\src\workspaces\workspaces.test.ts:
+2026-11-30T06:42:44.9969235Z (pass) createWorkspace cuts a fresh branch from baseRef and records it as the base [933.14ms]
+2026-11-30T06:42:45.6776450Z (pass) a relative data dir still creates and records a managed worktree at one absolute path [680.70ms]
+2026-11-30T06:42:46.6080885Z (pass) the retired eligibility marker never gains initial-terminal provisioning on read [930.43ms]
+2026-11-30T06:42:47.2608449Z (pass) completing initial-terminal reservation clears the durable marker exactly once [652.76ms]
+2026-11-30T06:42:48.3943931Z (pass) createWorkspace branches off a locally-present remote ref without a network fetch [1133.52ms]
+2026-11-30T06:42:49.6333190Z (pass) createWorkspace checks out the remote-tracking ref, not a local branch of the same name [1238.88ms]
+2026-11-30T06:42:49.6333756Z (skip) a remote list that times out fails createWorkspace instead of checking out a local decoy
+2026-11-30T06:42:50.1487279Z 2026-11-30T06:42:50.148Z WARN [workspaces] workspace creation 4f954a4d-6257-4c4d-8076-fd25a80659ee failed
+2026-11-30T06:42:50.1488426Z   Error: Could not fetch origin/main: fatal: 'C:\Users\runneradmin\AppData\Local\Temp\trpi-ws-test-NUZvJZ\missing.git' does not appear to be a git repository
+2026-11-30T06:42:50.1489534Z   fatal: Could not read from remote repository.
+2026-11-30T06:42:50.1489820Z   
+2026-11-30T06:42:50.1490155Z   Please make sure you have the correct access rights
+2026-11-30T06:42:50.1490392Z   and the repository exists.
+2026-11-30T06:42:50.1490737Z       at ensureBaseFetched (D:\a\thinkrail\thinkrail\app\packages\server\src\workspaces\creations.ts:191:14)
+2026-11-30T06:42:50.1491239Z       at async prepare (D:\a\thinkrail\thinkrail\app\packages\server\src\workspaces\creations.ts:278:29)
+2026-11-30T06:42:50.1491704Z       at async execute (D:\a\thinkrail\thinkrail\app\packages\server\src\workspaces\creations.ts:415:9)
+2026-11-30T06:42:50.1492041Z       at toThrow (unknown)
+2026-11-30T06:42:50.1492382Z       at <anonymous> (D:\a\thinkrail\thinkrail\app\packages\server\src\workspaces\workspaces.test.ts:235:31)
+2026-11-30T06:42:50.4067030Z (pass) createWorkspace fails with git's own words when the base fetch fails [773.33ms]
+2026-11-30T06:42:51.3871765Z 2026-11-30T06:42:51.386Z WARN [workspaces] workspace creation ec68328d-c903-4994-9c3e-4fecebc5f6e7 failed
+2026-11-30T06:42:51.3873087Z   Error: Could not fetch origin/release: origin does not map it into refs/remotes — check remote.origin.fetch
+2026-11-30T06:42:51.3873885Z       at ensureBaseFetched (D:\a\thinkrail\thinkrail\app\packages\server\src\workspaces\creations.ts:191:14)
+2026-11-30T06:42:51.3874388Z       at async prepare (D:\a\thinkrail\thinkrail\app\packages\server\src\workspaces\creations.ts:278:29)
+2026-11-30T06:42:51.3874870Z       at async execute (D:\a\thinkrail\thinkrail\app\packages\server\src\workspaces\creations.ts:415:9)
+2026-11-30T06:42:51.6178543Z (pass) createWorkspace names the refspec when a fetch succeeds without landing the ref [1211.14ms]
+2026-11-30T06:42:52.7795185Z (pass) createWorkspace leaves the new branch with no upstream [1161.66ms]
+2026-11-30T06:42:53.5965809Z (pass) listExistingWorktrees shows unattached branch and detached checkouts only [817.05ms]
+2026-11-30T06:42:54.7501421Z (pass) openExistingWorktree adopts idempotently and removal never reclaims the checkout [1153.54ms]
+2026-11-30T06:42:55.1266437Z (pass) openExistingWorktree rejects detached and unrelated paths [376.47ms]
+2026-11-30T06:42:55.6416034Z (pass) existing worktrees represented by another project are rejected before its Default exists [514.95ms]
+2026-11-30T06:42:56.8983100Z (pass) external workspace branch metadata converges on refresh and list [1256.68ms]
+2026-11-30T06:42:56.8983602Z (skip) a git that hangs reading the branch keeps the stored Default branch instead of saving HEAD
+2026-11-30T06:42:57.5999963Z (pass) createWorkspace seeds a self-ignoring .thinkrail/context scratch dir kept out of git [701.64ms]
+2026-11-30T06:42:58.0857661Z (pass) ensureWorkspaceScratchDir never clobbers an existing .gitignore (the Default workspace is the user's repo) [485.79ms]
+2026-11-30T06:42:59.1183988Z (pass) createWorkspace marks a user-named workspace renamed; an auto-named one stays eligible [1032.62ms]
+2026-11-30T06:43:00.4413016Z (pass) renameWorkspace moves the branch in place: record + git follow, the worktree dir does not [1322.89ms]
+2026-11-30T06:43:01.8917063Z (pass) renameWorkspace without a branch slug changes only the display name [1450.39ms]
+2026-11-30T06:43:03.0837533Z (pass) renameWorkspace keeps any-script display names and derives the branch only from the slug [1192.00ms]
+2026-11-30T06:43:03.8507929Z (pass) renameWorkspace suffixes on collision with an existing branch [767.06ms]
+2026-11-30T06:43:05.2582877Z (pass) renameWorkspace re-points siblings basing their diff on the old branch [1407.48ms]
+2026-11-30T06:43:05.9256824Z (pass) setWorkspaceSubagentsOverride persists explicit values and null restores inheritance [667.36ms]
+2026-11-30T06:43:06.5643218Z (pass) setWorkspaceSubagentsOverride rejects unknown workspaces and values outside the wire union [638.65ms]
+2026-11-30T06:43:07.2235943Z (pass) setWorkspaceSubagentMaxConcurrent persists a limit, null restores inheritance, bad values reject [659.26ms]
+2026-11-30T06:43:08.0651101Z (pass) setWorkspaceDiffBase re-points the diff target, leaving creation provenance alone [841.49ms]
+2026-11-30T06:43:09.4353815Z (pass) a diff base re-pointed while badges resolve drops the badge, never pairing it with stale totals [1370.21ms]
+2026-11-30T06:43:10.5195557Z (pass) renameWorkspace re-points a sibling whose diff TARGET was the renamed branch [1084.23ms]
+2026-11-30T06:43:12.3271410Z (pass) renameWorkspace broadcasts every record it re-pointed, not only the target [1807.56ms]
+2026-11-30T06:43:13.0018123Z (pass) an option-shaped ref is refused at both mutation doors [674.62ms]
+2026-11-30T06:43:13.0019286Z (skip) createWorkspace validates the RESOLVED base — including the one it reads off the repo's HEAD
+2026-11-30T06:43:13.2369901Z (pass) createWorkspace rejects a closed project — a stale or rogue client can't create behind the rail's back [235.15ms]
+2026-11-30T06:43:13.4716290Z (pass) renameWorkspace throws on an unknown workspace [234.66ms]
+2026-11-30T06:43:14.6709392Z (pass) renameWorkspace also suffixes when the candidate's worktree dir is occupied (branch free) [1199.28ms]
+2026-11-30T06:43:15.7509911Z (pass) creating after a rename skips the freed name whose worktree dir is still occupied [1080.02ms]
+2026-11-30T06:43:18.2920874Z (pass) auto naming skips a long run of existing workspace-N branches in one pass [2541.09ms]
+2026-11-30T06:43:18.9603884Z (pass) auto naming still skips a branch whose name is also used by a tag [668.29ms]
+2026-11-30T06:43:20.0460418Z (pass) naming skips a branch that differs from the candidate only by case [1085.63ms]
+2026-11-30T06:43:21.2470639Z (pass) forgetWorkspace drops the record + returns it, but leaves the worktree for a separate reclaim [1200.98ms]
+2026-11-30T06:43:21.2471197Z (skip) worktree reclamation keeps the event loop responsive (filesystem fallback: %s)
+2026-11-30T06:43:21.2471604Z (skip) worktree reclamation keeps the event loop responsive (filesystem fallback: %s)
+2026-11-30T06:43:21.9522431Z (pass) membership mutations emit lifecycle events through the injected publisher [705.18ms]
+2026-11-30T06:43:22.8416637Z (pass) a null publisher makes lifecycle emits silent no-ops [889.42ms]
+2026-11-30T06:43:23.9828708Z (pass) removeWorkspace cleans up even when the worktree dir is already gone [1141.18ms]
+2026-11-30T06:43:25.2787100Z (pass) listWorkspaces ensures exactly one Default workspace, pinned first, with folder-truth fields [1295.82ms]
+2026-11-30T06:43:27.1060050Z (pass) the Default workspace's branch and base refresh from the folder on each list [1827.26ms]
+2026-11-30T06:43:28.2948046Z (pass) syncWorkspaceBranch re-syncs and publishes Default drift off the list path [1188.80ms]
+2026-11-30T06:43:28.8406582Z (pass) syncWorkspaceBranch drops an external worktree's branch-bound review [545.84ms]
+2026-11-30T06:43:29.5030377Z (pass) a managed workspace adopts a branch checked out in its terminal, once [662.38ms]
+2026-11-30T06:43:30.5460782Z (pass) listWorkspaces adopts managed drift and answers with the live branch [1043.03ms]
+2026-11-30T06:43:31.8990468Z 2026-11-30T06:43:31.898Z WARN [workspaces] git diff --shortstat failed for workspace 7c78ab5f-536e-45a9-a0bd-1d8240a01a74
+2026-11-30T06:43:31.9073571Z (pass) a detached or missing managed checkout keeps its stored branch [1361.30ms]
+2026-11-30T06:43:32.6041373Z (pass) switching a managed workspace to its base branch is adopted [696.73ms]
+2026-11-30T06:43:33.3949173Z (pass) renameWorkspace never moves a branch the user just switched away from [790.78ms]
+2026-11-30T06:43:34.4870443Z 2026-11-30T06:43:34.486Z WARN [workspaces] git diff --shortstat failed for workspace 1d40cd88-753d-452c-b3be-725f2414ba91
+2026-11-30T06:43:34.4980871Z (pass) a managed folder that lost its .git never adopts an enclosing repo's branch [1103.21ms]
+2026-11-30T06:43:35.2091480Z (pass) a detached HEAD keeps the branch but still names the workspace [710.99ms]
+2026-11-30T06:43:36.0190572Z (pass) a round trip back to the own branch makes it movable again [809.91ms]
+2026-11-30T06:43:36.6413745Z (pass) a gitfile with a relative gitdir and a CRLF HEAD still read the live branch [622.28ms]
+2026-11-30T06:43:37.6422593Z (pass) adopting a terminal branch -m never re-points stacked children [1000.89ms]
+2026-11-30T06:43:38.3328806Z (pass) the Default workspace is non-removable and non-renamable — loud server-side guards [690.58ms]
+2026-11-30T06:43:39.0301362Z (pass) duplicate Default records (out-of-band corruption) collapse to the oldest [697.26ms]
+2026-11-30T06:43:40.4305312Z (pass) a concurrent list's Default-ensure survives createWorkspace's awaited fallback fetch [1400.39ms]
+2026-11-30T06:43:41.0417732Z (pass) ensureWorkspaceScratchDir refuses a missing workspace root instead of resurrecting it [611.19ms]
+2026-11-30T06:43:41.5149569Z (pass) ensureWorkspaceScratchDir never follows symlinks — the checkout controls these paths [473.17ms]
+2026-11-30T06:43:41.9912863Z (pass) reclaimWorktree refuses a record pointing at the project folder even without the kind flag [476.33ms]
+2026-11-30T06:43:42.6207546Z (pass) an unborn repo's Default never persists the literal HEAD as its base [629.45ms]
+2026-11-30T06:43:43.5727714Z (pass) ensuring the Default emits created once; listing never writes into the project folder [952.00ms]
+2026-11-30T06:43:43.9589252Z 2026-11-30T06:43:43.958Z WARN [workspaces] git diff --shortstat failed for workspace bad-range
+2026-11-30T06:43:44.0351790Z (pass) a diff-range execution failure omits only that workspace's badge [462.41ms]
+2026-11-30T06:43:45.3081581Z (pass) includeDiffStats: false keeps membership/order/Default ensure while skipping the diff-stat fan-out [1272.95ms]
+2026-11-30T06:43:46.1912942Z (pass) a new workspace is live by construction: creation stamps lastActiveAt [883.14ms]
+2026-11-30T06:43:46.8287229Z (pass) recordWorkspaceActivity coalesces within a minute, never moves backwards, and clears an override [637.42ms]
+2026-11-30T06:43:47.4522010Z (pass) coalesced activity is reconciled before a later merge snapshot can settle the row [623.47ms]
+2026-11-30T06:43:48.2548156Z (pass) settle and unsettle set the override with a stamp, and the Default workspace refuses both [802.60ms]
+2026-11-30T06:43:48.8735125Z (pass) backfillWorkspaceActivity fills only a missing stamp and touches no override [618.66ms]
+2026-11-30T06:43:49.7011643Z (pass) recordWorkspaceHead stamps activity only when the sha actually moved after the first look [827.66ms]
+2026-11-30T06:43:50.5274506Z (pass) watch-start observation compares a retained HEAD baseline after watcher recreation [826.29ms]
+2026-11-30T06:43:51.1487145Z (pass) setWorkspaceReview persists a trimmed snapshot and stays silent when nothing changed [621.21ms]
+2026-11-30T06:43:51.1487636Z 
+2026-11-30T06:43:51.1488066Z ##[endgroup]
+2026-11-30T06:43:51.1488164Z 
+2026-11-30T06:43:51.1488248Z 19 tests skipped:
+2026-11-30T06:43:51.1488493Z (skip) readDir classifies symlinks by target and refuses escaping ones
+2026-11-30T06:43:51.1489042Z (skip) readableFileSize follows a symlink only as far as readFile does: inside the worktree it is the target's size, out of it or into .git it is missing
+2026-11-30T06:43:51.1489699Z (skip) on POSIX a backslash stays part of the file name
+2026-11-30T06:43:51.1490259Z (skip) a timed-out top-level probe is an error, never an init offer for a real repo
+2026-11-30T06:43:51.1491350Z (skip) initProject keeps a .git it did not create when the initial commit fails
+2026-11-30T06:43:51.1492259Z (skip) initProject shows git's own error when the initial commit fails
+2026-11-30T06:43:51.1492800Z (skip) a repository git refuses to trust is an error, never an init offer
+2026-11-30T06:43:51.1493344Z (skip) initProject removes the .git it created when the initial commit fails
+2026-11-30T06:43:51.1493953Z (skip) a git identity probe that times out fails the init instead of committing as ThinkRail
+2026-11-30T06:43:51.1494590Z (skip) initProject keeps the host event loop running while git adds and commits
+2026-11-30T06:43:51.1495211Z (skip) an overlapping init waits for the in-flight bootstrap and its cleanup, then re-evaluates
+2026-11-30T06:43:51.1496234Z (skip) overlapping requests for a folder createProject is bootstrapping wait for its cleanup
+2026-11-30T06:43:51.1498060Z (skip) the initial commit cannot start git's automatic maintenance
+2026-11-30T06:43:51.1498494Z (skip) recent projects keep a closed record whose folder cannot be inspected
+2026-11-30T06:43:51.1499074Z (skip) a remote list that times out fails createWorkspace instead of checking out a local decoy
+2026-11-30T06:43:51.1499610Z (skip) a git that hangs reading the branch keeps the stored Default branch instead of saving HEAD
+2026-11-30T06:43:51.1500363Z (skip) createWorkspace validates the RESOLVED base — including the one it reads off the repo's HEAD
+2026-11-30T06:43:51.1500840Z (skip) worktree reclamation keeps the event loop responsive (filesystem fallback: %s)
+2026-11-30T06:43:51.1501256Z (skip) worktree reclamation keeps the event loop responsive (filesystem fallback: %s)
+2026-11-30T06:43:51.1501505Z 
+2026-11-30T06:43:51.1501563Z  215 pass
+2026-11-30T06:43:51.1501711Z  19 skip
+2026-11-30T06:43:51.1501837Z  0 fail
+2026-11-30T06:43:51.1501972Z  864 expect() calls
+2026-11-30T06:43:51.1502155Z Ran 234 tests across 11 files. [105.24s]
+2026-11-30T06:43:51.1671201Z bun test v1.4.5 (a7733435c)
+2026-11-30T06:43:51.1816000Z 
+2026-11-30T06:43:51.1816610Z ##[group]packages\artifact-tests\src\installerScripts.test.ts:
+2026-11-30T06:43:51.7178302Z (pass) install.ps1 validation > recognizes its bin dir on PATH whichever separator an entry is spelled with [318.50ms]
+2026-11-30T06:43:52.0958141Z (pass) install.ps1 validation > rejects stable/v1.2.3 before network access [377.97ms]
+2026-11-30T06:43:52.3861339Z (pass) install.ps1 validation > rejects stable/1.2.3-nightly.4 before network access [290.28ms]
+2026-11-30T06:43:52.6782399Z (pass) install.ps1 validation > rejects nightly/1.2.3 before network access [292.07ms]
+2026-11-30T06:43:52.9646137Z (pass) install.ps1 validation > rejects the cmd-unsafe prefix C:/isolated/100% before network access [286.35ms]
+2026-11-30T06:43:53.2513382Z (pass) install.ps1 validation > rejects the cmd-unsafe prefix C:/isolated/unsafe!prefix before network access [286.70ms]
+2026-11-30T06:43:53.7410139Z (pass) install.ps1 validation > rejects a resolved stable tag before constructing an artifact URL [489.66ms]
+2026-11-30T06:43:54.1280504Z (pass) install.ps1 validation > constructs the exact stable artifact target [387.00ms]
+2026-11-30T06:43:54.5090852Z (pass) install.ps1 validation > constructs the exact nightly artifact target [381.04ms]
+2026-11-30T06:43:56.0795470Z (pass) install.ps1 validation > rewrites install.json when run over an existing install [1570.42ms]
+2026-11-30T06:43:56.0899233Z 
+2026-11-30T06:43:56.0899799Z ##[endgroup]
+2026-11-30T06:43:56.0899955Z 
+2026-11-30T06:43:56.0900052Z  10 pass
+2026-11-30T06:43:56.0900253Z  23 filtered out
+2026-11-30T06:43:56.0900503Z  0 fail
+2026-11-30T06:43:56.0900645Z  32 expect() calls
+2026-11-30T06:43:56.0900814Z Ran 10 tests across 1 file. [4.92s]
+2026-11-30T06:43:56.1828387Z ##[group]Run bun test packages/server/src/git/git.test.ts --test-name-pattern "gitStatus preserves .* paths, binary changes and counts across diff scopes"
+2026-11-30T06:43:56.1829306Z [36;1mbun test packages/server/src/git/git.test.ts --test-name-pattern "gitStatus preserves .* paths, binary changes and counts across diff scopes"[0m
+2026-11-30T06:43:56.1891258Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-11-30T06:43:56.1891535Z env:
+2026-11-30T06:43:56.1891675Z   CI: true
+2026-11-30T06:43:56.1891818Z   NODE_ENV: test
+2026-11-30T06:43:56.1891970Z   DO_NOT_TRACK: 1
+2026-11-30T06:43:56.1892130Z   TURBO_TELEMETRY_DISABLED: 1
+2026-11-30T06:43:56.1892316Z ##[endgroup]
+2026-11-30T06:43:56.4127239Z bun test v1.4.5 (a7733435c)
+2026-11-30T06:43:56.4267483Z 
+2026-11-30T06:43:56.4268127Z ##[group]packages\server\src\git\git.test.ts:
+2026-11-30T06:43:57.7488302Z (pass) gitStatus preserves rename paths, binary changes and counts across diff scopes [1160.84ms]
+2026-11-30T06:43:58.8802755Z (pass) gitStatus preserves copy paths, binary changes and counts across diff scopes [1131.47ms]
+2026-11-30T06:43:58.8803168Z 
+2026-11-30T06:43:58.8803445Z ##[endgroup]
+2026-11-30T06:43:58.8803535Z 
+2026-11-30T06:43:58.8803603Z  2 pass
+2026-11-30T06:43:58.8803749Z  68 filtered out
+2026-11-30T06:43:58.8803902Z  0 fail
+2026-11-30T06:43:58.8804043Z  10 expect() calls
+2026-11-30T06:43:58.8804211Z Ran 2 tests across 1 file. [2.47s]
+2026-11-30T06:43:58.9980613Z ##[group]Run bun test apps/desktop/src/windowsFrame.test.ts apps/desktop/src/windowChrome.test.ts apps/desktop/src/windowsWindowIcon.test.ts apps/desktop/src/windowsTaskbarIdentity.test.ts
+2026-11-30T06:43:58.9981695Z [36;1mbun test apps/desktop/src/windowsFrame.test.ts apps/desktop/src/windowChrome.test.ts apps/desktop/src/windowsWindowIcon.test.ts apps/desktop/src/windowsTaskbarIdentity.test.ts[0m
+2026-11-30T06:43:59.0036287Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-11-30T06:43:59.0036559Z env:
+2026-11-30T06:43:59.0036718Z   CI: true
+2026-11-30T06:43:59.0036864Z   NODE_ENV: test
+2026-11-30T06:43:59.0037012Z   DO_NOT_TRACK: 1
+2026-11-30T06:43:59.0037169Z   TURBO_TELEMETRY_DISABLED: 1
+2026-11-30T06:43:59.0037346Z ##[endgroup]
+2026-11-30T06:43:59.2148664Z bun test v1.4.5 (a7733435c)
+2026-11-30T06:43:59.2296572Z 
+2026-11-30T06:43:59.2297209Z ##[group]apps\desktop\src\windowChrome.test.ts:
+2026-11-30T06:43:59.2366408Z (pass) macOS hides the native strip, reserves its zone, and opts into dragging [0.11ms]
+2026-11-30T06:43:59.2367041Z (pass) Windows uses frameless web controls and restores the frame style [0.03ms]
+2026-11-30T06:43:59.2367625Z (pass) other platforms keep the default native chrome and do not drag [0.06ms]
+2026-11-30T06:43:59.2368083Z (pass) native fullscreen collapses both insets and restores them afterwards [0.06ms]
+2026-11-30T06:43:59.2369986Z (pass) geometry payloads accept only finite non-negative bounded insets [0.22ms]
+2026-11-30T06:43:59.2371000Z (pass) drag-region payloads accept only boolean fields [0.09ms]
+2026-11-30T06:43:59.2371477Z (pass) window chrome preload seeds include the web controls policy [0.03ms]
+2026-11-30T06:43:59.2378276Z (pass) the style writer keeps the latest geometry until the document root exists [0.62ms]
+2026-11-30T06:43:59.2379722Z (pass) window chrome geometry publishes on dom-ready and only changed resize geometry [0.17ms]
+2026-11-30T06:43:59.2380667Z (pass) window chrome publishers send state on dom-ready and changed resize [0.09ms]
+2026-11-30T06:43:59.2388320Z (pass) preload injection installs initial geometry and policies before bundled source [0.74ms]
+2026-11-30T06:43:59.2388746Z 
+2026-11-30T06:43:59.2389002Z ##[endgroup]
+2026-11-30T06:43:59.2389097Z 
+2026-11-30T06:43:59.2389311Z ##[group]apps\desktop\src\windowsFrame.test.ts:
+2026-11-30T06:43:59.2400236Z (pass) adds all Windows frame control style bits [0.05ms]
+2026-11-30T06:43:59.2401210Z (pass) does not refresh an already complete frame style [0.09ms]
+2026-11-30T06:43:59.2401710Z (pass) updates and refreshes an incomplete frame style [0.06ms]
+2026-11-30T06:43:59.2402215Z (pass) treats a zero previous style as success when the bits land [0.03ms]
+2026-11-30T06:43:59.2403326Z (pass) throws when the frame style bits do not land [0.09ms]
+2026-11-30T06:43:59.2403742Z (pass) throws when refreshing the frame fails [0.04ms]
+2026-11-30T06:43:59.2425144Z (pass) binds the user32 symbols behind the frame api [2.08ms]
+2026-11-30T06:43:59.2425462Z 
+2026-11-30T06:43:59.2425909Z ##[endgroup]
+2026-11-30T06:43:59.2425993Z 
+2026-11-30T06:43:59.2426235Z ##[group]apps\desktop\src\windowsTaskbarIdentity.test.ts:
+2026-11-30T06:43:59.2497705Z (pass) names one AppUserModelID per channel [0.06ms]
+2026-11-30T06:43:59.2559491Z (pass) collects Electrobun's Start-menu shortcut and every taskbar pin, but not the Desktop shortcut [6.16ms]
+2026-11-30T06:43:59.2574092Z (pass) finds nothing for an unmanaged build or an unknown manifest schema [1.47ms]
+2026-11-30T06:43:59.2613143Z (pass) a corrupt manifest is reported without hiding the taskbar pins [3.90ms]
+2026-11-30T06:43:59.2634067Z (pass) stamps only existing shortcuts to this launcher that carry another ID [2.08ms]
+2026-11-30T06:43:59.2659716Z (pass) sets the process AppUserModelID [2.55ms]
+2026-11-30T06:44:00.4550806Z (pass) stamps a real shortcut that targets the launcher [1188.99ms]
+2026-11-30T06:44:00.4551084Z 
+2026-11-30T06:44:00.4551368Z ##[endgroup]
+2026-11-30T06:44:00.4551459Z 
+2026-11-30T06:44:00.4553562Z ##[group]apps\desktop\src\windowsWindowIcon.test.ts:
+2026-11-30T06:44:00.4585826Z (pass) sets a small and a big icon sized for the window [0.16ms]
+2026-11-30T06:44:00.4586462Z (pass) throws before setting anything when the icon cannot be loaded [0.08ms]
+2026-11-30T06:44:00.4632187Z (pass) sets the icon on a real window [4.50ms]
+2026-11-30T06:44:00.4632491Z 
+2026-11-30T06:44:00.4632754Z ##[endgroup]
+2026-11-30T06:44:00.4632860Z 
+2026-11-30T06:44:00.4632925Z  28 pass
+2026-11-30T06:44:00.4633063Z  0 fail
+2026-11-30T06:44:00.4633199Z  87 expect() calls
+2026-11-30T06:44:00.4633391Z Ran 28 tests across 4 files. [1248.00ms]
+2026-11-30T06:44:00.5608151Z ##[group]Run bun run build:binary
+2026-11-30T06:44:00.5608432Z [36;1mbun run build:binary[0m
+2026-11-30T06:44:00.5663481Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-11-30T06:44:00.5663748Z env:
+2026-11-30T06:44:00.5663888Z   CI: true
+2026-11-30T06:44:00.5664042Z   NODE_ENV: test
+2026-11-30T06:44:00.5664197Z   DO_NOT_TRACK: 1
+2026-11-30T06:44:00.5664355Z   TURBO_TELEMETRY_DISABLED: 1
+2026-11-30T06:44:00.5664532Z ##[endgroup]
+2026-11-30T06:44:00.7912959Z $ bun run build:web && bun apps/cli/scripts/build-binary.ts
+2026-11-30T06:44:00.7978924Z $ turbo run build --filter=@thinkrail/web
+2026-11-30T06:44:00.9024999Z 
+2026-11-30T06:44:00.9026258Z    • Packages in scope: @thinkrail/web
+2026-11-30T06:44:00.9029142Z    • Running build in 1 package
+2026-11-30T06:44:00.9030075Z    • Remote caching disabled
+2026-11-30T06:44:00.9030669Z 
+2026-11-30T06:44:54.7744303Z ##[group]@thinkrail/web:build
+2026-11-30T06:44:54.7744774Z cache miss, executing b4d57d22e6cb702d
+2026-11-30T06:44:54.7745494Z $ bun run typography:check && bun run colors:check && bun run spacing:check && bun run provider-glyphs:check && tsc --noEmit && vite build
+2026-11-30T06:44:54.7746386Z $ bun scripts/generate-typography.ts --check && bun test src/styles/typographyUsage.test.ts
+2026-11-30T06:44:54.7746954Z typography: generated output is up to date (v3.3.0)
+2026-11-30T06:44:54.7747322Z bun test v1.4.5 (a7733435c)
+2026-11-30T06:44:54.7747524Z 
+2026-11-30T06:44:54.7748088Z ##[group]src\styles\typographyUsage.test.ts:
+2026-11-30T06:44:54.7748622Z (pass) component usage > has no arbitrary font-size or leading values [38.67ms]
+2026-11-30T06:44:54.7749207Z (pass) component usage > has no direct font-family declarations [32.67ms]
+2026-11-30T06:44:54.7749971Z (pass) component usage > has no retired typography utilities [42.27ms]
+2026-11-30T06:44:54.7750656Z (pass) component usage > has no composed typography (weight/tracking/transform next to a size) [39.35ms]
+2026-11-30T06:44:54.7751401Z (pass) component usage > names only classes the generator actually emits [57.37ms]
+2026-11-30T06:44:54.7752033Z (pass) component usage > emits no semantic style without a legitimate consumer [42.42ms]
+2026-11-30T06:44:54.7752812Z (pass) component usage > overrides typography tokens only from the fonts module and the font picker's rows [41.89ms]
+2026-11-30T06:44:54.7753535Z (pass) component usage > gives every <pre> and <code> element its own typography class [40.24ms]
+2026-11-30T06:44:54.7754016Z (pass) markdown prose systems > gives each markdown surface exactly one generated prose system [0.09ms]
+2026-11-30T06:44:54.7754484Z (pass) markdown prose systems > leaves no per-surface prose typography selectors [0.16ms]
+2026-11-30T06:44:54.7754915Z (pass) markdown prose systems > defines the chat hierarchy only in the JSON [0.17ms]
+2026-11-30T06:44:54.7755371Z (pass) markdown prose systems > gives the document surface headings larger than its body text [0.20ms]
+2026-11-30T06:44:54.7755905Z 
+2026-11-30T06:44:54.7756113Z ##[endgroup]
+2026-11-30T06:44:54.7756204Z 
+2026-11-30T06:44:54.7756271Z  12 pass
+2026-11-30T06:44:54.7756406Z  0 fail
+2026-11-30T06:44:54.7756541Z  41 expect() calls
+2026-11-30T06:44:54.7756704Z Ran 12 tests across 1 file. [360.00ms]
+2026-11-30T06:44:54.7757021Z $ bun scripts/generate-colors.ts --check && bun test src/styles/colorUsage.test.ts
+2026-11-30T06:44:54.7757367Z colors: generated output is up to date (v1.3.0)
+2026-11-30T06:44:54.7757582Z bun test v1.4.5 (a7733435c)
+2026-11-30T06:44:54.7757695Z 
+2026-11-30T06:44:54.7757882Z ##[group]src\styles\colorUsage.test.ts:
+2026-11-30T06:44:54.7758200Z (pass) the published token set > points every utility at a variable that exists [0.16ms]
+2026-11-30T06:44:54.7758590Z (pass) the published token set > declares nothing it does not use [1.36ms]
+2026-11-30T06:44:54.7758960Z (pass) the published token set > gives every generated role a consumer [55.95ms]
+2026-11-30T06:44:54.7761505Z (pass) the published token set > is regenerated from `colors.json` — the committed output is not stale [2.51ms]
+2026-11-30T06:44:54.7762169Z (pass) the published token set > overrides a `darkAlpha` role only under a dark appearance [0.19ms]
+2026-11-30T06:44:54.7762703Z (pass) the published token set > rejects a `darkAlpha` that is not a scale step or sits beside a fallback [1.37ms]
+2026-11-30T06:44:54.7763141Z (pass) colour at a call site > never names a palette entry [0.32ms]
+2026-11-30T06:44:54.7763528Z (pass) colour at a call site > names a published token, or nothing that is a colour at all [0.45ms]
+2026-11-30T06:44:54.7763981Z (pass) colour at a call site > never reaches a palette entry through an arbitrary value [54.87ms]
+2026-11-30T06:44:54.7764401Z (pass) colour at a call site > never tints with an opacity modifier [0.27ms]
+2026-11-30T06:44:54.7764725Z (pass) raw colour values > appear in no component [57.00ms]
+2026-11-30T06:44:54.7765040Z (pass) raw colour values > appear in no hand-written stylesheet [0.74ms]
+2026-11-30T06:44:54.7765373Z (pass) variables read from JavaScript > all exist [38.56ms]
+2026-11-30T06:44:54.7765739Z (pass) variables read from JavaScript > name the semantic layer, not the palette [41.26ms]
+2026-11-30T06:44:54.7765994Z 
+2026-11-30T06:44:54.7766183Z ##[endgroup]
+2026-11-30T06:44:54.7766272Z 
+2026-11-30T06:44:54.7766327Z  14 pass
+2026-11-30T06:44:54.7766459Z  0 fail
+2026-11-30T06:44:54.7766603Z  19 expect() calls
+2026-11-30T06:44:54.7766763Z Ran 14 tests across 1 file. [352.00ms]
+2026-11-30T06:44:54.7767079Z $ bun scripts/generate-spacing.ts --check && bun test src/styles/spacingUsage.test.ts
+2026-11-30T06:44:54.7767429Z spacing: generated output is up to date (v1.1.0)
+2026-11-30T06:44:54.7767648Z bun test v1.4.5 (a7733435c)
+2026-11-30T06:44:54.7767760Z 
+2026-11-30T06:44:54.7767945Z ##[group]src\styles\spacingUsage.test.ts:
+2026-11-30T06:44:54.7768544Z (pass) radius at a call site > never spells a radius as an arbitrary value [91.37ms]
+2026-11-30T06:44:54.7768949Z (pass) radius at a call site > uses only radius steps the token file declares [83.77ms]
+2026-11-30T06:44:54.7769402Z (pass) radius at a call site > replaces Tailwind's default radius scale with the token family [0.16ms]
+2026-11-30T06:44:54.7769886Z (pass) radius at a call site > keeps exactly the xs/sm/md/lg primitive family capped at 8px [0.31ms]
+2026-11-30T06:44:54.7770364Z (pass) radius at a call site > declares no radius step nothing consumes [76.54ms]
+2026-11-30T06:44:54.7770754Z (pass) spacing at a call site > keeps bare suffix keywords prefix-specific [0.11ms]
+2026-11-30T06:44:54.7771242Z (pass) spacing at a call site > names every layout role with two or more kebab words, the shape cn merges as spacing [0.28ms]
+2026-11-30T06:44:54.7771772Z (pass) spacing at a call site > accepts only declared rhythm roles that alias a canonical step [0.04ms]
+2026-11-30T06:44:54.7772268Z (pass) spacing at a call site > names a canonical spacing step or a prefix-appropriate keyword [121.55ms]
+2026-11-30T06:44:54.7772897Z (pass) spacing at a call site > never spells a spacing length as a raw pixel value [113.56ms]
+2026-11-30T06:44:54.7773542Z (pass) spacing at a call site > never re-spells a step through a --space arbitrary value [110.20ms]
+2026-11-30T06:44:54.7774835Z (pass) spacing at a call site > limits arbitrary spacing utilities to documented geometry constraints [114.10ms]
+2026-11-30T06:44:54.7776185Z (pass) spacing at a call site > keeps reserved primitives canonical and unspent by rhythm call sites [118.13ms]
+2026-11-30T06:44:54.7777057Z (pass) container-width presets are not spacing > never lets the spacing gate police a width/sizing utility [0.11ms]
+2026-11-30T06:44:54.7778014Z (pass) container-width presets are not spacing > keeps Tailwind container presets as named width utilities [86.91ms]
+2026-11-30T06:44:54.7778955Z (pass) spacing in handwritten CSS > recognizes multiline declarations and validates their complete values [0.30ms]
+2026-11-30T06:44:54.7780929Z (pass) spacing in handwritten CSS > uses canonical spacing tokens in CSS and CSS string literals [46.30ms]
+2026-11-30T06:44:54.7781524Z 
+2026-11-30T06:44:54.7781827Z ##[endgroup]
+2026-11-30T06:44:54.7781962Z 
+2026-11-30T06:44:54.7782037Z  17 pass
+2026-11-30T06:44:54.7782229Z  0 fail
+2026-11-30T06:44:54.7782420Z  35 expect() calls
+2026-11-30T06:44:54.7782665Z Ran 17 tests across 1 file. [988.00ms]
+2026-11-30T06:44:54.7783020Z $ bun scripts/generate-provider-glyphs.ts --check
+2026-11-30T06:44:54.7783440Z provider-glyphs: generated output is up to date (v1)
+2026-11-30T06:44:54.7784528Z [33m(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+2026-11-30T06:44:54.7785565Z   - import "./diffsStub" without a file extension (vite.config.ts:6:27). Add the file extension
+2026-11-30T06:44:54.7786369Z   - import "./sourceMapUpload" without a file extension (vite.config.ts:7:58). Add the file extension
+2026-11-30T06:44:54.7787107Z   - import "./posthogCli" without a file extension (sourceMapUpload.ts:4:31). Add the file extension
+2026-11-30T06:44:54.7787881Z Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.[39m
+2026-11-30T06:44:54.7788748Z [36mvite v8.3.5 [32mbuilding client environment for production...[36m[39m
+2026-11-30T06:44:54.7789152Z transforming...
+2026-11-30T06:44:54.7789411Z Found 2 warnings while optimizing generated CSS:
+2026-11-30T06:44:54.7789655Z 
+2026-11-30T06:44:54.7789744Z Issue #1:
+2026-11-30T06:44:54.7790528Z [2m│   }[22m
+2026-11-30T06:44:54.7790870Z [2m│   .font-\[var\(--font-\*\)\] {[22m
+2026-11-30T06:44:54.7791206Z [2m│[22m     --tw-font-weight: var(--font-*);
+2026-11-30T06:44:54.7791604Z [2m┆[22m                                  [33m[2m^--[22m Unexpected token Delim('*')[39m
+2026-11-30T06:44:54.7791907Z [2m┆[22m
+2026-11-30T06:44:54.7792103Z [2m│     font-weight: var(--font-*);[22m
+2026-11-30T06:44:54.7792336Z [2m│   }[22m
+2026-11-30T06:44:54.7792438Z 
+2026-11-30T06:44:54.7792504Z Issue #2:
+2026-11-30T06:44:54.7792693Z [2m│   .font-\[var\(--font-\*\)\] {[22m
+2026-11-30T06:44:54.7792998Z [2m│     --tw-font-weight: var(--font-*);[22m
+2026-11-30T06:44:54.7793280Z [2m│[22m     font-weight: var(--font-*);
+2026-11-30T06:44:54.7793606Z [2m┆[22m                             [33m[2m^--[22m Unexpected token Delim('*')[39m
+2026-11-30T06:44:54.7793882Z [2m┆[22m
+2026-11-30T06:44:54.7794038Z [2m│   }[22m
+2026-11-30T06:44:54.7794213Z [2m│   .font-medium {[22m
+2026-11-30T06:44:54.7794332Z 
+2026-11-30T06:44:54.7794438Z ✓ 4658 modules transformed.
+2026-11-30T06:44:54.7794616Z rendering chunks...
+2026-11-30T06:44:54.7794771Z computing gzip size...
+2026-11-30T06:44:54.7795025Z dist/assets/_diffs-stub-C3ZHLVQC.js                                   0.30 kB
+2026-11-30T06:44:54.7795403Z dist/assets/pcmWorklet-BF9juvWF.js                                    0.89 kB
+2026-11-30T06:44:54.7795818Z dist/index.html                                                       3.41 kB │ gzip:   1.00 kB
+2026-11-30T06:44:54.7796410Z dist/assets/geist-cyrillic-ext-wght-normal-DjL33-gN.woff2             7.42 kB
+2026-11-30T06:44:54.7796841Z dist/assets/jetbrains-mono-vietnamese-wght-normal-Bt-aOZkq.woff2      7.50 kB
+2026-11-30T06:44:54.7797254Z dist/assets/geist-cyrillic-ext-wght-italic-BYAq_K0C.woff2             7.80 kB
+2026-11-30T06:44:54.7797660Z dist/assets/geist-vietnamese-wght-normal-6IgcOCM7.woff2               8.00 kB
+2026-11-30T06:44:54.7798070Z dist/assets/jetbrains-mono-vietnamese-wght-italic-Dcombn6O.woff2      8.05 kB
+2026-11-30T06:44:54.7798463Z dist/assets/htmldiff.worker-B2rVfOwa.js                               8.09 kB
+2026-11-30T06:44:54.7798849Z dist/assets/geist-vietnamese-wght-italic-0fly6zkB.woff2               8.69 kB
+2026-11-30T06:44:54.7799271Z dist/assets/jetbrains-mono-greek-wght-normal-Bw9x6K1M.woff2           9.00 kB
+2026-11-30T06:44:54.7799687Z dist/assets/jetbrains-mono-greek-wght-italic-Dmq-fBVQ.woff2           9.54 kB
+2026-11-30T06:44:54.7800189Z dist/assets/orbitron-latin-wght-normal-Du7j2Vp2.woff2                11.80 kB
+2026-11-30T06:44:54.7800580Z dist/assets/shiki-Ci4cdHsM-ClEDdjyz.js                               11.88 kB
+2026-11-30T06:44:54.7800967Z dist/assets/jetbrains-mono-cyrillic-wght-normal-D73BlboJ.woff2       12.10 kB
+2026-11-30T06:44:54.7801378Z dist/assets/jetbrains-mono-cyrillic-wght-italic-CfQkWpeR.woff2       13.35 kB
+2026-11-30T06:44:54.7801786Z dist/assets/geist-cyrillic-wght-normal-BEAKL7Jp.woff2                15.08 kB
+2026-11-30T06:44:54.7802180Z dist/assets/jetbrains-mono-latin-ext-wght-normal-DBQx-q_a.woff2      15.19 kB
+2026-11-30T06:44:54.7802569Z dist/assets/geist-cyrillic-wght-italic-Da0gXVk3.woff2                15.96 kB
+2026-11-30T06:44:54.7802955Z dist/assets/geist-latin-ext-wght-normal-DC-KSUi6.woff2               16.51 kB
+2026-11-30T06:44:54.7803348Z dist/assets/jetbrains-mono-latin-ext-wght-italic-BrDczivE.woff2      16.52 kB
+2026-11-30T06:44:54.7803742Z dist/assets/geist-latin-ext-wght-italic-XgKbg5n7.woff2               17.89 kB
+2026-11-30T06:44:54.7804125Z dist/assets/geist-latin-wght-normal-BgDaEnEv.woff2                   29.40 kB
+2026-11-30T06:44:54.7804499Z dist/assets/geist-latin-wght-italic-dTnRTFFJ.woff2                   31.00 kB
+2026-11-30T06:44:54.7804893Z dist/assets/jetbrains-mono-latin-wght-normal-B9CIFXIH.woff2          40.40 kB
+2026-11-30T06:44:54.7805280Z dist/assets/stream-tokenizer-DK9xp5M5-M8mN6T8F.js                    41.87 kB
+2026-11-30T06:44:54.7805667Z dist/assets/jetbrains-mono-latin-wght-italic-B2M6KQje.woff2          42.96 kB
+2026-11-30T06:44:54.7806038Z dist/assets/worker-DTe79p4J.js                                       46.31 kB
+2026-11-30T06:44:54.7806384Z dist/assets/codicon-DF1abBS2.ttf                                    153.22 kB
+2026-11-30T06:44:54.7806829Z dist/assets/zh-TW-aQ80u2v-.json                                     195.47 kB │ gzip:  50.51 kB
+2026-11-30T06:44:54.7818325Z dist/assets/zh-CN-Ux6tMUCK.json                                     207.31 kB │ gzip:  55.46 kB
+2026-11-30T06:44:54.7819179Z dist/assets/pl-C-hFZlZ6.json                                        218.16 kB │ gzip:  52.70 kB
+2026-11-30T06:44:54.7819858Z dist/assets/es-CtxEoem9.json                                        223.94 kB │ gzip:  52.75 kB
+2026-11-30T06:44:54.7820324Z dist/assets/ko-CEzRLZTD.json                                        231.87 kB │ gzip:  55.07 kB
+2026-11-30T06:44:54.7820768Z dist/assets/ja-CTO-HYU-.json                                        237.44 kB │ gzip:  53.69 kB
+2026-11-30T06:44:54.7821147Z dist/assets/editor.worker-CX7Cj20z.js                               303.84 kB
+2026-11-30T06:44:54.7821528Z dist/assets/highlighter.worker-DhBa0Ls3.js                          481.10 kB
+2026-11-30T06:44:54.7821910Z dist/assets/highlights-CpZm9DAR-BQtVy5s0.js                         481.61 kB
+2026-11-30T06:44:54.7822349Z dist/assets/ru-DwYiwddG.json                                        596.47 kB │ gzip: 116.62 kB
+2026-11-30T06:44:54.7822917Z dist/assets/pdf.worker.min-CjEcRF4W.mjs                           1,264.34 kB
+2026-11-30T06:44:54.7823414Z dist/assets/TerminalInstance-BrP-ENHg.css                             3.93 kB │ gzip:   1.01 kB
+2026-11-30T06:44:54.7823902Z dist/assets/ProcessMap-CeJeskZg.css                                  11.14 kB │ gzip:   2.03 kB
+2026-11-30T06:44:54.7824359Z dist/assets/index-Cxzfv_3g.css                                      146.73 kB │ gzip:  29.67 kB
+2026-11-30T06:44:54.7824812Z dist/assets/MonacoEditor-C88YZe5k.css                               150.91 kB │ gzip:  21.95 kB
+2026-11-30T06:44:54.7825277Z dist/assets/pcmWorklet-CHA9yyBn.js                                    0.06 kB │ gzip:   0.08 kB
+2026-11-30T06:44:54.7825712Z dist/assets/array-BifhSqXX.js                                         0.10 kB │ gzip:   0.11 kB
+2026-11-30T06:44:54.7826156Z dist/assets/pie-XZMESJXO-KHXEq-Yx.js                                  0.10 kB │ gzip:   0.12 kB
+2026-11-30T06:44:54.7826611Z dist/assets/info-OHQRW6UA-DWlkKvmi.js                                 0.10 kB │ gzip:   0.12 kB
+2026-11-30T06:44:54.7827168Z dist/assets/radar-ABXABTNO-BkAUJ_Zd.js                                0.10 kB │ gzip:   0.12 kB
+2026-11-30T06:44:54.7827651Z dist/assets/packet-JDAUHWVQ-iW8w3JF5.js                               0.11 kB │ gzip:   0.12 kB
+2026-11-30T06:44:54.7828120Z dist/assets/cynefin-EF2NZ3EQ-1rI2T0cc.js                              0.11 kB │ gzip:   0.12 kB
+2026-11-30T06:44:54.7828915Z dist/assets/treemap-SAJKECNS-Dxl8yCLE.js                              0.11 kB │ gzip:   0.12 kB
+2026-11-30T06:44:54.7829434Z dist/assets/wardley-7MLQ67FV-CZtI22aa.js                              0.11 kB │ gzip:   0.12 kB
+2026-11-30T06:44:54.7829921Z dist/assets/gitGraph-VSP46ZUC-B59HXvj1.js                             0.11 kB │ gzip:   0.12 kB
+2026-11-30T06:44:54.7830400Z dist/assets/railroad-I3PHUGI6-BdnWRdGt.js                             0.11 kB │ gzip:   0.12 kB
+2026-11-30T06:44:54.7830867Z dist/assets/treeView-D4JQ5SDB-6-eTVUuH.js                             0.11 kB │ gzip:   0.12 kB
+2026-11-30T06:44:54.7831341Z dist/assets/channel-jARt2aJD.js                                       0.11 kB │ gzip:   0.12 kB
+2026-11-30T06:44:54.7831816Z dist/assets/railroad-peg-JR7BVNR7-CBKGDi75.js                         0.11 kB │ gzip:   0.12 kB
+2026-11-30T06:44:54.7832479Z dist/assets/architecture-WOLXFQ4H-BUERx_-B.js                         0.11 kB │ gzip:   0.12 kB
+2026-11-30T06:44:54.7833001Z dist/assets/railroad-abnf-LNEFI6M7-C8K36-8b.js                        0.11 kB │ gzip:   0.12 kB
+2026-11-30T06:44:54.7833502Z dist/assets/railroad-ebnf-DWYD2UWJ-BlS25T3f.js                        0.11 kB │ gzip:   0.12 kB
+2026-11-30T06:44:54.7833995Z dist/assets/eventmodeling-K75KTNOO-CTQdA_1v.js                        0.11 kB │ gzip:   0.13 kB
+2026-11-30T06:44:54.7834445Z dist/assets/init-C-OQMol4.js                                          0.14 kB │ gzip:   0.12 kB
+2026-11-30T06:44:54.7834907Z dist/assets/chunk-Y2CYZVJY-DsF7k-Jl.js                                0.15 kB │ gzip:   0.14 kB
+2026-11-30T06:44:54.7835377Z dist/assets/chunk-2Q5K7J3B-C1jixKkw.js                                0.19 kB │ gzip:   0.16 kB
+2026-11-30T06:44:54.7835831Z dist/assets/chunk-JWPE2WC7-DVXcaiue.js                                0.22 kB │ gzip:   0.17 kB
+2026-11-30T06:44:54.7836280Z dist/assets/chunk-XXDRQBXY-CLzuQb0i.js                                0.28 kB │ gzip:   0.24 kB
+2026-11-30T06:44:54.7836732Z dist/assets/_diffs-stub-BYUXHI9B.js                                   0.30 kB │ gzip:   0.22 kB
+2026-11-30T06:44:54.7837160Z dist/assets/ccount-DoVE7z9v.js                                        0.32 kB │ gzip:   0.24 kB
+2026-11-30T06:44:54.7837614Z dist/assets/InteractiveDiff-BKa-hqrM.js                               0.34 kB │ gzip:   0.25 kB
+2026-11-30T06:44:54.7838071Z dist/assets/chunk-5VM5RSS4-ZNzvKenW.js                                0.36 kB │ gzip:   0.27 kB
+2026-11-30T06:44:54.7838526Z dist/assets/InteractiveView-DDagYqWK.js                               0.44 kB │ gzip:   0.31 kB
+2026-11-30T06:44:54.7839129Z dist/assets/folder-chains-DT2a9CLM.js                                 0.45 kB │ gzip:   0.28 kB
+2026-11-30T06:44:54.7839593Z dist/assets/html-void-elements-D_kh1H0m.js                            0.45 kB │ gzip:   0.28 kB
+2026-11-30T06:44:54.7840033Z dist/assets/View-CoN-uHtH.js                                          0.54 kB │ gzip:   0.38 kB
+2026-11-30T06:44:54.7840477Z dist/assets/flowDiagram-IUGLLWBU-DtS3Pyhr.js                          0.56 kB │ gzip:   0.31 kB
+2026-11-30T06:44:54.7840950Z dist/assets/chunk-VQ5W62QI-Dl8X6MZt.js                                0.56 kB │ gzip:   0.39 kB
+2026-11-30T06:44:54.7841401Z dist/assets/chunk-J5ZVWO5B-oDCd-gWO.js                                0.63 kB │ gzip:   0.43 kB
+2026-11-30T06:44:54.7841863Z dist/assets/infoDiagram-MVDRKAX5-wpJPzoSQ.js                          0.65 kB │ gzip:   0.41 kB
+2026-11-30T06:44:54.7842333Z dist/assets/toggle-segment-DOu7hHto.js                                0.75 kB │ gzip:   0.47 kB
+2026-11-30T06:44:54.7843375Z dist/assets/textarea-BEo8a4nb.js                                      0.77 kB │ gzip:   0.45 kB
+2026-11-30T06:44:54.7843866Z dist/assets/useSvgTheme-BbiPxUVj.js                                   0.82 kB │ gzip:   0.50 kB
+2026-11-30T06:44:54.7844375Z dist/assets/swimlanesDiagram-AYQRV4AK-Ct6GBRPU.js                     0.83 kB │ gzip:   0.48 kB
+2026-11-30T06:44:54.7844843Z dist/assets/host-B9Ypierq.js                                          0.84 kB │ gzip:   0.34 kB
+2026-11-30T06:44:54.7845297Z dist/assets/sizeCapture-INFHLROL-3uHXrFqA.js                          0.87 kB │ gzip:   0.51 kB
+2026-11-30T06:44:54.7845772Z dist/assets/chunk-DUW6YSOI-Dgx8z5s3.js                                0.89 kB │ gzip:   0.46 kB
+2026-11-30T06:44:54.7846223Z dist/assets/useElementSize-C_eBjQft.js                                0.93 kB │ gzip:   0.53 kB
+2026-11-30T06:44:54.7846658Z dist/assets/line-awX-O7OS.js                                          0.94 kB │ gzip:   0.47 kB
+2026-11-30T06:44:54.7847101Z dist/assets/imageState-DdnEF5YP.js                                    0.95 kB │ gzip:   0.56 kB
+2026-11-30T06:44:54.7847537Z dist/assets/Diff-BSkD08-I.js                                          1.01 kB │ gzip:   0.52 kB
+2026-11-30T06:44:54.7847945Z dist/assets/value-CHmTzbgv.js                                         1.03 kB │ gzip:   0.55 kB
+2026-11-30T06:44:54.7848381Z dist/assets/fonts-BsVyqapT.js                                         1.03 kB │ gzip:   0.53 kB
+2026-11-30T06:44:54.7849120Z dist/assets/readingSurface-DvKh9pVL.js                                1.08 kB │ gzip:   0.68 kB
+2026-11-30T06:44:54.7849603Z dist/assets/rolldown-runtime-COiEfhsA.js                              1.11 kB │ gzip:   0.62 kB
+2026-11-30T06:44:54.7850061Z dist/assets/ordinal-BDEzSJ7C.js                                       1.17 kB │ gzip:   0.56 kB
+2026-11-30T06:44:54.7850485Z dist/assets/local-keys-Dk_iWnIR.js                                    1.31 kB │ gzip:   0.78 kB
+2026-11-30T06:44:54.7850937Z dist/assets/chunk-ZAUX2LTX-DW84EgM2.js                                1.41 kB │ gzip:   0.78 kB
+2026-11-30T06:44:54.7851396Z dist/assets/skeleton-DOZjdZHz.js                                      1.41 kB │ gzip:   0.75 kB
+2026-11-30T06:44:54.7851813Z dist/assets/theme-DUcW7imC.js                                         1.45 kB │ gzip:   0.78 kB
+2026-11-30T06:44:54.7852270Z dist/assets/useScrollViewState-HbRmFt0p.js                            1.46 kB │ gzip:   0.71 kB
+2026-11-30T06:44:54.7852731Z dist/assets/BinaryDiff-D27FBx7U.js                                    1.50 kB │ gzip:   0.79 kB
+2026-11-30T06:44:54.7853178Z dist/assets/preload-helper-BLdHbfdN.js                                1.51 kB │ gzip:   0.79 kB
+2026-11-30T06:44:54.7853605Z dist/assets/View-BOBS_3lj.js                                          1.53 kB │ gzip:   0.86 kB
+2026-11-30T06:44:54.7854031Z dist/assets/svgDocument-BycSTzWH.js                                   1.63 kB │ gzip:   0.90 kB
+2026-11-30T06:44:54.7854642Z dist/assets/railroadDiagram-Y72NRBL7-DKELm5ro.js                      1.65 kB │ gzip:   0.76 kB
+2026-11-30T06:44:54.7855120Z dist/assets/changeBlocks-CPsEYV1D.js                                  1.68 kB │ gzip:   0.84 kB
+2026-11-30T06:44:54.7855586Z dist/assets/abnfDiagram-WEYOIA3C-DMOkmO9v.js                          1.84 kB │ gzip:   0.89 kB
+2026-11-30T06:44:54.7856062Z dist/assets/chunk-UHW7PFBP-CBim3zc7.js                                1.95 kB │ gzip:   0.95 kB
+2026-11-30T06:44:54.7856519Z dist/assets/chunk-55XCU76K-BpEIMAv_.js                                1.99 kB │ gzip:   0.91 kB
+2026-11-30T06:44:54.7856979Z dist/assets/ViewportSwitch-DxkX8p4u.js                                2.00 kB │ gzip:   1.01 kB
+2026-11-30T06:44:54.7857448Z dist/assets/pegDiagram-ECIUJNBX-BSZd-sUo.js                           2.01 kB │ gzip:   0.94 kB
+2026-11-30T06:44:54.7857929Z dist/assets/ebnfDiagram-V4P3TTPT-C8SKgj_G.js                          2.05 kB │ gzip:   0.88 kB
+2026-11-30T06:44:54.7858384Z dist/assets/CursorProxy-Ckuq8sli.js                                   2.12 kB │ gzip:   1.17 kB
+2026-11-30T06:44:54.7858923Z dist/assets/PlanRailPane-JEtTZ8Kr.js                                  2.15 kB │ gzip:   1.14 kB
+2026-11-30T06:44:54.7859373Z dist/assets/dist-CumnGVmJ.js                                          2.17 kB │ gzip:   0.97 kB
+2026-11-30T06:44:54.7859819Z dist/assets/stream-tokenizer-CK3JSGMb.js                              2.20 kB │ gzip:   0.99 kB
+2026-11-30T06:44:54.7860276Z dist/assets/BinaryView-BcoDKuWS.js                                    2.23 kB │ gzip:   1.17 kB
+2026-11-30T06:44:54.7860705Z dist/assets/path-fybaL0A-.js                                          2.27 kB │ gzip:   0.98 kB
+2026-11-30T06:44:54.7861122Z dist/assets/LfsCard-ybDlbikh.js                                       2.40 kB │ gzip:   1.30 kB
+2026-11-30T06:44:54.7861545Z dist/assets/useNow-ZTj7tTVx.js                                        2.41 kB │ gzip:   1.29 kB
+2026-11-30T06:44:54.7861971Z dist/assets/keyboard-BRtjaYPy.js                                      2.52 kB │ gzip:   1.23 kB
+2026-11-30T06:44:54.7862410Z dist/assets/View-D-5S-7qd.js                                          2.77 kB │ gzip:   1.55 kB
+2026-11-30T06:44:54.7862818Z dist/assets/Diff-iDvUsmqT.js                                          2.90 kB │ gzip:   1.55 kB
+2026-11-30T06:44:54.7863265Z dist/assets/StaleComposerNotice-BleeUZhK.js                           2.97 kB │ gzip:   1.51 kB
+2026-11-30T06:44:54.7863738Z dist/assets/continuations-fgjhM17S.js                                 2.98 kB │ gzip:   1.28 kB
+2026-11-30T06:44:54.7864167Z dist/assets/Diff-DniZFG7R.js                                          3.10 kB │ gzip:   1.51 kB
+2026-11-30T06:44:54.7864581Z dist/assets/View-DnRHpYTU.js                                          3.12 kB │ gzip:   1.44 kB
+2026-11-30T06:44:54.7864996Z dist/assets/Diff-CgRq4c_j.js                                          3.17 kB │ gzip:   1.66 kB
+2026-11-30T06:44:54.7865432Z dist/assets/csvModel-QZ9Ee8Wq.js                                      3.26 kB │ gzip:   1.39 kB
+2026-11-30T06:44:54.7865865Z dist/assets/arc-Y1ARJVZ4.js                                           3.47 kB │ gzip:   1.46 kB
+2026-11-30T06:44:54.7866296Z dist/assets/interactive-Di1WBKr2.js                                   3.57 kB │ gzip:   1.56 kB
+2026-11-30T06:44:54.7866746Z dist/assets/activityLook-DqPNvMsd.js                                  3.64 kB │ gzip:   1.11 kB
+2026-11-30T06:44:54.7867188Z dist/assets/planView-o4OMBHkQ.js                                      3.81 kB │ gzip:   1.54 kB
+2026-11-30T06:44:54.7867632Z dist/assets/toolInteraction-DLvX_Uf3.js                               3.83 kB │ gzip:   1.89 kB
+2026-11-30T06:44:54.7868072Z dist/assets/View-u6ZtiPCk.js                                          3.92 kB │ gzip:   2.01 kB
+2026-11-30T06:44:54.7868482Z dist/assets/View-C7ppeIH0.js                                          4.33 kB │ gzip:   2.16 kB
+2026-11-30T06:44:54.7869210Z dist/assets/diagram-I5XIIV2D-B9iA-hl7.js                              4.34 kB │ gzip:   1.89 kB
+2026-11-30T06:44:54.7870208Z dist/assets/linear-CrSOBZfn.js                                        4.57 kB │ gzip:   1.85 kB
+2026-11-30T06:44:54.7870658Z dist/assets/defaultLocale-BFoDCU3G.js                                 4.63 kB │ gzip:   2.12 kB
+2026-11-30T06:44:54.7871115Z dist/assets/ReviewComposer-C1aRICHb.js                                4.63 kB │ gzip:   2.26 kB
+2026-11-30T06:44:54.7871579Z dist/assets/jsonScanner-D8rgnBCa.js                                   4.77 kB │ gzip:   1.58 kB
+2026-11-30T06:44:54.7872008Z dist/assets/lib-D0_SQHZ7.js                                           4.93 kB │ gzip:   2.03 kB
+2026-11-30T06:44:54.7872436Z dist/assets/highlights-j-7HHIwd.js                                    5.32 kB │ gzip:   2.11 kB
+2026-11-30T06:44:54.7872899Z dist/assets/chunk-4EMNKR2T-BTw8ZCpS.js                                5.43 kB │ gzip:   2.49 kB
+2026-11-30T06:44:54.7873329Z dist/assets/Diff-DUaVid0m.js                                          5.57 kB │ gzip:   2.30 kB
+2026-11-30T06:44:54.7873826Z dist/assets/Diff-VeSX9lk9.js                                          5.64 kB │ gzip:   2.28 kB
+2026-11-30T06:44:54.7874245Z dist/assets/View-BoqoQQAU.js                                          5.76 kB │ gzip:   2.65 kB
+2026-11-30T06:44:54.7874676Z dist/assets/chunk-YZO67HFG-mifcsz17.js                                5.82 kB │ gzip:   2.68 kB
+2026-11-30T06:44:54.7875106Z dist/assets/View-BXm5tBJ3.js                                          5.91 kB │ gzip:   2.77 kB
+2026-11-30T06:44:54.7875537Z dist/assets/diagram-RJA3I4VV-D8S_-iFL.js                              6.07 kB │ gzip:   2.56 kB
+2026-11-30T06:44:54.7876007Z dist/assets/pieDiagram-GNMPY74T-BG_2QX9c.js                           6.22 kB │ gzip:   2.59 kB
+2026-11-30T06:44:54.7876470Z dist/assets/usePdfDocument-C25PApS9.js                                6.34 kB │ gzip:   3.08 kB
+2026-11-30T06:44:54.7876925Z dist/assets/htmlDocument-CCqnOrKA.js                                  6.45 kB │ gzip:   2.82 kB
+2026-11-30T06:44:54.7877397Z dist/assets/editorLanguages-CouALFJB.js                               6.67 kB │ gzip:   2.99 kB
+2026-11-30T06:44:54.7877857Z dist/assets/useHtmlViewport-Bye3V8Em.js                               7.17 kB │ gzip:   3.22 kB
+2026-11-30T06:44:54.7878296Z dist/assets/Diff-C2sXhYjb.js                                          7.41 kB │ gzip:   3.30 kB
+2026-11-30T06:44:54.7878729Z dist/assets/diagram-ODIL2UCW-DmzZVFw7.js                              8.12 kB │ gzip:   3.64 kB
+2026-11-30T06:44:54.7879159Z dist/assets/src-9FstgYF3.js                                           8.75 kB │ gzip:   3.64 kB
+2026-11-30T06:44:54.7879598Z dist/assets/RegionReviewSurface-Dc4VQovF.js                           9.01 kB │ gzip:   3.93 kB
+2026-11-30T06:44:54.7880064Z dist/assets/VisualDiff-CbIVamiL.js                                    9.52 kB │ gzip:   3.83 kB
+2026-11-30T06:44:54.7880522Z dist/assets/RenderedDiff-BB7OKqPM.js                                  9.66 kB │ gzip:   4.40 kB
+2026-11-30T06:44:54.7881007Z dist/assets/cynefinDiagram-WF24UDRP-D7IZo8Gv.js                       9.94 kB │ gzip:   3.51 kB
+2026-11-30T06:44:54.7881478Z dist/assets/chunk-ZCHMQSOR-DFHMoPMT.js                               10.39 kB │ gzip:   4.32 kB
+2026-11-30T06:44:54.7881948Z dist/assets/diagram-PFBEJUXE-CQJ7WnMV.js                             10.95 kB │ gzip:   4.26 kB
+2026-11-30T06:44:54.7882405Z dist/assets/shiki-BiofOUaX.js                                        11.20 kB │ gzip:   4.31 kB
+2026-11-30T06:44:54.7882820Z dist/assets/Diff-BEpAQn2V.js                                         11.71 kB │ gzip:   4.65 kB
+2026-11-30T06:44:54.7883238Z dist/assets/libesm-iPIf2j6b.js                                       12.35 kB │ gzip:   4.53 kB
+2026-11-30T06:44:54.7883680Z dist/assets/ReviewThreadCard-BhFMN-b0.js                             13.47 kB │ gzip:   5.29 kB
+2026-11-30T06:44:54.7884139Z dist/assets/notebookModel-DqVzeXV-.js                                14.67 kB │ gzip:   5.74 kB
+2026-11-30T06:44:54.7884598Z dist/assets/chunk-HNE4Q36P-CsYwT8Gl.js                               14.86 kB │ gzip:   4.20 kB
+2026-11-30T06:44:54.7885165Z dist/assets/singleFlight-Ck_FmT00.js                                 14.99 kB │ gzip:   5.53 kB
+2026-11-30T06:44:54.7885628Z dist/assets/chunk-2E7WHVMD-C3oN58XV.js                               15.63 kB │ gzip:   4.35 kB
+2026-11-30T06:44:54.7886084Z dist/assets/diagram-CBK3MWTC-DHNzmQd5.js                             15.78 kB │ gzip:   5.53 kB
+2026-11-30T06:44:54.7886850Z dist/assets/es2015-BEZ46KkK.js                                       16.21 kB │ gzip:   6.21 kB
+2026-11-30T06:44:54.7887314Z dist/assets/mermaid-parser.core-BrXnuEs7.js                          16.45 kB │ gzip:   3.92 kB
+2026-11-30T06:44:54.7887805Z dist/assets/ishikawaDiagram-HPEHV2GE-ByprrkMK.js                     17.30 kB │ gzip:   6.53 kB
+2026-11-30T06:44:54.7888297Z dist/assets/pierreVirtualizer-C9ttMZut.js                            17.48 kB │ gzip:   5.88 kB
+2026-11-30T06:44:54.7888763Z dist/assets/PierreDiff-Cgw7Efky.js                                   18.08 kB │ gzip:   7.22 kB
+2026-11-30T06:44:54.7889327Z dist/assets/space-separated-tokens-DuuxWv0z.js                       18.30 kB │ gzip:   6.21 kB
+2026-11-30T06:44:54.7889816Z dist/assets/useKeyedQuery-CG41D1Mp.js                                19.10 kB │ gzip:   6.43 kB
+2026-11-30T06:44:54.7890305Z dist/assets/kanban-definition-FNSA4HC5-WKsK9Mfi.js                   20.25 kB │ gzip:   7.14 kB
+2026-11-30T06:44:54.7890809Z dist/assets/sankeyDiagram-SY24JHO5-BkkPbSKf.js                       22.81 kB │ gzip:   8.27 kB
+2026-11-30T06:44:54.7891307Z dist/assets/journeyDiagram-BOSHW7O7-DxPhX45x.js                      23.18 kB │ gzip:   8.16 kB
+2026-11-30T06:44:54.7891812Z dist/assets/mindmap-definition-6OY57UG3-CKCAw1X7.js                  23.66 kB │ gzip:   8.05 kB
+2026-11-30T06:44:54.7892278Z dist/assets/graphlib-DS17s2tU.js                                     23.90 kB │ gzip:   8.31 kB
+2026-11-30T06:44:54.7892744Z dist/assets/wardleyDiagram-IVAIDKWA-CJ8dWBBN.js                      25.20 kB │ gzip:   6.54 kB
+2026-11-30T06:44:54.7893240Z dist/assets/dropdown-menu-DPF5SoFv.js                                25.51 kB │ gzip:   7.54 kB
+2026-11-30T06:44:54.7893684Z dist/assets/JsonTree-D9xovRDS.js                                     25.66 kB │ gzip:   8.78 kB
+2026-11-30T06:44:54.7894138Z dist/assets/MarkdownPreview-CrUM43Ot.js                              25.79 kB │ gzip:  10.65 kB
+2026-11-30T06:44:54.7894594Z dist/assets/ComparePanel-D_mpLNZB.js                                 26.49 kB │ gzip:   9.56 kB
+2026-11-30T06:44:54.7895020Z dist/assets/rough.esm-Dy-Kn_BL.js                                    27.10 kB │ gzip:   8.85 kB
+2026-11-30T06:44:54.7895450Z dist/assets/appendItems-CmkDCazq.js                                  28.28 kB │ gzip:  11.08 kB
+2026-11-30T06:44:54.7895923Z dist/assets/gitGraphDiagram-PDYL7XHY-CdR-uAwM.js                     29.04 kB │ gzip:   8.56 kB
+2026-11-30T06:44:54.7896432Z dist/assets/timeline-definition-JXYKGLGB-C36QDMF4.js                 30.49 kB │ gzip:  10.02 kB
+2026-11-30T06:44:54.7896934Z dist/assets/erDiagram-KYQIGQAA-BzIuOBTD.js                           30.68 kB │ gzip:  10.57 kB
+2026-11-30T06:44:54.7897404Z dist/assets/chunk-7S6XSTFO-LkwENOzO.js                               30.77 kB │ gzip:   8.53 kB
+2026-11-30T06:44:54.7897888Z dist/assets/requirementDiagram-EQYSW5RA-7ergatdq.js                  31.07 kB │ gzip:   9.82 kB
+2026-11-30T06:44:54.7898354Z dist/assets/dialog-BnnfwnPT.js                                       32.61 kB │ gzip:  10.40 kB
+2026-11-30T06:44:54.7898767Z dist/assets/utils-BMRNus3f.js                                        32.67 kB │ gzip:  10.42 kB
+2026-11-30T06:44:54.7899216Z dist/assets/quadrantDiagram-D57K4MC3-cV_68s2q.js                     33.54 kB │ gzip:   9.75 kB
+2026-11-30T06:44:54.7899685Z dist/assets/chunk-WQQL4CDK-B4tuztvy.js                               37.90 kB │ gzip:   8.22 kB
+2026-11-30T06:44:54.7900150Z dist/assets/vennDiagram-Q3Y3IDCW-Hz-EOp-q.js                         41.20 kB │ gzip:  15.13 kB
+2026-11-30T06:44:54.7900760Z dist/assets/stateDiagram-v2-A6IESKWZ-BuGs7Vj8.js                     41.57 kB │ gzip:  13.90 kB
+2026-11-30T06:44:54.7901272Z dist/assets/blockDiagram-RJAE7QA3-DbjG9K0r.js                        42.47 kB │ gzip:  13.87 kB
+2026-11-30T06:44:54.7901729Z dist/assets/ShareBar-s9zzWhXv.js                                     43.04 kB │ gzip:  16.55 kB
+2026-11-30T06:44:54.7902193Z dist/assets/xychartDiagram-4URNHDU4-CK4RVhL1.js                      44.51 kB │ gzip:  12.35 kB
+2026-11-30T06:44:54.7902677Z dist/assets/interactionState-1RjUiH2i.js                             45.71 kB │ gzip:  16.41 kB
+2026-11-30T06:44:54.7903134Z dist/assets/shallow-CFjk01-f.js                                      46.13 kB │ gzip:  11.98 kB
+2026-11-30T06:44:54.7903545Z dist/assets/src-C_gRsKqw.js                                          47.06 kB │ gzip:  15.89 kB
+2026-11-30T06:44:54.7903979Z dist/assets/dagre-NK4GIZVX-CDtTP-BH.js                               47.82 kB │ gzip:  17.10 kB
+2026-11-30T06:44:54.7904872Z dist/assets/ChangesReviewPane-DGThXaHR.js                            48.58 kB │ gzip:  17.72 kB
+2026-11-30T06:44:54.7905341Z dist/assets/PlanPane-DVE5Ligf.js                                     49.20 kB │ gzip:  15.82 kB
+2026-11-30T06:44:54.7905807Z dist/assets/classDiagram-v2-4MYWR3UA-DRpM7m2c.js                     49.73 kB │ gzip:  16.15 kB
+2026-11-30T06:44:54.7906296Z dist/assets/chunk-AQDTSKZB-CsSfWHHy.js                               51.25 kB │ gzip:  16.64 kB
+2026-11-30T06:44:54.7906991Z dist/assets/dist-DhpS2CpK.js                                         60.88 kB │ gzip:  19.70 kB
+2026-11-30T06:44:54.7907426Z dist/assets/chunk-NQOKRVIF-C7P4Klmr.js                               62.83 kB │ gzip:  20.38 kB
+2026-11-30T06:44:54.7908153Z dist/assets/c4Diagram-XDPPPE54-C2XRx6qa.js                           65.11 kB │ gzip:  18.62 kB
+2026-11-30T06:44:54.7908908Z dist/assets/PierreFile-ov0X42qW.js                                   66.35 kB │ gzip:  18.03 kB
+2026-11-30T06:44:54.7909718Z dist/assets/ganttDiagram-R7GPNTJY-E04yhmzF.js                        70.04 kB │ gzip:  23.04 kB
+2026-11-30T06:44:54.7910507Z dist/assets/diagram-TYUNFSNR-DoALIl_l.js                             80.47 kB │ gzip:  25.16 kB
+2026-11-30T06:44:54.7911305Z dist/assets/cose-bilkent-JH36ORCC-Bq8o9Ey1.js                        81.25 kB │ gzip:  21.53 kB
+2026-11-30T06:44:54.7912115Z dist/assets/mermaid.core-DU7PRP1J.js                                 84.86 kB │ gzip:  29.36 kB
+2026-11-30T06:44:54.7912939Z dist/assets/swimlanes-B3ENRKFQ-CjSKU_Yh.js                          106.42 kB │ gzip:  36.21 kB
+2026-11-30T06:44:54.7913786Z dist/assets/chunk-HAGFOTED-CdhybdtJ.js                              115.49 kB │ gzip:  29.25 kB
+2026-11-30T06:44:54.7914678Z dist/assets/sequenceDiagram-BLEHNHQU-Cpn37q5S.js                    117.71 kB │ gzip:  31.41 kB
+2026-11-30T06:44:54.7915633Z dist/assets/architectureDiagram-ZHVYKT53-CxH0-Xqx.js                148.90 kB │ gzip:  41.11 kB
+2026-11-30T06:44:54.7916543Z dist/assets/FileDiff-DwdpMYrS.js                                    149.88 kB │ gzip:  39.24 kB
+2026-11-30T06:44:54.7917322Z dist/assets/transport-BSvTY6QI.js                                   151.57 kB │ gzip:  44.22 kB
+2026-11-30T06:44:54.7918086Z dist/assets/plainRuns-CgJcy6-u.js                                   157.92 kB │ gzip:  39.71 kB
+2026-11-30T06:44:54.7918900Z dist/assets/markdownLinks-HiE421WR.js                               181.73 kB │ gzip:  57.72 kB
+2026-11-30T06:44:54.7919714Z dist/assets/ProcessMap-0v2jnFmj.js                                  186.19 kB │ gzip:  61.21 kB
+2026-11-30T06:44:54.7920571Z dist/assets/usecaseDiagram-WPOLBNNX-B-HprkLH.js                     187.93 kB │ gzip:  49.22 kB
+2026-11-30T06:44:54.7921475Z dist/assets/server.browser-ILKcV86G.js                              201.72 kB │ gzip:  61.59 kB
+2026-11-30T06:44:54.7922301Z dist/assets/Markdown-DxX8kcHb.js                                    210.37 kB │ gzip:  64.31 kB
+2026-11-30T06:44:54.7923098Z dist/assets/button-CUc_vAEP.js                                      226.26 kB │ gzip:  58.77 kB
+2026-11-30T06:44:54.7924080Z dist/assets/chunk-DSNLSHJZ-D9LxV3nr.js                              241.36 kB │ gzip:  40.32 kB
+2026-11-30T06:44:54.7924893Z dist/assets/katex-B_JcIwqj.js                                       258.80 kB │ gzip:  77.65 kB
+2026-11-30T06:44:54.7925685Z dist/assets/SessionsPanel-DwdIrwSf.js                               274.73 kB │ gzip:  82.08 kB
+2026-11-30T06:44:54.7926538Z dist/assets/TerminalInstance-8XrqQaz1.js                            376.15 kB │ gzip:  99.43 kB
+2026-11-30T06:44:54.7927594Z dist/assets/ChatView-vupmw2Y1.js                                    396.68 kB │ gzip: 129.75 kB
+2026-11-30T06:44:54.7928326Z dist/assets/pdf-BHx8b9rl.js                                         430.17 kB │ gzip: 129.28 kB
+2026-11-30T06:44:54.7929110Z dist/assets/SessionPanel-BhGM3nGl.js                                432.67 kB │ gzip: 132.96 kB
+2026-11-30T06:44:54.7929957Z dist/assets/cytoscape.esm-CCmQRb78.js                               434.41 kB │ gzip: 137.66 kB
+2026-11-30T06:44:54.7930928Z dist/assets/react-BD_FyM3N.js                                       446.28 kB │ gzip: 113.37 kB
+2026-11-30T06:44:54.7931730Z dist/assets/default-BYgU0kvZ.js                                     478.44 kB │ gzip: 201.62 kB
+2026-11-30T06:44:54.7932571Z dist/assets/chunk-NGNAAXSQ-Bw6tHVuc.js                              629.04 kB │ gzip: 127.32 kB
+2026-11-30T06:44:54.7933429Z dist/assets/elk-QONTBCTQ-UPSkV9h3.js                              1,462.87 kB │ gzip: 455.88 kB
+2026-11-30T06:44:54.7934280Z dist/assets/index-BO9_RAby.js                                     2,127.55 kB │ gzip: 691.29 kB
+2026-11-30T06:44:54.7935065Z dist/assets/MonacoEditor-DEHzOdFm.js                              3,314.05 kB │ gzip: 849.27 kB
+2026-11-30T06:44:54.7935509Z 
+2026-11-30T06:44:54.7935688Z [33m[plugin builtin:vite-reporter] 
+2026-11-30T06:44:54.7936137Z (!) Some chunks are larger than 500 kB after minification. Consider:
+2026-11-30T06:44:54.7936666Z - Using dynamic import() to code-split the application
+2026-11-30T06:44:54.7937557Z - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+2026-11-30T06:44:54.7938661Z - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
+2026-11-30T06:44:54.7939271Z [32m✓ built in 43.97s[39m
+2026-11-30T06:44:54.7939890Z [33m[33m[PLUGIN_TIMINGS] [0mJavaScript callbacks ran for 42.6s of this 44.0s build (97%).
+2026-11-30T06:44:54.7940890Z The slowest callbacks, timed inside each callback (the wait before a callback starts is excluded, the time it awaits is included):
+2026-11-30T06:44:54.7941776Z   - plugin @rolldown/plugin-babel transform (91%, 39.8s, 897 calls)
+2026-11-30T06:44:54.7942394Z   - plugin @tailwindcss/vite:generate:build transform (66%, 29.1s, 87 calls)
+2026-11-30T06:44:54.7943170Z These rows add up to more than the total. Callbacks can overlap, so the same time counts for more than one row.
+2026-11-30T06:44:54.7944456Z 4 callbacks are listed without a time. Their calls overlapped, so the time inside one call includes work from other calls. To find their cost, profile the build with `node --cpu-prof`:
+2026-11-30T06:44:54.7945452Z   - plugin vite:css transform (87 calls)
+2026-11-30T06:44:54.7945885Z   - plugin vite:worker-import-meta-url transform (3 calls)
+2026-11-30T06:44:54.7946323Z   - plugin vite:worker load (2 calls)
+2026-11-30T06:44:54.7946707Z   … and 1 more
+2026-11-30T06:44:54.7947394Z See https://rolldown.rs/reference/InputOptions.checks#bundlertimings for more details.
+2026-11-30T06:44:54.7948000Z [39m
+2026-11-30T06:44:54.7948461Z ##[endgroup]
+2026-11-30T06:44:54.7948628Z 
+2026-11-30T06:44:54.7948738Z  Tasks:    1 successful, 1 total
+2026-11-30T06:44:54.7949051Z Cached:    0 cached, 1 total
+2026-11-30T06:44:54.7949339Z   Time:    53.906s 
+2026-11-30T06:44:54.7949498Z 
+2026-11-30T06:45:03.7961725Z [8.278s]  bundle  7143 modules
+2026-11-30T06:45:05.9281457Z [2.132s] compile  D:\a\thinkrail\thinkrail\app\apps\cli\dist\thinkrail.exe
+2026-11-30T06:45:05.9558861Z 
+2026-11-30T06:45:05.9559643Z Built single-file binary: D:\a\thinkrail\thinkrail\app\apps\cli\dist\thinkrail.exe
+2026-11-30T06:45:06.0570268Z ##[group]Run bun run smoke:binary
+2026-11-30T06:45:06.0570567Z [36;1mbun run smoke:binary[0m
+2026-11-30T06:45:06.0627708Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-11-30T06:45:06.0628284Z env:
+2026-11-30T06:45:06.0628487Z   CI: true
+2026-11-30T06:45:06.0628626Z   NODE_ENV: test
+2026-11-30T06:45:06.0628765Z   DO_NOT_TRACK: 1
+2026-11-30T06:45:06.0628925Z   TURBO_TELEMETRY_DISABLED: 1
+2026-11-30T06:45:06.0629102Z ##[endgroup]
+2026-11-30T06:45:06.2991259Z $ bun packages/artifact-tests/smoke-binary.ts
+2026-11-30T06:45:09.2274984Z [2026-11-30T06:45:09.226Z] INFO: [log] logging initialized (thinkrail 0.0.0-dev, pid 5556, level info)
+2026-11-30T06:45:09.4102172Z [2026-11-30T06:45:09.409Z] INFO: [host] listening on port 24262
+2026-11-30T06:45:09.7652126Z [2026-11-30T06:45:09.764Z] INFO: [log] logging initialized (thinkrail 0.0.0-dev, pid 7880, level info)
+2026-11-30T06:45:09.9386052Z [2026-11-30T06:45:09.938Z] INFO: [host] listening on port 24312
+2026-11-30T06:45:11.3377387Z smoke OK: D:\a\thinkrail\thinkrail\app\apps\cli\dist\thinkrail.exe passed CLI-only and shared artifact probes.
+2026-11-30T06:45:11.4724938Z Post job cleanup.
+2026-11-30T06:45:11.6663787Z Post job cleanup.
+2026-11-30T06:45:11.8305807Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-11-30T06:45:11.8640440Z git version 2.56.1.windows.1
+2026-11-30T06:45:11.8700042Z Temporarily overriding HOME='D:\a\_temp\1f97d266-c798-4b52-91d3-9161727caa6c' before making global git config changes
+2026-11-30T06:45:11.8700804Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-30T06:45:11.8708525Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\thinkrail\thinkrail\app
+2026-11-30T06:45:11.9020243Z Removing SSH command configuration
+2026-11-30T06:45:11.9030291Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-11-30T06:45:11.9345216Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-11-30T06:45:12.4100501Z Removing HTTP extra header
+2026-11-30T06:45:12.4109923Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-30T06:45:12.4447369Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-11-30T06:45:12.9147697Z Removing includeIf entries pointing to credentials config files
+2026-11-30T06:45:12.9157402Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T06:45:12.9487938Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-11-30T06:45:13.4659061Z Post job cleanup.
+2026-11-30T06:45:13.6144393Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-11-30T06:45:13.6466712Z git version 2.56.1.windows.1
+2026-11-30T06:45:13.6527671Z Temporarily overriding HOME='D:\a\_temp\d9e82b15-49f8-464b-8cd9-8005aa0831c9' before making global git config changes
+2026-11-30T06:45:13.6528759Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-30T06:45:13.6536301Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\thinkrail\thinkrail\harness
+2026-11-30T06:45:13.6864640Z Removing SSH command configuration
+2026-11-30T06:45:13.6879237Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-11-30T06:45:13.7217976Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-11-30T06:45:14.2299311Z Removing HTTP extra header
+2026-11-30T06:45:14.2308077Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-30T06:45:14.2621041Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-11-30T06:45:14.7202603Z Removing includeIf entries pointing to credentials config files
+2026-11-30T06:45:14.7212336Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T06:45:14.7525192Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-11-30T06:45:15.2418649Z Cleaning up orphan processes

@@ -1,0 +1,65 @@
+{
+  "repository": "JetBrains/thinkrail",
+  "from": "d32c6a13ff98109b916321113cbe08eaf2502677",
+  "to": "0880a5563c41650f4f9e011f0a61a974c0a0e930",
+  "release_range": "v0.4.0 to v0.5.0",
+  "scope": "Native Git diff phase only, proposed parser prototype; not a production-source benchmark.",
+  "cpu_affinity": [
+    2
+  ],
+  "git": "git version 2.56.1",
+  "changes": 1597,
+  "sha256": "6190e8c4d9c97bf146dd36e6c030213de08c3deb8e6b6787e6095ca3df0b8f72",
+  "runs": [
+    {
+      "lane": "baseline",
+      "seconds": 0.32830989800277166,
+      "child_cpu_seconds": 0.3254149999999999
+    },
+    {
+      "lane": "candidate",
+      "seconds": 0.2712533269987034,
+      "child_cpu_seconds": 0.26790400000000003
+    },
+    {
+      "lane": "candidate",
+      "seconds": 0.2521896120015299,
+      "child_cpu_seconds": 0.24899200000000013
+    },
+    {
+      "lane": "baseline",
+      "seconds": 0.32533962699744734,
+      "child_cpu_seconds": 0.32260399999999967
+    },
+    {
+      "lane": "baseline",
+      "seconds": 0.31893071599915856,
+      "child_cpu_seconds": 0.3157230000000001
+    },
+    {
+      "lane": "candidate",
+      "seconds": 0.3419473530011601,
+      "child_cpu_seconds": 0.33884600000000004
+    },
+    {
+      "lane": "candidate",
+      "seconds": 0.2718706050000037,
+      "child_cpu_seconds": 0.26828399999999986
+    },
+    {
+      "lane": "baseline",
+      "seconds": 0.3226447279994318,
+      "child_cpu_seconds": 0.3193609999999997
+    }
+  ],
+  "median": {
+    "baseline": {
+      "seconds": 0.32399217749843956,
+      "child_cpu_seconds": 0.32098249999999967
+    },
+    "candidate": {
+      "seconds": 0.27156196599935356,
+      "child_cpu_seconds": 0.26809399999999994
+    }
+  }
+}

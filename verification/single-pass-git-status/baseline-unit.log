@@ -1,0 +1,94 @@
+bun test v1.4.4 (38afee6c8)
+
+packages/server/src/git/git.test.ts:
+(pass) gitDiffFile returns both sides: base content vs worktree content (trailing newline intact) [68.54ms]
+(pass) gitDiffFile: untracked → empty original; deleted → empty modified [55.84ms]
+(pass) git paths preserve legal leading and trailing filename whitespace [80.93ms]
+(pass) gitUncommittedPaths gives its whole-tree reads the slow budget, not the 10s default [2044.94ms]
+(pass) git numstat preserves tabs and newlines in a literal path [94.01ms]
+(pass) gitStatus attaches per-file +/- counts, incl. untracked line counts [57.89ms]
+230 | 	process.env.PATH = `${bin}${delimiter}${savedPath ?? ""}`;
+231 | 
+232 | 	expect((await gitStatus("w1", { kind: "uncommitted" })).changes).toEqual([
+233 | 		{ path: "README.md", status: "modified", added: 1, removed: 0 },
+234 | 	]);
+235 | 	expect(readFileSync(calls, "utf8").trim().split("\n")).toHaveLength(1);
+                                                              ^
+error: expect(received).toHaveLength(expected)
+
+Expected length: 1
+Received length: 2
+
+      at <anonymous> (/workspace/scratch/bca8d20cf45d/systems_new/thinkrail-git-baseline/packages/server/src/git/git.test.ts:235:57)
+(fail) gitStatus reads tracked statuses and line counts with one diff process [64.97ms]
+(pass) gitStatus preserves rename paths, binary changes and counts across diff scopes [184.16ms]
+(pass) gitStatus preserves copy paths, binary changes and counts across diff scopes [183.56ms]
+(pass) gitStatus stops counting untracked lines once the read budget is spent [393.28ms]
+(pass) gitStatus uses ResourceMeta text classification for untracked counts [84.48ms]
+(pass) gitDiffFile stamps both sides with their byte identity and never decodes a binary side [70.97ms]
+(pass) gitDiffFile refuses a path escaping the worktree [47.97ms]
+(pass) listBranches with no remote returns local branches and falls back to the repo HEAD [66.58ms]
+(pass) tryCurrentBranch distinguishes a detached checkout from an invalid workspace root [57.99ms]
+(pass) listBranches surfaces origin branches and the origin default [105.30ms]
+(pass) the origin/main default survives a local branch with the same shorthand [120.61ms]
+(pass) listBranches lists every remote's branches, each remote's HEAD symref dropped [179.03ms]
+(pass) another remote's HEAD is the default when origin has none, over the origin/main guess [197.49ms]
+(pass) only a remote HEAD symref can become the non-origin default [189.78ms]
+(pass) a remote HEAD still answers once its target is gone, so create can report the failed fetch [175.98ms]
+(pass) prefetch fetches from the remote the ref names, and refuses a remote-shaped local branch [274.48ms]
+(pass) an aborted prefetch fetches nothing [209.16ms]
+(pass) prefetch honors a legal remote name containing a slash [138.74ms]
+(pass) listBranches throws on an unknown project [37.29ms]
+(pass) listBranches never returns a partial catalog when either ref read fails [139.93ms]
+(pass) listBranches fails rather than inventing remote ownership [128.60ms]
+(pass) prefetchBranch fetches a remote ref and no-ops on a local ref or unknown project [519.31ms]
+(pass) prefetchBranch refuses a ref git would read as a refspec [69.71ms]
+(pass) gitStatus reads the Default workspace's branch live, not the persisted snapshot [59.01ms]
+(pass) gitStatus reads an external workspace's branch live, not the persisted snapshot [52.27ms]
+(pass) diffBaseRef resolves the re-pointed diff target over the creation base [39.61ms]
+(pass) resolveDiffRange: one definition per scope (branch / uncommitted / commit) [114.13ms]
+(pass) resolveDiffRange degrades a root commit to an add-style diff (no parent to subtract) [65.77ms]
+(pass) an unborn HEAD lists staged and untracked files as added instead of failing [124.18ms]
+(pass) resolveDiffRange rejects a non-oid sha before it reaches git, and an unknown commit [36.40ms]
+(pass) gitStatus scopes: branch spans the base range, uncommitted only the dirty worktree [96.45ms]
+(pass) branch scope measures from the merge-base: upstream commits on the base are never phantom changes [132.36ms]
+(pass) gitStatus/gitDiffFile for a commit scope read only that commit, from history [102.48ms]
+(pass) gitStatus/listCommits measure against the re-pointed diffBase, not the creation base [117.54ms]
+(pass) listCommits keeps semantic empty-range fallback but propagates execution failure [41.36ms]
+(pass) listCommitsSince lists sinceSha..HEAD oldest-first and excludes the base commit [78.65ms]
+(pass) listCommitsSince returns [] for a null, non-hex, or unknown-range sinceSha [56.15ms]
+(pass) listCommits: a subject carrying the field separator can't shift author or timestamp [68.40ms]
+(pass) an option-shaped ref reaches git as a rev, never as an option [73.51ms]
+(pass) isSafeRef accepts real refs and refuses anything git could re-read as more than a name [38.38ms]
+(pass) listCommits: a crafted AUTHOR name can't shift the timestamp or truncate itself [63.35ms]
+(pass) plainText strips invisible deception (bidi overrides, zero-width) from repo text [158.65ms]
+(pass) a base ref that also names a path still lists changes (the trailing `--`) [141.81ms]
+(pass) a failed diff throws — a broken read is never reported as a clean worktree [55.91ms]
+(pass) a failed untracked-file read is never reported as a clean worktree [70.02ms]
+(pass) a failed blob read is never reported as an empty side [47.11ms]
+(pass) a bounded blob-read timeout throws instead of becoming an absent side [233.52ms]
+(pass) a streamed blob read yields its sniff head and full body, null when absent, and throws on failure [98.18ms]
+(pass) a client abort before the first blob byte stops the streamed read instead of waiting out its deadline [187.22ms]
+(pass) a failed worktree read is never reported as an absent side [35.67ms]
+(pass) scope resolution never turns a git launch failure into a semantic outcome [34.62ms]
+(pass) gitCommitPaths commits EXACTLY the named paths and returns the sha; commit scope unfolds it [114.60ms]
+(pass) gitCommitPaths stages a deletion, and returns null for an empty set or paths with nothing to commit [101.23ms]
+(pass) gitCommitPaths leaves the user's own staged work staged (never in the item's commit) [92.39ms]
+(pass) gitCommitPaths treats paths literally — a pathspec-magic filename never expands beyond itself [93.01ms]
+(pass) a failed commit restores the index — the user's staging area is never left mutated [100.01ms]
+(pass) a commit that landed before git reported failure is kept, not rolled back [112.44ms]
+(pass) a failed commit never claims or rolls back another writer's commit that landed meanwhile [103.66ms]
+(pass) a commit that landed under a rewritten subject keeps the index instead of staging its inverse [101.77ms]
+(pass) a failed commit preserves index-only state — an intent-to-add entry survives byte-for-byte [97.70ms]
+(pass) gitCommitPaths refuses to commit over a conflicted index (unmerged entries) [113.67ms]
+(pass) countPushDivergence distinguishes an absent remote ref from a failed measure [43.92ms]
+(pass) countPushDivergence reports ahead/behind; null without the remote ref [151.35ms]
+(pass) countPushDivergence reports behind when the branch was rewritten (force-push needed) [120.86ms]
+
+1 tests failed:
+(fail) gitStatus reads tracked statuses and line counts with one diff process [64.97ms]
+
+ 69 pass
+ 1 fail
+ 245 expect() calls
+Ran 70 tests across 1 file. [10.45s]

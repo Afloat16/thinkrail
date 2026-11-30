@@ -1,0 +1,236 @@
+diff --git a/packages/server/src/git/SPEC.md b/packages/server/src/git/SPEC.md
+index 678bce3..2969cad 100644
+--- a/packages/server/src/git/SPEC.md
++++ b/packages/server/src/git/SPEC.md
+@@ -196,8 +196,9 @@ ref off the workspace-create critical path.
+   load→verify→write pass, the host's immutable `/blob` URL — addresses it by oid rather than by a ref
+   whose meaning a commit can change mid-request;
+   `gitStatus(workspaceId, scope?)` — changed files over the range plus untracked (only when the range ends at
+-  the worktree), each carrying per-file `added`/`removed` line counts (`git diff --numstat`, its rename-mangled paths resolved
+-  via `numstatPath` to match `--name-status`; binary rows dropped; untracked files count their whole
++  the worktree), with tracked statuses and per-file `added`/`removed` line counts read together through
++  one `--raw --numstat -z` diff per range. Both NUL-delimited sections resolve a rename or copy to its
++  destination path; binary changes retain their status and omit counts. Untracked files count their whole
+   content as added only when `fs.classifyBytes` agrees it is text, so invalid UTF-8, NUL-bearing, and
+   magic-typed untracked files omit counts exactly as their `ResourceMeta` does) for the Changes tree's `+/−` badges.
+   Untracked files are read asynchronously, at most 2MB each and 32MB per call in path order; files past
+@@ -414,7 +415,7 @@ ref off the workspace-create critical path.
+   rebase or reset can rewrite history out from under a selection; the object is still there, and showing its
+   diff is *more* useful than silently resetting the user to "All changes". Which commits are *offered* is the
+   scope menu's job (`listCommits`), not the read's — so no read pays for a `merge-base --is-ancestor` pair.
+-- **A failed read is an error, never "no changes".** `gitStatus` (and its `--numstat` pass) honours the exit
++- **A failed read is an error, never "no changes".** `gitStatus` honours the combined diff's exit
+   code: a diff that could not run throws, so the panel keeps its last good list and says the refresh failed
+   instead of rendering an empty change set. The `workspaces` module's `diffStats` follows the same rule from
+   the other end — it returns *no* stats (and logs why) rather than a fabricated `+0 −0`. A review surface that
+diff --git a/packages/server/src/git/diffScope.ts b/packages/server/src/git/diffScope.ts
+index a8d4102..d92ae08 100644
+--- a/packages/server/src/git/diffScope.ts
++++ b/packages/server/src/git/diffScope.ts
+@@ -187,14 +187,16 @@ export async function resolveDiffRange(
+ 	};
+ }
+ 
++type DiffFormat = "--raw" | "--name-status" | "--numstat" | "--shortstat";
++
+ export function changedFileArgs(
+ 	range: DiffRange,
+-	mode: "--name-status" | "--numstat" | "--shortstat",
++	mode: DiffFormat | readonly DiffFormat[],
+ 	nul = false,
+ ): string[] {
+ 	return [
+ 		...range.listPrefix,
+-		mode,
++		...(typeof mode === "string" ? [mode] : mode),
+ 		...(nul ? ["-z"] : []),
+ 		"--end-of-options",
+ 		...range.listRevs,
+diff --git a/packages/server/src/git/git.test.ts b/packages/server/src/git/git.test.ts
+index 925956b..681e989 100644
+--- a/packages/server/src/git/git.test.ts
++++ b/packages/server/src/git/git.test.ts
+@@ -4,13 +4,14 @@ import {
+ 	existsSync,
+ 	mkdirSync,
+ 	mkdtempSync,
++	readFileSync,
+ 	rmSync,
+ 	truncateSync,
+ 	writeFileSync,
+ } from "node:fs";
+ import { tmpdir } from "node:os";
+ import { delimiter, join } from "node:path";
+-import type { Workspace } from "@thinkrail/contracts";
++import type { GitFileChange, Workspace } from "@thinkrail/contracts";
+ import { changedFileArgs, diffBaseRef, resolveDiffRange } from "./diffScope";
+ import {
+ 	countPushDivergence,
+@@ -212,6 +213,88 @@ test("gitStatus attaches per-file +/- counts, incl. untracked line counts", asyn
+ 	expect(untracked).toMatchObject({ status: "untracked", added: 2, removed: 0 });
+ });
+ 
++posix("gitStatus reads tracked statuses and line counts with one diff process", async () => {
++	seedWorkspace();
++	writeFileSync(join(repo, "README.md"), "# repo\nchanged\n");
++	const executable = Bun.which("git");
++	if (!executable) throw new Error("git not found");
++	const bin = join(dataDir, "bin");
++	const calls = join(dataDir, "diff-calls");
++	const quoted = (value: string) => `'${value.replaceAll("'", "'\\''")}'`;
++	mkdirSync(bin);
++	writeFileSync(
++		join(bin, "git"),
++		`#!/bin/sh\ncase " $* " in *" diff "*) printf 'diff\\n' >> ${quoted(calls)};; esac\nexec ${quoted(executable)} "$@"\n`,
++	);
++	chmodSync(join(bin, "git"), 0o755);
++	process.env.PATH = `${bin}${delimiter}${savedPath ?? ""}`;
++
++	expect((await gitStatus("w1", { kind: "uncommitted" })).changes).toEqual([
++		{ path: "README.md", status: "modified", added: 1, removed: 0 },
++	]);
++	expect(readFileSync(calls, "utf8").trim().split("\n")).toHaveLength(1);
++});
++
++test.each(["rename", "copy"] as const)(
++	"gitStatus preserves %s paths, binary changes and counts across diff scopes",
++	async (operation) => {
++		seedWorkspace();
++		const oldPath = process.platform === "win32" ? "old name" : "old\tname\n";
++		const newPath = process.platform === "win32" ? "new name" : ":new\tname\n";
++		const original = Array.from({ length: 40 }, (_, i) => `source line ${i}\n`).join("");
++		writeFileSync(join(repo, oldPath), original);
++		writeFileSync(join(repo, "binary.dat"), Buffer.from([0, 1, 2]));
++		writeFileSync(join(repo, "deleted.txt"), "gone\n");
++		git(repo, "add", "-A");
++		git(repo, "commit", "-m", "source files");
++		const base = gitHeadSha("w1");
++		if (!base) throw new Error("missing base commit");
++		seedWorkspace({ baseBranch: base });
++		if (operation === "rename") {
++			git(repo, "mv", oldPath, newPath);
++			writeFileSync(join(repo, newPath), `${original}extra\n`);
++		} else {
++			git(repo, "config", "diff.renames", "copies");
++			writeFileSync(join(repo, newPath), original);
++			writeFileSync(join(repo, oldPath), `${original}extra\n`);
++		}
++		writeFileSync(join(repo, "binary.dat"), Buffer.from([0, 3, 4]));
++		rmSync(join(repo, "deleted.txt"));
++		writeFileSync(join(repo, "added.txt"), "new\n");
++		git(repo, "add", "-A");
++		const expected: GitFileChange[] = [
++			{
++				path: newPath,
++				status: operation === "rename" ? "renamed" : "added",
++				added: operation === "rename" ? 1 : 0,
++				removed: 0,
++			},
++			{ path: "added.txt", status: "added", added: 1, removed: 0 },
++			{ path: "binary.dat", status: "modified" },
++			{ path: "deleted.txt", status: "deleted", added: 0, removed: 1 },
++		];
++		if (operation === "copy")
++			expected.push({ path: oldPath, status: "modified", added: 1, removed: 0 });
++		expected.sort((a, b) => a.path.localeCompare(b.path));
++		for (const scope of [
++			{ kind: "branch" },
++			{ kind: "uncommitted" },
++			{ kind: "pinned", baseRef: base },
++		] as const) {
++			expect((await gitStatus("w1", scope)).changes).toEqual(expected);
++		}
++		git(repo, "commit", "-m", "changed files");
++		const head = gitHeadSha("w1");
++		if (!head) throw new Error("missing head commit");
++		for (const scope of [
++			{ kind: "commit", sha: head },
++			{ kind: "turn", id: "test-turn", baseTree: base, headTree: head, startedAt: 1 },
++		] as const) {
++			expect((await gitStatus("w1", scope)).changes).toEqual(expected);
++		}
++	},
++);
++
+ test("gitStatus stops counting untracked lines once the read budget is spent", async () => {
+ 	seedWorkspace();
+ 	const maxFileBytes = 2 * 1024 * 1024;
+diff --git a/packages/server/src/git/git.ts b/packages/server/src/git/git.ts
+index 5719667..de54f07 100644
+--- a/packages/server/src/git/git.ts
++++ b/packages/server/src/git/git.ts
+@@ -349,17 +349,23 @@ function mapStatus(code: string): GitFileStatus {
+ 	return "modified";
+ }
+ 
+-async function numstat(
+-	worktreePath: string,
+-	range: DiffRange,
+-): Promise<Map<string, { added: number; removed: number }>> {
++async function trackedChanges(worktreePath: string, range: DiffRange): Promise<GitFileChange[]> {
+ 	const counts = new Map<string, { added: number; removed: number }>();
+-	const out = await gitAsync(worktreePath, changedFileArgs(range, "--numstat", true), {
++	const out = await gitAsync(worktreePath, changedFileArgs(range, ["--raw", "--numstat"], true), {
+ 		raw: true,
+ 	});
+ 	if (!out.ok) throw diffFailure(out.err);
+ 	const fields = nulFields(out.out);
+-	for (let index = 0; index < fields.length; ) {
++	const changes: GitFileChange[] = [];
++	let index = 0;
++	while (fields[index]?.startsWith(":")) {
++		const header = fields[index++] ?? "";
++		const code = header.slice(header.lastIndexOf(" ") + 1);
++		let path = fields[index++] ?? "";
++		if (code.startsWith("R") || code.startsWith("C")) path = fields[index++] ?? "";
++		if (path) changes.push({ path, status: mapStatus(code) });
++	}
++	while (index < fields.length) {
+ 		const header = fields[index++] ?? "";
+ 		const firstTab = header.indexOf("\t");
+ 		const secondTab = firstTab < 0 ? -1 : header.indexOf("\t", firstTab + 1);
+@@ -374,7 +380,7 @@ async function numstat(
+ 		if (!path || !Number.isFinite(added) || !Number.isFinite(removed)) continue;
+ 		counts.set(path, { added, removed });
+ 	}
+-	return counts;
++	return changes.map((change) => ({ ...change, ...counts.get(change.path) }));
+ }
+ 
+ function lineCount(content: string): number {
+@@ -414,18 +420,6 @@ function nulFields(output: string): string[] {
+ 	return fields;
+ }
+ 
+-function parseNameStatus(output: string): Array<{ code: string; path: string }> {
+-	const fields = nulFields(output);
+-	const parsed: Array<{ code: string; path: string }> = [];
+-	for (let index = 0; index < fields.length; ) {
+-		const code = fields[index++] ?? "";
+-		let path = fields[index++] ?? "";
+-		if (code.startsWith("R") || code.startsWith("C")) path = fields[index++] ?? "";
+-		if (path) parsed.push({ code, path });
+-	}
+-	return parsed;
+-}
+-
+ export function gitUncommittedPaths(workspaceId: string): string[] {
+ 	const cwd = workspace(workspaceId).worktreePath;
+ 	const slow = { raw: true, timeoutMs: SLOW_GIT_TIMEOUT_MS };
+@@ -446,15 +440,7 @@ export function gitUncommittedPaths(workspaceId: string): string[] {
+ export async function gitStatus(workspaceId: string, scope?: GitDiffScope): Promise<GitStatus> {
+ 	const ws = workspace(workspaceId);
+ 	const range = await resolveDiffRange(ws, scope);
+-	const changes: GitFileChange[] = [];
+-	const [counts, tracked] = await Promise.all([
+-		numstat(ws.worktreePath, range),
+-		gitAsync(ws.worktreePath, changedFileArgs(range, "--name-status", true), { raw: true }),
+-	]);
+-	if (!tracked.ok) throw diffFailure(tracked.err);
+-	for (const { code, path } of parseNameStatus(tracked.out)) {
+-		changes.push({ path, status: mapStatus(code), ...counts.get(path) });
+-	}
++	const changes = await trackedChanges(ws.worktreePath, range);
+ 
+ 	if (range.untracked) {
+ 		const untracked = await gitAsync(
