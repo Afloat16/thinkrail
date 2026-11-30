@@ -1,0 +1,63 @@
+bun test v1.4.4 (38afee6c8)
+
+packages/server/src/history/displayTranscript.test.ts:
+(pass) display projection keeps summarized turns before the compaction marker [1.57ms]
+(pass) a session without compaction is unchanged [0.20ms]
+(pass) context edits still apply to turns a later compaction summarized [4.48ms]
+(pass) the prefix's context-edit projection matches pi's own projectContextEntry [0.70ms]
+
+packages/server/src/history/extract.test.ts:
+(pass) extractSession > extracts user + assistant text with getMessages-aligned messageIndex [0.76ms]
+(pass) extractSession > carries the header's identity and the latest session_info name (a clear wins too) [0.27ms]
+(pass) extractSession > strips terminal escapes from the latest session name without the write cap [0.79ms]
+(pass) extractSession > rejects a file whose first parseable entry is not a session header (pi's own rule) [0.11ms]
+(pass) extractSession > preserves full text — a prompt far beyond 4k chars is never truncated — and skips empty text [0.42ms]
+(pass) extractSession > a message entry with role='custom' is counted (renderable) but never extracted [0.21ms]
+(pass) extractSession > a mid-file garbage line doesn't disturb messageIndex continuity [0.10ms]
+(pass) extractSession > indexes only the active branch — abandoned-branch messages are neither indexed nor counted [0.16ms]
+(pass) extractSession > keeps summarized turns for review; the compaction summary still isn't a hit [0.49ms]
+(pass) extractSession > excludes the internal todo-nudge prompt but still consumes its index slot [0.22ms]
+(pass) extractSession > excludes a superseded auto-retry attempt but still consumes its index slot [0.36ms]
+(pass) extractSession > a terminal failed attempt (no retry after it) stays searchable [0.15ms]
+(pass) locateEntry > maps a shown entry to its display index and text [0.80ms]
+(pass) locateEntry > names the tool call of a message without text [0.80ms]
+(pass) locateEntry > falls back to the nearest shown ancestor, and to nothing for an unknown entry [0.29ms]
+
+packages/server/src/history/testFixtures.test.ts:
+(pass) writeFixtureSession — pinned against pi's real SessionManager > explicit sessionDir layout: SessionManager.list(cwd, dir) round-trips id/cwd/name/messageCount [9.52ms]
+(pass) writeFixtureSession — pinned against pi's real SessionManager > canonical ask_user_question toolCall + ack details round-trip through SessionManager [1.57ms]
+(pass) writeFixtureSession — pinned against pi's real SessionManager > system messages, a model change and a compaction round-trip through SessionManager's context [1.15ms]
+(pass) writeFixtureSession — pinned against pi's real SessionManager > an assistant's provider, model, usage and duration and an erroring tool result round-trip through SessionManager [0.89ms]
+(pass) writeFixtureSession — pinned against pi's real SessionManager > a custom message lands as pi's custom_message entry in the conversation [0.53ms]
+(pass) writeFixtureSession — pinned against pi's real SessionManager > a child transcript written under delegationSessionDirFor is the one pi-delegation finds for its parent [1.09ms]
+(pass) writeFixtureSession — pinned against pi's real SessionManager > default layout: no-arg discovery finds a fixture written under defaultSessionDirFor's encoded dir [8.58ms]
+(pass) writeFixtureSession — pinned against pi's real SessionManager > default layout: pi's real no-arg listAll() finds what HistoryIndex's own default walk must also find [3.29ms]
+(pass) pi records a new transcript's cwd in resolved spelling (stored directories rely on it) [4.14ms]
+
+packages/server/src/history/historyIndex.test.ts:
+(pass) HistoryIndex.search > (a) AND-matches terms and orders hits by recency across sessions [5.17ms]
+(pass) HistoryIndex.search > ignores persisted system and usage entries in extraction and search [2.03ms]
+(pass) HistoryIndex.search > (b) dedups prompts by normalized text, keeping the newest [1.40ms]
+(pass) HistoryIndex.search > (c) scope filter by cwd excludes the other session's hits [0.97ms]
+(pass) HistoryIndex.search > (d) empty or whitespace query "" returns recent prompts but zero messages [0.96ms]
+(pass) HistoryIndex.search > (d) empty or whitespace query " " returns recent prompts but zero messages [0.58ms]
+(pass) HistoryIndex.search > (d) empty or whitespace query "\t\r\n" returns recent prompts but zero messages [0.89ms]
+(pass) HistoryIndex.search > (d) empty or whitespace query "﻿ " returns recent prompts but zero messages [0.83ms]
+(pass) HistoryIndex.search > (e) totals are pre-cap counts, filtered per section — they exceed the returned page when limit is smaller [0.89ms]
+(pass) HistoryIndex.search > (f) revalidates after the 2s throttle and picks up an appended line [21.11ms]
+(pass) HistoryIndex.search > (g) a user-text match produces a jumpable prompt hit (messageIndex + 120-char anchorText) and no message hit [1.10ms]
+(pass) HistoryIndex.search > (h) an assistant-text match produces a message hit — full text, snippet, anchorText [0.75ms]
+(pass) HistoryIndex.search > (i) a prompt far beyond 4k chars round-trips in full, and its tail is searchable [0.86ms]
+(pass) HistoryIndex.search > (j) default layout: a no-arg index discovers per-cwd subdirectories under the agent dir [1.34ms]
+(pass) HistoryIndex.search > (k) default layout discovers a session directory reached through a top-level symlink [1.22ms]
+(pass) HistoryIndex.search > scope labels (workspaceId/projectId) are merged onto every hit [0.78ms]
+(pass) getHistoryIndex > is a lazy singleton [0.04ms]
+(pass) matchesTerms > requires every term to be a case-insensitive substring [0.10ms]
+(pass) matchesTerms > an empty term is vacuously true (empty-query semantics) [0.01ms]
+(pass) makeSnippet > windows around the first case-insensitive match [0.01ms]
+(pass) makeSnippet > truncates with ellipses when the match is far from either edge [0.04ms]
+
+ 49 pass
+ 0 fail
+ 168 expect() calls
+Ran 49 tests across 4 files. [778.00ms]

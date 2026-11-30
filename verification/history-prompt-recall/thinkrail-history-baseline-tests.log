@@ -1,0 +1,26 @@
+bun test v1.4.4 (38afee6c8)
+
+packages/server/src/history/historyIndex.test.ts:
+(pass) HistoryIndex.search > (a) AND-matches terms and orders hits by recency across sessions [32.70ms]
+(pass) HistoryIndex.search > ignores persisted system and usage entries in extraction and search [7.12ms]
+(pass) HistoryIndex.search > (b) dedups prompts by normalized text, keeping the newest [5.79ms]
+(pass) HistoryIndex.search > (c) scope filter by cwd excludes the other session's hits [3.11ms]
+(pass) HistoryIndex.search > (d) empty query returns recent prompts but zero messages [2.79ms]
+(pass) HistoryIndex.search > (e) totals are pre-cap counts, filtered per section — they exceed the returned page when limit is smaller [0.98ms]
+(pass) HistoryIndex.search > (f) revalidates after the 2s throttle and picks up an appended line [23.27ms]
+(pass) HistoryIndex.search > (g) a user-text match produces a jumpable prompt hit (messageIndex + 120-char anchorText) and no message hit [3.18ms]
+(pass) HistoryIndex.search > (h) an assistant-text match produces a message hit — full text, snippet, anchorText [3.18ms]
+(pass) HistoryIndex.search > (i) a prompt far beyond 4k chars round-trips in full, and its tail is searchable [3.27ms]
+(pass) HistoryIndex.search > (j) default layout: a no-arg index discovers per-cwd subdirectories under the agent dir [5.10ms]
+(pass) HistoryIndex.search > (k) default layout discovers a session directory reached through a top-level symlink [3.23ms]
+(pass) HistoryIndex.search > scope labels (workspaceId/projectId) are merged onto every hit [5.89ms]
+(pass) getHistoryIndex > is a lazy singleton [0.04ms]
+(pass) matchesTerms > requires every term to be a case-insensitive substring [0.02ms]
+(pass) matchesTerms > an empty term is vacuously true (empty-query semantics)
+(pass) makeSnippet > windows around the first case-insensitive match [0.01ms]
+(pass) makeSnippet > truncates with ellipses when the match is far from either edge [0.04ms]
+
+ 18 pass
+ 0 fail
+ 60 expect() calls
+Ran 18 tests across 1 file. [1498.00ms]

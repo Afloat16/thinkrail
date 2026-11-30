@@ -1,0 +1,77 @@
+diff --git a/packages/server/src/history/SPEC.md b/packages/server/src/history/SPEC.md
+index 274c537..355827d 100644
+--- a/packages/server/src/history/SPEC.md
++++ b/packages/server/src/history/SPEC.md
+@@ -75,6 +75,8 @@ to preserve).
+   is always a textual duplicate of its own prompt entry (user text IS a prompt in this extraction), so it
+   would add no text, only a location; that location moves onto the prompt hit instead, via the two
+   fields below.
++  Empty or whitespace-only prompt recall skips assistant entries and text matching entirely: every
++  user prompt qualifies, so walking and lowercasing long replies would only delay the recent-prompts list.
+ - Jump anchors are drift-tolerant: hits carry `anchorText` (message-text prefix) the client validates.
+   Every prompt hit now also carries its kept-newest occurrence's `messageIndex`/`anchorText` —
+   the same two fields `MessageHit` always had — making the prompt row itself jumpable. Both fields are
+diff --git a/packages/server/src/history/historyIndex.test.ts b/packages/server/src/history/historyIndex.test.ts
+index 52ac972..db5d3d6 100644
+--- a/packages/server/src/history/historyIndex.test.ts
++++ b/packages/server/src/history/historyIndex.test.ts
+@@ -159,25 +159,28 @@ describe("HistoryIndex.search", () => {
+ 		expect(result.promptTotal).toBe(1);
+ 	});
+ 
+-	test("(d) empty query returns recent prompts but zero messages", async () => {
+-		writeFixtureSession(dir, {
+-			id: "sess-a",
+-			cwd: "/repo/a",
+-			messages: [
+-				{ role: "user", text: "hello there", timestamp: 1000 },
+-				{ role: "assistant", text: "hi, how can I help", timestamp: 2000 },
+-			],
+-		});
++	test.each(["", " ", "\t\r\n", "\ufeff\u00a0"])(
++		"(d) empty or whitespace query %j returns recent prompts but zero messages",
++		async (query) => {
++			writeFixtureSession(dir, {
++				id: "sess-a",
++				cwd: "/repo/a",
++				messages: [
++					{ role: "user", text: "hello there", timestamp: 1000 },
++					{ role: "assistant", text: "hi, how can I help", timestamp: 2000 },
++				],
++			});
+ 
+-		const index = new HistoryIndex(dir);
+-		const result = await index.search({ query: "", filter: allowAll, labels: noLabels });
++			const index = new HistoryIndex(dir);
++			const result = await index.search({ query, filter: allowAll, labels: noLabels });
+ 
+-		expect(result.messages).toEqual([]);
+-		expect(result.messageTotal).toBe(0);
+-		expect(result.prompts).toHaveLength(1);
+-		expect(result.prompts[0]?.text).toBe("hello there");
+-		expect(result.promptTotal).toBe(1);
+-	});
++			expect(result.messages).toEqual([]);
++			expect(result.messageTotal).toBe(0);
++			expect(result.prompts).toHaveLength(1);
++			expect(result.prompts[0]?.text).toBe("hello there");
++			expect(result.promptTotal).toBe(1);
++		},
++	);
+ 
+ 	test("(e) totals are pre-cap counts, filtered per section — they exceed the returned page when limit is smaller", async () => {
+ 		writeFixtureSession(dir, {
+diff --git a/packages/server/src/history/historyIndex.ts b/packages/server/src/history/historyIndex.ts
+index bfe853d..3dcbe10 100644
+--- a/packages/server/src/history/historyIndex.ts
++++ b/packages/server/src/history/historyIndex.ts
+@@ -172,7 +172,8 @@ export class HistoryIndex {
+ 			if (!input.filter(rec.cwd, rec.sessionId)) continue;
+ 			const scope = input.labels(rec.cwd);
+ 			for (const entry of rec.entries) {
+-				if (!matchesTerms(entry.text, terms)) continue;
++				if (emptyQuery && entry.role !== "user") continue;
++				if (!emptyQuery && !matchesTerms(entry.text, terms)) continue;
+ 				const hit: PromptHit = {
+ 					text: entry.text,
+ 					timestamp: entry.timestamp,
