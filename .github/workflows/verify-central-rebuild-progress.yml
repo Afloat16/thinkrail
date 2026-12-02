@@ -63,7 +63,7 @@ jobs:
                 name = re.sub(r"\s+\[[^]]+\]$", "", match[2]).split(" > ", 1)[-1]
                 actual[name] = match[1]
         assert actual == expected, (actual, expected)
-        assert text.count("error: condition was not reached") == 2, text
+        assert sum(line == "error: condition was not reached" for line in text.splitlines()) == 2, text
         print("Confirmed exactly two starvation regressions fail and the explicit-retry control passes on the unchanged baseline production source.")
         PY
     - name: Verify unchanged baseline and tests
