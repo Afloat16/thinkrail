@@ -1,0 +1,322 @@
+name: Verify Central rebuild progress
+'on':
+  push:
+    branches:
+    - validation/central-rebuild-progress-20261202
+permissions:
+  contents: read
+env:
+  CI: 'true'
+  NODE_ENV: test
+  DO_NOT_TRACK: '1'
+  TURBO_TELEMETRY_DISABLED: '1'
+jobs:
+  baseline:
+    name: Native baseline reproduces both starvation paths
+    timeout-minutes: 15
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      with:
+        repository: Afloat16/thinkrail
+        ref: fadbbc49ea5ad4706f898e559990b80d66795ee4
+        path: app
+        persist-credentials: false
+    - name: Verify exact baseline and regression tests
+      shell: bash
+      run: |-
+        test "$(git rev-parse HEAD)" = "fadbbc49ea5ad4706f898e559990b80d66795ee4"
+        test "$(git rev-parse HEAD^{tree})" = "668f280cc8e5ad0ed41d338ec5ad7d78dbac6e3b"
+        git diff --exit-code
+        git diff --cached --exit-code
+        test -z "$(git status --porcelain --untracked-files=no)"
+    - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+      with:
+        bun-version-file: app/package.json
+    - run: bun install --frozen-lockfile
+    - name: Confirm baseline failures and passing retry control
+      shell: bash
+      run: |-
+        set +e
+        NO_COLOR=1 bun test --timeout 15000 packages/server/src/auth/jbcentral.test.ts --test-name-pattern "starts a rebuild while artifact invalidations continue|settles a continuously superseded rebuild|an explicit retry replaces load-failed" > "$RUNNER_TEMP/central-before.log" 2>&1
+        test_status=$?
+        set -e
+        cat "$RUNNER_TEMP/central-before.log"
+        test "$test_status" -ne 0
+        python - "$RUNNER_TEMP/central-before.log" <<'PY'
+        import pathlib
+        import re
+        import sys
+        text = re.sub(r"\x1b\[[0-9;]*m", "", pathlib.Path(sys.argv[1]).read_text())
+        expected = {
+            "starts a rebuild while artifact invalidations continue without a quiet window": "fail",
+            "settles a continuously superseded rebuild and recovers without activating stale candidates": "fail",
+            "an explicit retry replaces load-failed with configuring until its candidate settles": "pass",
+        }
+        actual = {}
+        for line in text.splitlines():
+            match = re.match(r"\((fail|pass)\) (.+)", line)
+            if match:
+                name = re.sub(r"\s+\[[^]]+\]$", "", match[2]).split(" > ", 1)[-1]
+                actual[name] = match[1]
+        assert actual == expected, (actual, expected)
+        assert text.count("error: condition was not reached") == 2, text
+        print("Confirmed exactly two starvation regressions fail and the explicit-retry control passes on the unchanged baseline production source.")
+        PY
+    - name: Verify unchanged baseline and tests
+      if: always()
+      shell: bash
+      run: |-
+        test "$(git rev-parse HEAD)" = "fadbbc49ea5ad4706f898e559990b80d66795ee4"
+        test "$(git rev-parse HEAD^{tree})" = "668f280cc8e5ad0ed41d338ec5ad7d78dbac6e3b"
+        git diff --exit-code
+        git diff --cached --exit-code
+        test -z "$(git status --porcelain --untracked-files=no)"
+  lint:
+    name: Lint & Typecheck
+    timeout-minutes: 15
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      with:
+        repository: Afloat16/thinkrail
+        ref: b74caf3ce3652909487c39f0061637b3fa91e8da
+        path: app
+        persist-credentials: false
+    - name: Verify exact candidate source
+      shell: bash
+      run: |-
+        test "$(git rev-parse HEAD)" = "b74caf3ce3652909487c39f0061637b3fa91e8da"
+        test "$(git rev-parse HEAD^{tree})" = "7e03d9884deb5ad1a87fea3172b790accaf5b23c"
+        git diff --exit-code
+        git diff --cached --exit-code
+        test -z "$(git status --porcelain --untracked-files=no)"
+    - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+      with:
+        bun-version-file: app/package.json
+    - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+      with:
+        node-version: 22
+    - run: bun install --frozen-lockfile
+    - run: bun run check:deps
+    - run: bun run check:boundaries
+    - run: bun run check:seams
+    - run: bun run check:spec-surface
+    - run: bun run check:i18n
+    - run: bun run check:compiler
+    - run: bun run lint
+    - name: Download the Electrobun toolchain
+      run: .github/scripts/prepare-electrobun.sh
+    - run: bun run typecheck
+    - name: Verify unchanged candidate source
+      if: always()
+      shell: bash
+      run: |-
+        test "$(git rev-parse HEAD)" = "b74caf3ce3652909487c39f0061637b3fa91e8da"
+        test "$(git rev-parse HEAD^{tree})" = "7e03d9884deb5ad1a87fea3172b790accaf5b23c"
+        git diff --exit-code
+        git diff --cached --exit-code
+        test -z "$(git status --porcelain --untracked-files=no)"
+    defaults:
+      run:
+        working-directory: app
+    needs: test
+  test:
+    name: Unit Tests
+    timeout-minutes: 15
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      with:
+        repository: Afloat16/thinkrail
+        ref: b74caf3ce3652909487c39f0061637b3fa91e8da
+        path: app
+        persist-credentials: false
+    - name: Verify exact candidate source
+      shell: bash
+      run: |-
+        test "$(git rev-parse HEAD)" = "b74caf3ce3652909487c39f0061637b3fa91e8da"
+        test "$(git rev-parse HEAD^{tree})" = "7e03d9884deb5ad1a87fea3172b790accaf5b23c"
+        git diff --exit-code
+        git diff --cached --exit-code
+        test -z "$(git status --porcelain --untracked-files=no)"
+    - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+      with:
+        bun-version-file: app/package.json
+    - run: bun install --frozen-lockfile
+    - name: Complete native Central runtime regression module
+      run: bun test packages/server/src/auth/jbcentral.test.ts
+    - run: bun run test
+    - name: Verify unchanged candidate source
+      if: always()
+      shell: bash
+      run: |-
+        test "$(git rev-parse HEAD)" = "b74caf3ce3652909487c39f0061637b3fa91e8da"
+        test "$(git rev-parse HEAD^{tree})" = "7e03d9884deb5ad1a87fea3172b790accaf5b23c"
+        git diff --exit-code
+        git diff --cached --exit-code
+        test -z "$(git status --porcelain --untracked-files=no)"
+    defaults:
+      run:
+        working-directory: app
+    needs: baseline
+  pi-packages:
+    name: Published packages (vanilla pi and the extension SDK outside the repo)
+    timeout-minutes: 15
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      with:
+        repository: Afloat16/thinkrail
+        ref: b74caf3ce3652909487c39f0061637b3fa91e8da
+        path: app
+        persist-credentials: false
+    - name: Verify exact candidate source
+      shell: bash
+      run: |-
+        test "$(git rev-parse HEAD)" = "b74caf3ce3652909487c39f0061637b3fa91e8da"
+        test "$(git rev-parse HEAD^{tree})" = "7e03d9884deb5ad1a87fea3172b790accaf5b23c"
+        git diff --exit-code
+        git diff --cached --exit-code
+        test -z "$(git status --porcelain --untracked-files=no)"
+    - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+      with:
+        bun-version-file: app/package.json
+    - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+      with:
+        node-version: 22
+    - run: bun install --frozen-lockfile
+    - run: bun run check:pi-packages
+    - run: bun run check:extension-packages
+    - name: Verify unchanged candidate source
+      if: always()
+      shell: bash
+      run: |-
+        test "$(git rev-parse HEAD)" = "b74caf3ce3652909487c39f0061637b3fa91e8da"
+        test "$(git rev-parse HEAD^{tree})" = "7e03d9884deb5ad1a87fea3172b790accaf5b23c"
+        git diff --exit-code
+        git diff --cached --exit-code
+        test -z "$(git status --porcelain --untracked-files=no)"
+    defaults:
+      run:
+        working-directory: app
+    needs: test
+  e2e-shard:
+    name: E2E (no-agent) shard ${{ matrix.shard }}/3
+    timeout-minutes: 30
+    runs-on: ubuntu-26.04
+    strategy:
+      fail-fast: false
+      matrix:
+        shard:
+        - 1
+        - 2
+        - 3
+    env:
+      THINKRAIL_E2E_JOB_SHARD: ${{ matrix.shard }}/3
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      with:
+        repository: Afloat16/thinkrail
+        ref: b74caf3ce3652909487c39f0061637b3fa91e8da
+        path: app
+        persist-credentials: false
+    - name: Verify exact candidate source
+      shell: bash
+      run: |-
+        test "$(git rev-parse HEAD)" = "b74caf3ce3652909487c39f0061637b3fa91e8da"
+        test "$(git rev-parse HEAD^{tree})" = "7e03d9884deb5ad1a87fea3172b790accaf5b23c"
+        git diff --exit-code
+        git diff --cached --exit-code
+        test -z "$(git status --porcelain --untracked-files=no)"
+    - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+      with:
+        bun-version-file: app/package.json
+    - run: bun install --frozen-lockfile
+    - name: Start Playwright Chromium and WebKit download
+      run: .github/scripts/install-playwright.sh start webkit
+    - name: Install WebKit system libraries
+      uses: ./app/.github/actions/apt-packages
+      timeout-minutes: 10
+      with:
+        set: webkit
+    - run: bun run build:web
+    - name: Install Playwright Chromium and WebKit
+      timeout-minutes: 8
+      run: .github/scripts/install-playwright.sh wait webkit
+    - run: bun run e2e
+      env:
+        THINKRAIL_E2E_SKIP_BUILD: '1'
+    - name: Upload Playwright report
+      if: ${{ failure() }}
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+      with:
+        name: playwright-report-${{ matrix.shard }}
+        path: app/playwright-report/
+        retention-days: 7
+    - name: Verify unchanged candidate source
+      if: always()
+      shell: bash
+      run: |-
+        test "$(git rev-parse HEAD)" = "b74caf3ce3652909487c39f0061637b3fa91e8da"
+        test "$(git rev-parse HEAD^{tree})" = "7e03d9884deb5ad1a87fea3172b790accaf5b23c"
+        git diff --exit-code
+        git diff --cached --exit-code
+        test -z "$(git status --porcelain --untracked-files=no)"
+    defaults:
+      run:
+        working-directory: app
+    needs: test
+  binary-windows:
+    name: Binary smoke (windows)
+    timeout-minutes: 20
+    runs-on: windows-latest
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      with:
+        repository: Afloat16/thinkrail
+        ref: b74caf3ce3652909487c39f0061637b3fa91e8da
+        path: app
+        persist-credentials: false
+    - name: Verify exact candidate source
+      shell: bash
+      run: |-
+        test "$(git rev-parse HEAD)" = "b74caf3ce3652909487c39f0061637b3fa91e8da"
+        test "$(git rev-parse HEAD^{tree})" = "7e03d9884deb5ad1a87fea3172b790accaf5b23c"
+        git diff --exit-code
+        git diff --cached --exit-code
+        test -z "$(git status --porcelain --untracked-files=no)"
+    - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+      with:
+        bun-version-file: app/package.json
+        no-cache: true
+    - run: bun install --frozen-lockfile
+    - run: bun test packages/spec-graph
+    - run: bun test packages/pi-background-commands
+    - run: bun test packages/server/src/subprocess
+    - name: Keyboard and settings source guards
+      run: bun test packages/ui/keyboard.test.ts packages/server/src/agent/packages/settingsView.test.ts
+    - run: bun run test:windows-paths
+    - run: bun test apps/desktop/src/windowsFrame.test.ts apps/desktop/src/windowChrome.test.ts apps/desktop/src/windowsWindowIcon.test.ts
+        apps/desktop/src/windowsTaskbarIdentity.test.ts
+    - run: bun run build:binary
+    - run: bun run smoke:binary
+    - name: Verify unchanged candidate source
+      if: always()
+      shell: bash
+      run: |-
+        test "$(git rev-parse HEAD)" = "b74caf3ce3652909487c39f0061637b3fa91e8da"
+        test "$(git rev-parse HEAD^{tree})" = "7e03d9884deb5ad1a87fea3172b790accaf5b23c"
+        git diff --exit-code
+        git diff --cached --exit-code
+        test -z "$(git status --porcelain --untracked-files=no)"
+    defaults:
+      run:
+        working-directory: app
+    needs: test
+concurrency:
+  group: central-rebuild-progress-validation
+  cancel-in-progress: true
