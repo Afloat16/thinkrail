@@ -162,6 +162,48 @@ describe("stats.usage", () => {
 		]);
 	});
 
+	test("charts charges with no tokens and counts their days for change markers", async () => {
+		const builder = new TranscriptBuilder({ id: "charges", cwd: "/work/a", start: day(4) });
+		const charge = (cost: number) => cached({ input: 0, output: 0 }, cost);
+		builder.user("go");
+		builder.assistant({ text: "ok", usage: charge(0.25) });
+		builder.usageEntry("background", charge(1));
+		builder.advance(day(5) - day(4));
+		builder.usageEntry("subagent", charge(0.5), "child");
+		const { input } = await statsOver([writeSession(root, "charges", builder)]);
+		const { usage: stats } = await buildStatsUsage(input, READY);
+		expect(stats.totals.cost.value).toBe(1.75);
+		expect(stats.totals.tokens.value?.total).toBe(0);
+		expect(stats.byModel.map(({ kind, cost }) => [kind, cost])).toEqual([
+			["model", [0.25, 0]],
+			["subagents", [0, 0.5]],
+			["other", [1, 0]],
+		]);
+		expect(stats.byProject.map((series) => series.cost)).toEqual([[1.25, 0.5]]);
+		expect(stats.markers).toEqual([{ day: "2026-11-05", kind: "subagentSpend", model: null }]);
+	});
+
+	test("shows an outside cost difference even when the parent mirrored every token", async () => {
+		const builder = new TranscriptBuilder({ id: "mirror", cwd: "/work/a", start: day(6) });
+		builder.user("go");
+		builder.assistant({
+			toolCalls: [{ id: "call", name: "Agent", arguments: { task: "Look" } }],
+			usage: cached({ input: 10 }, 0.25),
+		});
+		builder.toolResult({
+			toolCallId: "call",
+			toolName: "Agent",
+			details: runDetails("child", "completed", { tokens: 100, cost: 0.75 }),
+		});
+		builder.usageEntry("subagent", usage(100, 0.5), "child");
+		const { input } = await statsOver([writeSession(root, "mirror", builder)]);
+		const { usage: stats } = await buildStatsUsage(input, READY);
+		expect(stats.totals.cost.value).toBe(0.75);
+		expect(stats.totals.outside.value).toEqual({ tokens: 0, cost: 0.25 });
+		expect(stats.outside?.cost).toEqual([0.25]);
+		expect(stats.outside?.tokens).toEqual([0]);
+	});
+
 	test("tables count calls, errors with a Wilson interval, durations, skills and roles", async () => {
 		const { input } = await corpus();
 		const { usage: stats } = await buildStatsUsage(input, READY);

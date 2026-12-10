@@ -111,6 +111,10 @@ function finish(series: SeriesDraft): UsageSeries {
 	};
 }
 
+function hasSpend({ spend }: SeriesDraft): boolean {
+	return tokensOf(spend) > 0 || spend.cost > 0;
+}
+
 function byTokens(a: SeriesDraft, b: SeriesDraft): number {
 	return (
 		tokensOf(b.spend) - tokensOf(a.spend) || b.spend.cost - a.spend.cost || byText(a.key, b.key)
@@ -135,7 +139,7 @@ function modelSeries(calendar: Calendar, sessions: readonly ScopedSession[]): Us
 			addDay(other, index, bucket.other);
 		}
 	const out = capped(calendar, [...models.values()], "otherModels");
-	for (const series of [subagents, other]) if (tokensOf(series.spend) > 0) out.push(series);
+	for (const series of [subagents, other]) if (hasSpend(series)) out.push(series);
 	return out.map(finish);
 }
 
@@ -145,7 +149,7 @@ function capped(
 	all: readonly SeriesDraft[],
 	restKind: "otherModels" | "otherProjects",
 ): SeriesDraft[] {
-	const ranked = all.filter((series) => tokensOf(series.spend) > 0).sort(byTokens);
+	const ranked = all.filter(hasSpend).sort(byTokens);
 	const out = ranked.slice(0, USAGE_CHART_SERIES);
 	const rest = ranked.slice(USAGE_CHART_SERIES);
 	if (rest.length === 0) return out;
@@ -198,7 +202,11 @@ function outsideSeries(calendar: Calendar, sessions: readonly ScopedSession[]): 
 			series.spend.cost += child.cost;
 		}
 	}
-	return tokensOf(series.spend) > 0 ? finish(series) : null;
+	return hasSpend(series) ? finish(series) : null;
+}
+
+function spentOn(series: UsageSeries, index: number): boolean {
+	return (series.tokens[index] ?? 0) > 0 || (series.cost[index] ?? 0) > 0;
 }
 
 function markers(calendar: Calendar, byModel: readonly UsageSeries[], outside: UsageSeries | null) {
@@ -207,7 +215,7 @@ function markers(calendar: Calendar, byModel: readonly UsageSeries[], outside: U
 		byModel.some((series) => series.cost.slice(0, index).some((cost) => cost > 0));
 	for (const series of byModel) {
 		if (series.kind !== "model") continue;
-		const active = series.tokens.flatMap((tokens, index) => (tokens > 0 ? [index] : []));
+		const active = series.tokens.flatMap((_, index) => (spentOn(series, index) ? [index] : []));
 		const first = active[0];
 		if (first === undefined) continue;
 		if (series.totalCost === 0) {
@@ -226,7 +234,7 @@ function markers(calendar: Calendar, byModel: readonly UsageSeries[], outside: U
 	const subagents = byModel.find((series) => series.kind === "subagents");
 	const firstSubagent = [subagents, outside]
 		.flatMap((series) => {
-			const index = series?.tokens.findIndex((tokens) => tokens > 0) ?? -1;
+			const index = series?.tokens.findIndex((_, day) => spentOn(series, day)) ?? -1;
 			return index >= 0 ? [index] : [];
 		})
 		.sort((a, b) => a - b)[0];
@@ -234,7 +242,7 @@ function markers(calendar: Calendar, byModel: readonly UsageSeries[], outside: U
 		out.push({ day: calendar.days[firstSubagent] ?? "", kind: "subagentSpend", model: null });
 	const spent = [...byModel, ...(outside ? [outside] : [])];
 	const secondDay = calendar.days.filter((_, index) =>
-		spent.some((series) => (series.tokens[index] ?? 0) > 0),
+		spent.some((series) => spentOn(series, index)),
 	)[1];
 	return out
 		.filter((marker) => secondDay !== undefined && byText(marker.day, secondDay) >= 0)
